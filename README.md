@@ -39,13 +39,19 @@ device (for example, the host's phone).
 # backend (Python 3.12+)
 cd backend
 python -m venv .venv && .venv/Scripts/pip install -r requirements.txt pytest   # (.venv/bin on macOS/Linux)
-.venv/Scripts/python -m uvicorn app.main:app --reload --port 8000
+.venv/Scripts/python dev.py            # auto-reloads on code changes; add --lan to let phones on your network join
 
 # frontend (Node 20+), proxies /api and /ws to :8000
 cd frontend
 npm install
 npm run dev          # http://localhost:5173 ; use --host to test from phones on the same network
 ```
+
+**Games survive restarts.** Every change is saved to `backend/.state/rooms.pickle` and restored on start, so a hot
+reload (or a crash) doesn't end a game. Browsers reconnect by themselves, and the question clock keeps its deadline.
+`dev.py` sets a 1 s graceful-shutdown timeout, because open WebSockets would otherwise stall uvicorn's reload. Set
+`STATE_FILE=""` to keep games in memory only. While testing, the host's **🤖 Test bots** buttons add simulated players
+who answer at random.
 
 Tests: `cd backend && .venv/Scripts/python -m pytest -q` (game engine), then against a running server that serves the
 built frontend (`npm run build` and uvicorn serves `frontend/dist`):

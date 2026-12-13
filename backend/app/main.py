@@ -24,7 +24,10 @@ ROOT = Path(__file__).resolve().parent.parent
 SETS_DIR = ROOT / "sets"
 STATIC_DIR = Path(os.environ.get("STATIC_DIR", ROOT.parent / "frontend" / "dist"))
 
-lobby = Lobby()
+# Games are saved here on every change and restored on start, so a restart (or a --reload while developing)
+# doesn't end them. Set STATE_FILE to "" to keep games in memory only.
+STATE_FILE = os.environ.get("STATE_FILE", str(ROOT / ".state" / "rooms.pickle"))
+lobby = Lobby(STATE_FILE or None)
 
 
 @contextlib.asynccontextmanager
@@ -34,9 +37,13 @@ async def lifespan(_app: FastAPI):
             await asyncio.sleep(600)
             lobby.cleanup()
 
+    restored = lobby.restore()
+    if restored:
+        print(f"Restored {restored} game(s) from {STATE_FILE}")
     task = asyncio.create_task(janitor())
     yield
     task.cancel()
+    lobby.save()
 
 
 app = FastAPI(title="Trivia", lifespan=lifespan)

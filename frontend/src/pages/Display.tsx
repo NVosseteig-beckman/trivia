@@ -262,7 +262,7 @@ function QuestionScene({ state, remaining }: { state: GameState; remaining: numb
         {textual && !showResponses && !revealed ? (
           <div className="d-type-hint">
             {q.type === "numeric" ? <NumberSymbolRegular /> : <KeyboardRegular />}
-            {q.type === "numeric" ? `Enter a number on your phone${q.unit ? ` (${q.unit})` : ""}. Closest guess wins!` : "Type your answer on your phone"}
+            {q.type === "numeric" ? `Enter a number on your phone${q.unit ? ` (${q.unit})` : ""}. ${q.closestWins ? "Closest guess wins!" : "Get close to score!"}` : "Type your answer on your phone"}
           </div>
         ) : (
           (showResponses || !textual) && (

@@ -74,7 +74,7 @@ def test_names():
 
 def test_full_flow_scoring_and_privacy():
     async def body():
-        room = make_room(allAnsweredSeconds=10, leaderboardEvery=2)
+        room = make_room(allAnsweredSeconds=10, leaderboardEvery=2, closestWins=True)
         ada = room.join("Ada", None)
         bob = room.join("Bob", None)
         ca, cb = conn_for(room, "player", ada), conn_for(room, "player", bob)
@@ -274,3 +274,37 @@ def test_bots_answer_and_pick():
         await asyncio.sleep(2.8)
         assert board.phase == "question"  # the bot picked a tile
     run(body())
+
+
+def test_games_survive_restart(tmp_path):
+    state = tmp_path / "rooms.pickle"
+
+    async def first_server():
+        lobby = Lobby(state)
+        room = lobby.create(normalize_set(json.loads(json.dumps(SET))), {"timeLimit": 30})
+        ada = room.join("Ada", None)
+        conn_for(room, "player", ada)
+        room.add_bots(2)
+        room.start()
+        room.answer(ada, 0, 1)
+        lobby.save()
+        return room.code, ada.token, room.host_token
+
+    code, ada_token, host_token = run(first_server())
+
+    async def second_server():
+        lobby = Lobby(state)
+        assert lobby.restore() == 1
+        room = lobby.get(code)
+        assert room.host_token == host_token and room.phase == "question" and room.qi == 0
+        ada = room.player_by_token(ada_token)
+        assert ada and not ada.connected  # until her phone reconnects
+        assert room.rounds[0].answers[ada.id].value == 1
+        assert 25_000 < room.remaining_ms() <= 30_000  # the clock kept its deadline
+        room.timer("set", 0.2)  # the restored timer task still closes the question
+        await asyncio.sleep(0.5)
+        assert room.phase == "reveal"
+        room.next()
+        assert room.phase == "leaderboard"
+
+    run(second_server())

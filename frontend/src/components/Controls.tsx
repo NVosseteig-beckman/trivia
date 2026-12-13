@@ -2,6 +2,41 @@ import { useEffect, useState } from "react";
 import { DEFAULT_SETTINGS, SETTINGS, type SettingDef } from "../lib/meta";
 import type { SetFormat, Settings } from "../lib/types";
 
+/**
+ * A number box that can be cleared and retyped. While focused it keeps its own text, so deleting the last digit or
+ * typing "6" on the way to "60" isn't snapped to a default or a minimum; valid numbers are passed up as you type and
+ * the value is clamped to min/max when you leave the box (or press Enter). An empty box reverts to the last value.
+ */
+export function NumberInput({ value, onChange, min, max, step, className, placeholder }: {
+  value: number | undefined;
+  onChange: (v: number) => void;
+  min?: number;
+  max?: number;
+  step?: number;
+  className?: string;
+  placeholder?: string;
+}) {
+  const [draft, setDraft] = useState<string | null>(null);
+  const clamp = (n: number) => Math.min(max ?? Infinity, Math.max(min ?? -Infinity, n));
+  return (
+    <input type="number" inputMode="decimal" min={min} max={max} step={step} className={className} placeholder={placeholder}
+      value={draft ?? (value === undefined || Number.isNaN(value) ? "" : String(value))}
+      onFocus={() => setDraft(value === undefined || Number.isNaN(value) ? "" : String(value))}
+      onChange={(e) => {
+        const text = e.target.value;
+        setDraft(text);
+        const n = Number(text);
+        if (text.trim() !== "" && Number.isFinite(n)) onChange(n);
+      }}
+      onBlur={() => {
+        const n = Number(draft);
+        if (draft !== null && draft.trim() !== "" && Number.isFinite(n) && clamp(n) !== n) onChange(clamp(n));
+        setDraft(null);
+      }}
+      onKeyDown={(e) => { if (e.key === "Enter") (e.target as HTMLInputElement).blur(); }} />
+  );
+}
+
 export function Toggle({ checked, onChange, label, help, disabled }: {
   checked: boolean;
   onChange: (v: boolean) => void;
@@ -45,9 +80,8 @@ function SettingField({ def, value, onChange, inherited }: {
     <label className="field">
       <span className="field-label">{def.label}</span>
       <span className="input-unit">
-        <input type="number" min={def.min} max={def.max} step={def.step} value={String(value ?? "")}
-          className={inherited ? "inherited" : ""}
-          onChange={(e) => onChange(e.target.value === "" ? undefined : Number(e.target.value))} />
+        <NumberInput min={def.min} max={def.max} step={def.step} value={value as number | undefined}
+          className={inherited ? "inherited" : ""} onChange={onChange} />
         {def.unit && <span>{def.unit}</span>}
       </span>
     </label>
@@ -106,8 +140,8 @@ export function OverridesForm({ value, onChange }: {
               </select>
             ) : (
               <span className="input-unit">
-                <input type="number" min={d.min} max={d.max} step={d.step} value={Number(value[d.key])}
-                  onChange={(e) => onChange({ ...value, [d.key]: Number(e.target.value) })} />
+                <NumberInput min={d.min} max={d.max} step={d.step} value={Number(value[d.key])}
+                  onChange={(n) => onChange({ ...value, [d.key]: n })} />
                 {d.unit && <span>{d.unit}</span>}
               </span>
             ))}

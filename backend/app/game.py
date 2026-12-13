@@ -11,6 +11,8 @@ from __future__ import annotations
 import asyncio
 import csv
 import io
+import os
+import pickle
 import random
 import secrets
 import statistics
@@ -50,7 +52,7 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "speedBonus": True,            # faster correct answers score more (50% to 100%)
     "allowAnswerChange": True,     # players may change their answer until time is up
     "shuffleChoices": False,       # shuffle multiple choice options
-    "closestWins": True,           # numeric: the closest guess also counts as correct
+    "closestWins": False,          # numeric: the closest guess also counts as correct (even outside the tolerance)
     "showResponsesOnDisplay": False,  # live response breakdown on the projector during questions
     "autoReveal": True,            # reveal the answer as soon as time is up
     "allAnsweredSeconds": 10,      # when everyone has answered, cut the timer to this (-1 off, 0 end now)
@@ -198,6 +200,38 @@ class Room:
         self._timer_gen = 0
         self._wake = asyncio.Event()
         self._flush_handle: asyncio.TimerHandle | None = None
+        self.on_change = None  # set by the Lobby to save state to disk
+
+    # ------------------------------------------------------------ save / restore (survives server restarts)
+
+    _TRANSIENT = ("conns", "_wake", "_flush_handle", "on_change")
+
+    def __getstate__(self) -> dict:
+        return {k: v for k, v in self.__dict__.items() if k not in self._TRANSIENT}
+
+    def __setstate__(self, state: dict) -> None:
+        self.__dict__.update(state)
+        self.conns = set()
+        self._wake = asyncio.Event()
+        self._flush_handle = None
+        self.on_change = None
+        self.settings = clean_settings(self.settings)  # picks up settings added since the save
+        for p in self.players.values():
+            p.conns = 0
+
+    def resume(self) -> None:
+        """Restart the clock and the bots after a restore (needs the running event loop)."""
+        loop = asyncio.get_running_loop()
+        self._timer_gen += 1
+        if self.phase == "question" and self.current:
+            loop.create_task(self._run_timer(self._timer_gen))
+            for p in self.players.values():
+                if p.bot and p.id not in self.current.answers:
+                    self._schedule_bot(p)
+        elif self.phase == "board":
+            picker = self.players.get(self.picker_id or "")
+            if self.settings["boardPicker"] == "player" and picker and picker.bot:
+                loop.create_task(self._bot_pick(self._timer_gen))
 
     # ------------------------------------------------------------ plumbing
 
@@ -219,6 +253,8 @@ class Room:
         self._flush_handle = None
         for conn in list(self.conns):
             conn.mark_dirty()
+        if self.on_change:
+            self.on_change()
 
     def attach(self, conn: Conn) -> None:
         self.conns.add(conn)
@@ -757,6 +793,7 @@ class Room:
             "points": rnd.settings["points"] if TYPES[q["type"]]["scored"] else 0,
             "timeLimit": rnd.settings["timeLimit"],
             "allowAnswerChange": rnd.settings["allowAnswerChange"],
+            "closestWins": rnd.settings["closestWins"],
             "skipped": rnd.skipped,
         }
         if "choices" in q:
@@ -958,10 +995,52 @@ class Room:
 
 
 class Lobby:
-    """All rooms on this server."""
+    """All rooms on this server. With a state file, rooms are saved on every change and restored on start, so games
+    survive server restarts (hot reloads while developing, or a restart on the host)."""
 
-    def __init__(self) -> None:
+    def __init__(self, state_file: str | os.PathLike | None = None) -> None:
         self.rooms: dict[str, Room] = {}
+        self.state_file = state_file
+        self._save_handle: asyncio.TimerHandle | None = None
+
+    def _watch(self, room: Room) -> None:
+        room.on_change = self.save_soon
+
+    def save_soon(self) -> None:
+        if not self.state_file or self._save_handle is not None:
+            return
+        self._save_handle = asyncio.get_running_loop().call_later(0.5, self.save)
+
+    def save(self) -> None:
+        self._save_handle = None
+        if not self.state_file:
+            return
+        tmp = f"{self.state_file}.tmp"
+        try:
+            os.makedirs(os.path.dirname(os.path.abspath(self.state_file)), exist_ok=True)
+            with open(tmp, "wb") as f:
+                pickle.dump({"version": 1, "rooms": self.rooms}, f)
+            os.replace(tmp, self.state_file)
+        except Exception as exc:  # noqa: BLE001 - never let saving break the game
+            print(f"Could not save game state: {exc}")
+
+    def restore(self) -> int:
+        """Load saved rooms and restart their timers. Call from inside the running event loop."""
+        if not self.state_file or not os.path.exists(self.state_file):
+            return 0
+        try:
+            with open(self.state_file, "rb") as f:  # our own file, written by save()
+                data = pickle.load(f)
+            rooms: dict[str, Room] = data["rooms"]
+        except Exception as exc:  # noqa: BLE001 - a stale or incompatible file just means a fresh start
+            print(f"Could not restore game state ({exc}); starting fresh")
+            return 0
+        for code, room in rooms.items():
+            self.rooms[code] = room
+            self._watch(room)
+            room.resume()
+        self.cleanup()
+        return len(rooms)
 
     def create(self, qset: dict, settings: dict) -> Room:
         for _ in range(1000):
@@ -970,6 +1049,8 @@ class Lobby:
                 break
         room = Room(code, qset, settings)
         self.rooms[code] = room
+        self._watch(room)
+        self.save_soon()
         return room
 
     def get(self, code: str) -> Room | None:
@@ -981,3 +1062,4 @@ class Lobby:
             if room.last_activity < cutoff and not room.conns:
                 room._timer_gen += 1
                 del self.rooms[code]
+                self.save_soon()

@@ -1,7 +1,7 @@
 {
   "id": "numbers-game",
   "title": "Numbers Game",
-  "description": "Estimate it! Closest guess wins, so give it your best shot.",
+  "description": "Estimate it! Land within the margin to score, so give it your best shot.",
   "order": 6,
   "questions": [
     {

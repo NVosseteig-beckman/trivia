@@ -75,6 +75,7 @@ export interface LiveQuestion {
   points: number;
   timeLimit: number;
   allowAnswerChange: boolean;
+  closestWins?: boolean;
   skipped: boolean;
   choices?: string[];
   // after reveal (always for host)

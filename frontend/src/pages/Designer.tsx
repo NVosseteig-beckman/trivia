@@ -7,7 +7,7 @@ import {
   CheckboxUncheckedRegular,
 } from "@fluentui/react-icons";
 import { SilverBar, Wordmark } from "../components/Brand";
-import { OverridesForm, SettingsForm, useToast } from "../components/Controls";
+import { NumberInput, OverridesForm, SettingsForm, useToast } from "../components/Controls";
 import { BoardGrid } from "../components/Board";
 import {
   blankQuestion, choiceColor, convertQuestion, DEFAULT_SETTINGS, LETTERS, questionProblems, setProblems, TYPE_INFO,
@@ -477,11 +477,11 @@ function QuestionEditor({ q, index, count, board, categories, onChange, onRemove
         <div className="field-row">
           <label className="field">
             <span className="field-label">Answer</span>
-            <input type="number" value={q.answer ?? ""} onChange={(e) => set({ answer: e.target.value === "" ? undefined : Number(e.target.value) })} />
+            <NumberInput value={q.answer} onChange={(n) => set({ answer: n })} placeholder="e.g. 1969" />
           </label>
           <label className="field">
             <span className="field-label">Counts as right within ±</span>
-            <input type="number" min={0} value={q.tolerance ?? 0} onChange={(e) => set({ tolerance: Math.abs(Number(e.target.value)) })} />
+            <NumberInput min={0} value={q.tolerance ?? 0} onChange={(n) => set({ tolerance: Math.abs(n) })} />
           </label>
           <label className="field">
             <span className="field-label">Unit (optional)</span>
