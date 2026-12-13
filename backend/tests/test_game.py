@@ -213,7 +213,7 @@ BOARD = {
 def test_board_flow():
     async def body():
         room = Lobby().create(normalize_set(json.loads(json.dumps(BOARD))),
-                              {"boardPicker": "player", "speedBonus": False, "wrongPenalty": True,
+                              {"boardPicker": "player", "speedBonus": False, "wrongPenalty": True, "allAnsweredSeconds": -1,
                                "leaderboardEvery": 0})
         ada, bob = room.join("Ada", None), room.join("Bob", None)
         ca, cb = conn_for(room, "player", ada), conn_for(room, "player", bob)
@@ -312,7 +312,7 @@ def test_games_survive_restart(tmp_path):
 
 def test_host_gives_points_and_changes_correct_answer():
     async def body():
-        room = make_room(speedBonus=False, leaderboardEvery=0)
+        room = make_room(speedBonus=False, leaderboardEvery=0, allAnsweredSeconds=-1)
         ada, bob = room.join("Ada", None), room.join("Bob", None)
         ca = conn_for(room, "player", ada)
         conn_for(room, "player", bob)
@@ -414,4 +414,45 @@ def test_review_hover_and_relaxed_names():
         view = room.review(0)
         assert view["question"]["correct"] == [0] and view["breakdown"]["counts"] == [1, 0]
         assert view["players"][0]["name"] == "test3" and view["players"][0]["result"]["correct"]
+    run(body())
+
+
+def test_question_ends_as_soon_as_everyone_answers_by_default():
+    async def body():
+        room = make_room()
+        ada, bob = room.join("Ada", None), room.join("Bob", None)
+        conn_for(room, "player", ada), conn_for(room, "player", bob)
+        room.start()
+        room.answer(ada, 0, 1)
+        assert room.phase == "question"
+        room.answer(bob, 0, 0)
+        assert room.phase == "reveal"
+    run(body())
+
+
+def test_fix_and_show_a_past_question():
+    async def body():
+        room = make_room(speedBonus=False, leaderboardEvery=0, allAnsweredSeconds=-1)
+        ada, bob = room.join("Ada", None), room.join("Bob", None)
+        ca, display = conn_for(room, "player", ada), conn_for(room, "display")
+        room.start()
+        room.answer(ada, 0, 0)  # wrong ("3")
+        room.answer(bob, 0, 1)
+        room.next()
+        room.next()  # on to question 2
+        assert room.qi == 1 and ada.score == 0
+        room.set_correct([0, 1], 0)  # host accepts "3" too, from the review screen
+        assert ada.score == 1000 and room.rounds[0].correct_override == [0, 1]
+        room.set_recap(0)
+        recap = room.snapshot(ca)["recap"]
+        assert recap["answer"] == 0 and recap["result"]["correct"] and recap["question"]["prompt"] == "2+2?"
+        assert room.snapshot(display)["recap"]["breakdown"]["counts"] == [1, 1, 0]
+        with pytest.raises(GameError):
+            room.set_recap(1)  # still being answered
+        room.set_recap(None)
+        assert "recap" not in room.snapshot(ca)
+        room.set_recap(0)
+        room.next()
+        room.next()  # a new question clears it
+        assert room.recap is None
     run(body())

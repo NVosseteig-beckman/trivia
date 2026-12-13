@@ -69,7 +69,7 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "showResponsesOnDisplay": False,  # live response breakdown on the projector during questions
     "showJoinOnDisplay": False,    # keep the join QR code and game code on the projector during the game
     "autoReveal": True,            # reveal the answer as soon as time is up
-    "allAnsweredSeconds": 10,      # when everyone has answered, cut the timer to this (-1 off, 0 end now)
+    "allAnsweredSeconds": 0,       # when everyone has answered, cut the timer to this (-1 off, 0 end now)
     "leaderboardEvery": 10,        # leaderboard after every N questions (0 = only at the end)
     "showQuestionOnPhones": True,  # show the question text on phones too
     "allowLateJoin": True,         # players may join after the game has started
@@ -229,6 +229,7 @@ class Room:
         self._advance_key: tuple | None = None  # (phase, qi) the countdown belongs to
         self._adv_gen = 0
         self.hover: int | None = None  # board tile the host is pointing at (shown on the big screen)
+        self.recap: int | None = None  # a past question the host is showing everyone again
 
     # ------------------------------------------------------------ save / restore (survives server restarts)
 
@@ -246,7 +247,8 @@ class Room:
         self.settings = clean_settings(self.settings)  # picks up settings added since the save
         self.__dict__.setdefault("adjustments", {})
         for key, value in (("advance_at", None), ("advance_left", None), ("advance_total", 0), ("_advance_key", None),
-                           ("_adv_gen", 0), ("hover", None), ("pool_source", None)):
+                           ("_adv_gen", 0), ("hover", None), ("pool_source", None),
+                           ("recap", None)):
             self.__dict__.setdefault(key, value)
         for p in self.players.values():
             p.conns = 0
@@ -572,6 +574,22 @@ class Room:
                 "remaining": self.advance_left if self.advance_at is None else max(0, self.advance_at - now_ms()),
                 "total": self.advance_total}
 
+    def set_recap(self, index: Any) -> None:
+        """Show (or stop showing) a finished question on the big screen and phones: the answer, the results and,
+        on each phone, what that player answered."""
+        if index is None:
+            self.recap = None
+        else:
+            rnd = self.rounds.get(index) if isinstance(index, int) else None
+            if rnd is None or not rnd.graded or (self.phase == "question" and index == self.qi):
+                raise GameError("You can show a question once it's finished")
+            self.recap = index
+        self.broadcast_now()
+
+    def _recap_round(self) -> Round | None:
+        rnd = self.rounds.get(self.recap) if self.recap is not None else None
+        return rnd if rnd is not None and rnd.graded else None
+
     def set_hover(self, index: Any) -> None:
         """The host pointing at a board tile; the big screen highlights it for the room."""
         value = index if isinstance(index, int) and self.phase == "board" and index in self._remaining_tiles() else None
@@ -606,6 +624,7 @@ class Room:
     def _start_question(self, index: int) -> None:
         self._cancel_advance()
         self.hover = None
+        self.recap = None
         q = dict(self.questions[index])
         eff = self.question_settings(q)
         if eff["shuffleChoices"] and q["type"] in ("multiple_choice", "poll"):
@@ -742,6 +761,7 @@ class Room:
 
     def finish(self) -> None:
         self._cancel_advance()
+        self.recap = None
         self._timer_gen += 1
         self._wake.set()
         if self.phase == "question" and self.current:
@@ -752,6 +772,7 @@ class Room:
 
     def play_again(self) -> None:
         self._cancel_advance()
+        self.recap = None
         self._timer_gen += 1
         self._wake.set()
         if self.pool_source:
@@ -818,7 +839,7 @@ class Room:
                 points = -base
             results[pid] = {"correct": correct, "points": points}
         rnd.results = results
-        if self.format == "board" and scored:
+        if self.format == "board" and scored and rnd.index == self.qi:  # regrading an old round doesn't move the turn
             winners = [(rnd.answers[pid].remaining, pid) for pid, r in results.items()
                        if r["correct"] and pid in self.players]
             if winners:
@@ -830,10 +851,16 @@ class Room:
     def _correct(rnd: Round) -> list[int]:
         return rnd.correct_override if rnd.correct_override is not None else rnd.question.get("correct", [])
 
-    def set_correct(self, indexes: Any) -> None:
+    def _round_for(self, index: Any) -> Round | None:
+        """The current round, or a past one when the host is fixing it from the review screen."""
+        if index is None:
+            return self.current
+        return self.rounds.get(index) if isinstance(index, int) else None
+
+    def set_correct(self, indexes: Any, index: Any = None) -> None:
         """Host changes which choices count as correct after the question closed (a bad or ambiguous question),
         e.g. accept B as well as C, or every choice to give everyone who answered their points."""
-        rnd = self.current
+        rnd = self._round_for(index)
         q = rnd.question if rnd else None
         if rnd is None or not rnd.graded or q["type"] not in ("multiple_choice", "true_false"):
             raise GameError("You can change the right answer once time is up")
@@ -862,9 +889,9 @@ class Room:
         self._recompute_scores()
         self.broadcast_now()
 
-    def override(self, key: Any, correct: Any) -> None:
+    def override(self, key: Any, correct: Any, index: Any = None) -> None:
         """Host marks a free text answer group right or wrong (after the question closed)."""
-        rnd = self.current
+        rnd = self._round_for(index)
         if rnd is None or not rnd.graded or rnd.question["type"] != "free_text":
             raise GameError("You can only adjust free text answers after time is up")
         rnd.overrides[normalize_text(str(key))] = bool(correct)
@@ -1074,6 +1101,14 @@ class Room:
                         nearest = min(ahead, key=lambda o: o.score)
                         me["ahead"] = {"name": nearest.name, "gap": nearest.score - p.score}
                 base["me"] = me
+                past = self._recap_round()
+                if past is not None:
+                    ans = past.answers.get(p.id)
+                    base["recap"] = {
+                        "question": self._question_view(past, with_answer=True),
+                        "answer": ans.value if ans is not None else None,
+                        "result": past.results.get(p.id),
+                    }
             base["avatars"] = AVATARS
             return base
 
@@ -1087,6 +1122,10 @@ class Room:
                     base["breakdown"] = self._breakdown(rnd, censor=True)
             if self.phase in ("leaderboard", "final", "reveal", "board"):
                 base["leaderboard"] = self._leaderboard(10 if self.phase != "final" else 50)
+            past = self._recap_round()
+            if past is not None:
+                base["recap"] = {"question": self._question_view(past, with_answer=True),
+                                 "breakdown": self._breakdown(past, censor=True)}
             return base
 
         # host
@@ -1126,6 +1165,8 @@ class Room:
             base["nextQuestion"] = {"index": nxt, "type": q["type"], "prompt": q["prompt"]}
         base["leaderboardDue"] = self.phase == "reveal" and self._leaderboard_due() and nxt < len(self.questions)
         base["leaderboard"] = self._leaderboard()
+        if self._recap_round() is not None:
+            base["recapIndex"] = self.recap
         return base
 
     def review(self, index: int) -> dict | None:

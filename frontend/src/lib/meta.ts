@@ -121,7 +121,7 @@ export const SETTINGS: SettingDef[] = [
   { key: "timeLimit", label: "Time per question", kind: "number", min: 5, max: 600, step: 5, unit: "s", group: "Timing", perQuestion: true },
   {
     key: "allAnsweredSeconds", label: "When everyone has answered", kind: "select", group: "Timing",
-    options: [[10, "Wrap up in 10 seconds"], [5, "Wrap up in 5 seconds"], [15, "Wrap up in 15 seconds"], [0, "End right away"], [-1, "Keep the full timer"]],
+    options: [[0, "End right away"], [5, "Wrap up in 5 seconds"], [10, "Wrap up in 10 seconds"], [15, "Wrap up in 15 seconds"], [-1, "Keep the full timer"]],
   },
   { key: "autoReveal", label: "Reveal the answer when time's up", help: "Off: wait for you to press Reveal", kind: "bool", group: "Timing" },
   { key: "points", label: "Points per question", kind: "number", min: 0, max: 100000, step: 100, group: "Scoring", perQuestion: true, formats: ["sequence"] },
@@ -158,7 +158,7 @@ export const DEFAULT_SETTINGS: Settings = {
   closestWins: false,
   showResponsesOnDisplay: false,
   autoReveal: true,
-  allAnsweredSeconds: 10,
+  allAnsweredSeconds: 0,
   leaderboardEvery: 10,
   showQuestionOnPhones: true,
   allowLateJoin: true,

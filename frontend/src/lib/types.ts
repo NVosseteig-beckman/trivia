@@ -160,6 +160,15 @@ export interface GameState {
   autoAdvance?: { deadline: number | null; paused: boolean; remaining: number; total: number };
   /** Board format: the open tile the host is pointing at. */
   hover?: number;
+  /** A finished question the host is showing everyone again (display: with results; player: with their answer). */
+  recap?: {
+    question: LiveQuestion;
+    breakdown?: Breakdown;
+    answer?: number | string | null;
+    result?: { correct: boolean; points: number } | null;
+  };
+  /** Host: index of the question currently being shown again. */
+  recapIndex?: number;
   question?: LiveQuestion;
   format?: SetFormat;
   board?: BoardColumn[];

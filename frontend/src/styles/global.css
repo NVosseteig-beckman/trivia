@@ -285,6 +285,25 @@ button.score-pill:active { transform: scale(.95); }
 .sl-name { flex: 1; min-width: 0; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sl-name small { color: var(--hi700); font-weight: 700; }
 .sl-score { font-variant-numeric: tabular-nums; }
+.recap-card { max-height: 88dvh; }
+.recap-body { padding: 4px 18px 20px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; }
+.recap-prompt { font-size: 1.15rem; font-weight: 700; line-height: 1.35; }
+.recap-you { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px; background: var(--n100); font-size: 1rem; }
+.recap-you svg { font-size: 22px; flex-shrink: 0; }
+.recap-you.right { background: var(--success-light); color: var(--success-dark); }
+.recap-you.wrong { background: #FDEFF0; color: var(--error); }
+.recap-you span { color: var(--ink); flex: 1; }
+.recap-pts { margin-left: auto; }
+/* board games: countdown to the next tile on phones */
+.continue-bar {
+  position: sticky; bottom: 0; margin: 10px auto 0; width: 100%; max-width: 560px; display: flex; flex-direction: column; gap: 6px;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); text-align: center; font-weight: 650; color: var(--hi700);
+  background: var(--hi050); border-radius: 14px 14px 0 0; animation: slide-in .3s ease-out both;
+}
+.continue-bar.paused { color: var(--ink-2); background: var(--n100); }
+.continue-track { height: 6px; border-radius: 99px; background: rgba(0, 122, 203, .18); overflow: hidden; }
+.continue-track > div { height: 100%; background: var(--hi500); transform-origin: left; transition: transform .1s linear; }
+.continue-bar.paused .continue-track > div { background: var(--n300); }
 
 .join-form { display: flex; flex-direction: column; gap: 18px; padding: 8px 0 20px; }
 .join-title { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
@@ -759,6 +778,7 @@ button.score-pill:active { transform: scale(.95); }
 .d-join-code { font-size: 60px; font-weight: 800; letter-spacing: .14em; color: var(--ink); line-height: 1; }
 .bar-warn { font-weight: 700; color: var(--bc-red-dark); }
 .display-scene { position: absolute; inset: 0 0 64px 0; padding: 48px 64px 32px; display: flex; flex-direction: column; }
+.display-scene.d-recap { z-index: 3; background: radial-gradient(1400px 700px at 50% -20%, #FFFFFF 0%, var(--bg) 70%); }
 .display-tools { position: fixed; top: 12px; right: 12px; display: flex; gap: 8px; transition: opacity .4s; z-index: 10; }
 .display-root.idle .display-tools { opacity: 0; }
 .display-tools button {

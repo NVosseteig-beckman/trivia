@@ -89,6 +89,9 @@ export function Display() {
           </motion.div>
         </AnimatePresence>
         <AnimatePresence>
+          {state?.recap && <RecapScene key={state.recap.question.index} recap={state.recap} />}
+        </AnimatePresence>
+        <AnimatePresence>
           {state && state.showJoin && state.phase !== "lobby" && (
             <motion.div className="d-join-card" initial={{ opacity: 0, scale: 0.8, y: 20 }} animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.8, y: 20 }} transition={{ type: "spring", stiffness: 300, damping: 24 }}>
@@ -139,6 +142,36 @@ function useDisplaySounds(state: GameState | null, remaining: number) {
     if (state?.phase === "question" && !state.timer?.paused && sec <= 5 && sec > 0 && sec !== prev.current.sec) sfx.tick();
     prev.current.sec = sec;
   }, [remaining, state?.phase, state?.timer?.paused]);
+}
+
+/** A finished question the host is showing again: the question, its answer and how the room voted. */
+function RecapScene({ recap }: { recap: NonNullable<GameState["recap"]> }) {
+  const q = recap.question;
+  const choice = !!q.choices;
+  const answerText = q.answerText ?? (q.correct ?? []).map((i) => `${q.type === "true_false" ? "" : LETTERS[i] + ". "}${q.choices?.[i]}`).join(" / ");
+  return (
+    <motion.div className="display-scene d-recap" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 40 }}
+      transition={{ type: "spring", stiffness: 220, damping: 28 }}>
+      <div className="d-question">
+        <div className="d-q-head">
+          <span className="d-chip">Looking back · Question {q.index + 1}</span>
+          {q.category && <span className="d-chip soft">{q.category}</span>}
+        </div>
+        <h1 className={`d-prompt ${q.prompt.length > 90 ? "long" : ""}`}>{q.prompt}</h1>
+        <div className="d-q-body">
+          {q.type !== "poll" && !choice && answerText && (
+            <div className="d-answer-big"><CheckmarkCircleFilled /> {answerText}</div>
+          )}
+          <div className={choice ? "d-choices" : "d-text-responses"}>
+            {choice ? <ResultsChart q={q} breakdown={recap.breakdown} /> : <ResponsesView q={q} breakdown={recap.breakdown} revealed size="lg" />}
+          </div>
+        </div>
+        {q.explanation && (
+          <div className="d-q-foot"><div className="d-explain"><LightbulbFilamentRegular /> <span>{q.explanation}</span></div></div>
+        )}
+      </div>
+    </motion.div>
+  );
 }
 
 function Message({ title, text }: { title: string; text: string }) {

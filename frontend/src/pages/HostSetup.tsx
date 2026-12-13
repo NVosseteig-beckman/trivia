@@ -59,7 +59,7 @@ export function HostSetup() {
   const all = useMemo(() => [...mine, ...(builtin ?? [])], [mine, builtin]);
   const [selectedId, setSelectedId] = useState<string | null>(params.get("set"));
   const selected = all.find((s) => s.id === selectedId) ?? (builtin ? builtin[0] : undefined);
-  const [settings, setSettings] = useState<Settings>({ ...DEFAULT_SETTINGS, ...(store.hostPrefs() as Partial<Settings>) });
+  const [settings, setSettings] = useState<Settings>({ ...DEFAULT_SETTINGS, ...rememberedPrefs() });
   const [openDisplay, setOpenDisplay] = useState(true);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
@@ -72,7 +72,7 @@ export function HostSetup() {
   }, [last?.code]);
 
   useEffect(() => {
-    if (selected) setSettings({ ...DEFAULT_SETTINGS, ...(store.hostPrefs() as Partial<Settings>), ...(selected.settings ?? {}) });
+    if (selected) setSettings({ ...DEFAULT_SETTINGS, ...rememberedPrefs(), ...(selected.settings ?? {}) });
   }, [selected?.id]);
 
   const problems = selected ? setProblems(selected) : [];
@@ -149,7 +149,9 @@ export function HostSetup() {
 }
 
 /** Remember the host's room-level preferences, but not scoring/timing values, which sets may define themselves. */
-const REMEMBERED: (keyof Settings)[] = ["showResponsesOnDisplay", "allAnsweredSeconds", "showQuestionOnPhones", "allowLateJoin", "autoReveal"];
+const REMEMBERED: (keyof Settings)[] = ["showResponsesOnDisplay", "showQuestionOnPhones", "allowLateJoin", "autoReveal"];
+/** Saved host preferences, limited to the ones we still remember (older saves may hold options whose default changed). */
+const rememberedPrefs = () => Object.fromEntries(Object.entries(store.hostPrefs()).filter(([k]) => (REMEMBERED as string[]).includes(k))) as Partial<Settings>;
 function splitPrefs(s: Settings) {
   return { tunables: Object.fromEntries(REMEMBERED.map((k) => [k, s[k]])) };
 }

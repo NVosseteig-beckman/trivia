@@ -10,6 +10,7 @@ import {
 } from "@fluentui/react-icons";
 import { useAdvanceRemaining, useGameSocket, useRemaining } from "../lib/socket";
 import { ReviewModal } from "../components/ReviewModal";
+import { CorrectEditor } from "../components/CorrectEditor";
 import { store } from "../lib/storage";
 import { choiceColor, fmtNumber, joinUrl, LETTERS, prettyHost, TYPE_INFO } from "../lib/meta";
 import type { GameState, PlayerSummary } from "../lib/types";
@@ -46,7 +47,8 @@ export function HostControl() {
   // Tag every host command with the phase and question it was meant for, so a double press can't skip a step.
   const send = useCallback((msg: Record<string, unknown>) => {
     const s = game.state;
-    return game.send(s && !["settings", "kick", "add_bots", "remove_bots", "adjust"].includes(String(msg.type)) ? { phase: s.phase, qIndex: s.qIndex, ...msg } : msg);
+    const untagged = ["settings", "kick", "add_bots", "remove_bots", "adjust", "recap"].includes(String(msg.type)) || "round" in msg;
+    return game.send(s && !untagged ? { phase: s.phase, qIndex: s.qIndex, ...msg } : msg);
   }, [game.send, game.state]);
   const toast = useToast();
   const [showSettings, setShowSettings] = useState(false);
@@ -221,7 +223,7 @@ export function HostControl() {
         )}
       </footer>
       {reviewing !== null && token && (
-        <ReviewModal code={code} token={token} index={reviewing} played={playedIndexes(state)}
+        <ReviewModal code={code} token={token} index={reviewing} played={playedIndexes(state)} state={state} send={send}
           onClose={() => setReviewing(null)} onGo={setReviewing} />
       )}
       <ConnectionBanner status={status} />
@@ -603,34 +605,3 @@ function Progress({ state, onReview }: { state: GameState; onReview: (index: num
   );
 }
 
-/** After a choice question closes: change which choices count as correct (scores update instantly). */
-function CorrectEditor({ q, onSet }: { q: NonNullable<GameState["question"]>; onSet: (indexes: number[]) => void }) {
-  const choices = q.choices ?? [];
-  const correct = new Set(q.correct ?? []);
-  const toggle = (i: number) => {
-    const next = new Set(correct);
-    if (next.has(i)) next.delete(i); else next.add(i);
-    if (next.size) onSet([...next].sort());
-  };
-  return (
-    <div className="correct-editor">
-      <span className="muted small">Counts as correct</span>
-      <div className="correct-chips">
-        {choices.map((c, i) => (
-          <button key={i} className={`correct-chip ${correct.has(i) ? "on" : ""}`} onClick={() => toggle(i)}
-            title={correct.has(i) ? `Stop accepting ${c}` : `Also accept ${c}`}>
-            {correct.has(i) ? <CheckmarkCircleFilled /> : <CircleRegular />}
-            {q.type === "true_false" ? c : LETTERS[i]}
-          </button>
-        ))}
-      </div>
-      {q.type === "multiple_choice" && correct.size < choices.length && (
-        <button className="btn btn-ghost btn-sm" onClick={() => onSet(choices.map((_, i) => i))}
-          title="Throw the question out in everyone's favour: every answer scores">Accept every answer</button>
-      )}
-      {q.correctChanged && q.originalCorrect && (
-        <button className="btn btn-ghost btn-sm" onClick={() => onSet(q.originalCorrect!)}>Reset</button>
-      )}
-    </div>
-  );
-}

@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { CheckmarkCircleFilled, ChevronLeftRegular, ChevronRightRegular, DismissCircleFilled, DismissRegular } from "@fluentui/react-icons";
+import { CheckmarkCircleFilled, ChevronLeftRegular, ChevronRightRegular, DismissCircleFilled, DismissRegular, EyeOffRegular, MegaphoneRegular } from "@fluentui/react-icons";
 import { choiceColor, fmtNumber, LETTERS, TYPE_INFO } from "../lib/meta";
-import type { Breakdown, LiveQuestion } from "../lib/types";
+import type { Breakdown, GameState, LiveQuestion } from "../lib/types";
 import { ResponsesView } from "./Results";
+import { CorrectEditor } from "./CorrectEditor";
 
 interface ReviewRow {
   id: string; name: string; avatar: string; bot: boolean;
@@ -11,18 +12,32 @@ interface ReviewRow {
 }
 interface Review { question: LiveQuestion; breakdown: Breakdown; graded: boolean; players: ReviewRow[]; answeredCount: number }
 
-/** Host only: look back at a question that's already been played (read-only; the game carries on underneath). */
-export function ReviewModal({ code, token, index, played, onClose, onGo }: {
+/**
+ * Host: look back at a question that's already been played (the game carries on underneath). The host can fix which
+ * answers count (scores update) and show the question again on the big screen and every phone, where each player
+ * also sees what they answered.
+ */
+export function ReviewModal({ code, token, index, played, state, send, onClose, onGo }: {
   code: string;
   token: string;
   index: number;
   /** Indexes of every played question, in play order, for the previous/next buttons. */
   played: number[];
+  state: GameState;
+  send: (msg: Record<string, unknown>) => boolean;
   onClose: () => void;
   onGo: (index: number) => void;
 }) {
   const [data, setData] = useState<Review | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [tick, setTick] = useState(0);
+  // Reload after a fix (and whenever scores move) so the breakdown and marks stay current.
+  const scoresKey = (state.players ?? []).map((p) => p.score).join(",");
+  const fix = (msg: Record<string, unknown>) => {
+    send({ ...msg, round: index });
+    window.setTimeout(() => setTick((t) => t + 1), 250);
+  };
+  const showing = state.recapIndex === index;
   useEffect(() => {
     let live = true;
     setError(null);
@@ -31,7 +46,7 @@ export function ReviewModal({ code, token, index, played, onClose, onGo }: {
       .then((d) => live && setData(d))
       .catch((e) => live && setError(String(e.message ?? e)));
     return () => { live = false; };
-  }, [code, token, index]);
+  }, [code, token, index, tick, scoresKey]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
     window.addEventListener("keydown", onKey, true);
@@ -57,7 +72,13 @@ export function ReviewModal({ code, token, index, played, onClose, onGo }: {
           {q?.category && <span className="chip chip-soft">{q.category}</span>}
           {q?.skipped && <span className="chip">Skipped</span>}
           <span className="spacer" />
-          <span className="muted small">Only you can see this</span>
+          {data?.graded && (
+            <button className={`btn ${showing ? "btn-primary" : "btn-ghost"} btn-sm`} onClick={() => send({ type: "recap", index: showing ? null : index })}
+              title="Show this question, its answer and the results on the big screen; each phone also shows what that player answered">
+              {showing ? <><EyeOffRegular /> Stop showing</> : <><MegaphoneRegular /> Show everyone</>}
+            </button>
+          )}
+          {!showing && <span className="muted small">Only you can see this</span>}
           <button className="btn btn-ghost btn-icon" onClick={onClose} aria-label="Close"><DismissRegular /></button>
         </div>
         <div className="modal-body">
@@ -70,7 +91,14 @@ export function ReviewModal({ code, token, index, played, onClose, onGo }: {
                 <p className="sq-answer"><CheckmarkCircleFilled /> Answer: <b>{answerText}</b>
                   {q.correctChanged && <span className="chip chip-soft">changed by you</span>}</p>
               )}
-              <ResponsesView q={q} breakdown={data.breakdown} revealed={data.graded} size="md" />
+              <ResponsesView q={q} breakdown={data.breakdown} revealed={data.graded} size="md" mark
+                onToggle={data.graded && q.type === "free_text" ? (key, correct) => fix({ type: "override", key, correct }) : undefined} />
+              {data.graded && (q.type === "multiple_choice" || q.type === "true_false") && (
+                <CorrectEditor q={q} onSet={(indexes) => fix({ type: "set_correct", indexes })} />
+              )}
+              {data.graded && q.type === "free_text" && (
+                <p className="muted small">Tap ✓ or ✗ on any answer to change whether it counts; scores update instantly.</p>
+              )}
               {q.explanation && <p className="muted">{q.explanation}</p>}
               <h3>Players <span className="muted">{data.answeredCount} answered</span></h3>
               <ul className="player-list review-players">

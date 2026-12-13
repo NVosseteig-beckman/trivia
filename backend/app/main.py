@@ -273,11 +273,11 @@ def _handle(room: Room, conn: Conn, msg: dict) -> None:
     elif kind == "show_display":
         room.set_show_display(msg.get("show"))
     elif kind == "set_correct":
-        room.set_correct(msg.get("indexes"))
+        room.set_correct(msg.get("indexes"), msg.get("round"))
     elif kind == "adjust":
         room.adjust(msg.get("playerId"), msg.get("delta"))
     elif kind == "override":
-        room.override(msg.get("key"), msg.get("correct"))
+        room.override(msg.get("key"), msg.get("correct"), msg.get("round"))
     elif kind == "add_bots":
         room.add_bots(msg.get("count"))
     elif kind == "remove_bots":
@@ -288,6 +288,8 @@ def _handle(room: Room, conn: Conn, msg: dict) -> None:
         room.update_settings(msg.get("settings"))
     elif kind == "advance":
         room.pause_advance(msg.get("paused"))
+    elif kind == "recap":
+        room.set_recap(msg.get("index"))
     elif kind == "hover":
         room.set_hover(msg.get("index"))
 

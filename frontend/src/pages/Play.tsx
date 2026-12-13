@@ -6,7 +6,7 @@ import {
   ArrowRightFilled, CheckmarkCircleFilled, CheckmarkFilled, DismissCircleFilled, EditRegular, HourglassHalfRegular,
   PeopleRegular, SendFilled, DismissRegular, TrophyRegular,
 } from "@fluentui/react-icons";
-import { useGameSocket, useRemaining } from "../lib/socket";
+import { useAdvanceRemaining, useGameSocket, useRemaining } from "../lib/socket";
 import { store } from "../lib/storage";
 import { choiceColor, fmtNumber, LETTERS, ordinal } from "../lib/meta";
 import type { GameState, LeaderRow, LiveQuestion } from "../lib/types";
@@ -150,6 +150,9 @@ function PlayerGame({ game }: { game: ReturnType<typeof useGameSocket> }) {
   const me = state.me!;
   const remaining = useRemaining(state, game.offset);
   const [standings, setStandings] = useState(false);
+  // A past question the host is showing again; players can close it (it comes back if the host shows another).
+  const [closedRecap, setClosedRecap] = useState<number | null>(null);
+  const recap = state.recap && state.recap.question.index !== closedRecap ? state.recap : null;
   const header = (
     <header className="phone-header">
       <span className="me-chip"><span className="me-avatar">{me.avatar}</span><span className="me-name">{me.name}</span></span>
@@ -194,12 +197,63 @@ function PlayerGame({ game }: { game: ReturnType<typeof useGameSocket> }) {
           {body}
         </motion.div>
       </AnimatePresence>
+      {(state.phase === "reveal" || state.phase === "leaderboard") && <ContinueBar state={state} offset={game.offset} />}
       <AnimatePresence>
         {standings && <StandingsSheet state={state} onClose={() => setStandings(false)} />}
+      </AnimatePresence>
+      <AnimatePresence>
+        {recap && <RecapCard key={recap.question.index} recap={recap} onClose={() => setClosedRecap(recap.question.index)} />}
       </AnimatePresence>
       <ConnectionBanner status={game.status} />
       <Toast message={game.error?.message ?? null} onDone={game.clearError} />
     </PhoneShell>
+  );
+}
+
+/** Board games move on by themselves after the reveal: show players how long until the next tile. */
+function ContinueBar({ state, offset }: { state: GameState; offset: number }) {
+  const adv = state.autoAdvance;
+  const left = useAdvanceRemaining(state, offset);
+  if (!adv) return null;
+  return (
+    <div className={`continue-bar ${adv.paused ? "paused" : ""}`} role="status">
+      <span>{adv.paused ? "Paused by the host" : <>Continuing in <b>{Math.ceil(left / 1000)}</b></>}</span>
+      <div className="continue-track"><div style={{ transform: `scaleX(${adv.total ? left / adv.total : 0})` }} /></div>
+    </div>
+  );
+}
+
+/** The host is showing a past question again: what it was, the answer, and what this player said. */
+function RecapCard({ recap, onClose }: { recap: NonNullable<GameState["recap"]>; onClose: () => void }) {
+  const q = recap.question;
+  const answer = recap.answer ?? undefined;
+  const correctText = q.answerText
+    ?? (q.correct ?? []).map((i) => `${q.type === "true_false" ? "" : LETTERS[i] + ". "}${q.choices?.[i]}`).join(" / ");
+  const res = recap.result;
+  return (
+    <motion.div className="sheet-backdrop" onClick={onClose} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+      <motion.div className="sheet recap-card" onClick={(e) => e.stopPropagation()} role="dialog" aria-label="Looking back"
+        initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "100%" }} transition={{ type: "spring", stiffness: 380, damping: 36 }}>
+        <div className="sheet-head">
+          <h2>Looking back · Q{q.index + 1}</h2>
+          <button className="btn btn-ghost btn-icon" onClick={onClose} aria-label="Close"><DismissRegular /></button>
+        </div>
+        <div className="recap-body">
+          <p className="recap-prompt">{q.prompt}</p>
+          {q.type !== "poll" && correctText && <p className="result-answer">Answer: <b>{correctText}</b></p>}
+          {answer === undefined ? (
+            <p className="recap-you muted">You didn't answer this one</p>
+          ) : (
+            <p className={`recap-you ${q.type === "poll" ? "" : res?.correct ? "right" : "wrong"}`}>
+              {q.type !== "poll" && (res?.correct ? <CheckmarkCircleFilled /> : <DismissCircleFilled />)}
+              <span>You said: <b>{answerLabel(q, answer)}</b></span>
+              {res && res.points !== 0 && <b className="recap-pts">{res.points > 0 ? "+" : ""}{res.points}</b>}
+            </p>
+          )}
+          {q.explanation && <p className="result-explain">{q.explanation}</p>}
+        </div>
+      </motion.div>
+    </motion.div>
   );
 }
 
