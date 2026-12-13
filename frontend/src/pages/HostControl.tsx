@@ -6,7 +6,7 @@ import {
   AddRegular, ArrowDownloadRegular, ArrowRepeatAllRegular, CheckmarkCircleFilled, CircleRegular, CopyRegular,
   DismissCircleFilled, DismissRegular, EyeOffRegular, EyeRegular, LinkRegular, NextRegular, PauseRegular, PeopleRegular,
   PlayRegular, SettingsRegular, StopRegular, SubtractRegular, TimerRegular, TrophyRegular, WifiOffRegular, WindowNewRegular,
-  ArrowRightFilled, CheckmarkRegular, ChevronRightRegular, ChevronLeftRegular, SlideTextRegular, QrCodeRegular,
+  ArrowRightFilled, CheckmarkRegular, ChevronRightRegular, ChevronLeftRegular, SlideTextRegular, QrCodeRegular, HistoryRegular,
 } from "@fluentui/react-icons";
 import { useAdvanceRemaining, useGameSocket, useRemaining } from "../lib/socket";
 import { ReviewModal } from "../components/ReviewModal";
@@ -67,6 +67,19 @@ export function HostControl() {
       game.clearError();
     }
   }, [game.error]);
+
+  // Keep the results of every finished game in this browser (the free server has no lasting storage).
+  const scoresKey = (state?.players ?? []).map((p) => p.score).join(",");
+  const [savedGame, setSavedGame] = useState<string | null>(null);
+  useEffect(() => {
+    if (state?.phase !== "final" || !token) return;
+    let live = true;
+    fetch(`/api/rooms/${code}/summary?token=${encodeURIComponent(token)}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((s) => { if (live && s && store.saveGame(s)) setSavedGame(s.id); })
+      .catch(() => {});
+    return () => { live = false; };
+  }, [state?.phase, code, token, scoresKey]);
 
   const primary = state ? primaryAction(state) : null;
   const doPrimary = useCallback(() => {
@@ -195,6 +208,9 @@ export function HostControl() {
         <span className="spacer" />
         {state.phase === "final" ? (
           <>
+            <Link className="btn btn-ghost" to={savedGame ? `/history/${encodeURIComponent(savedGame)}` : "/history"} title={savedGame ? "These results are saved in this browser's game history" : undefined}>
+              <HistoryRegular /> {savedGame ? "Saved to history" : "Game history"}
+            </Link>
             <a className="btn btn-ghost" href={`/api/rooms/${code}/results.csv?token=${encodeURIComponent(token ?? "")}`}>
               <ArrowDownloadRegular /> Results (CSV)
             </a>

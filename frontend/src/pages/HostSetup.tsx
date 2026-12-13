@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { AddRegular, ArrowLeftRegular, BoardRegular, EditRegular, ListRegular, PlayFilled, HistoryRegular } from "@fluentui/react-icons";
+import { AddRegular, ArrowLeftRegular, BoardRegular, EditRegular, ListRegular, PlayFilled, HistoryRegular, TrophyRegular } from "@fluentui/react-icons";
 import { Wordmark } from "../components/Brand";
 import { SettingsForm, Toggle } from "../components/Controls";
 import { cleanSetForPlay, DEFAULT_SETTINGS, setProblems, TYPE_INFO } from "../lib/meta";
@@ -112,6 +112,7 @@ export function HostSetup() {
         <span className="topbar-title">Host a game</span>
         <span className="spacer" />
         {lastAlive && last && <Link className="btn btn-ghost" to={`/host/${last.code}`}><HistoryRegular /> Back to game {last.code}</Link>}
+        <Link className="btn btn-ghost" to="/history"><TrophyRegular /> Game history</Link>
         <Link className="btn btn-ghost" to="/designer"><EditRegular /> Question designer</Link>
       </header>
       <main className="setup-main">

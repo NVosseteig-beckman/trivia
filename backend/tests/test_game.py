@@ -456,3 +456,23 @@ def test_fix_and_show_a_past_question():
         room.next()  # a new question clears it
         assert room.recap is None
     run(body())
+
+
+def test_summary_for_history():
+    async def body():
+        room = make_room(speedBonus=False, leaderboardEvery=0, allAnsweredSeconds=-1)
+        ada, bob = room.join("Ada", None), room.join("Bob", None)
+        room.start()
+        room.answer(ada, 0, 1)
+        room.answer(bob, 0, 0)
+        room.next()
+        room.finish()
+        s = room.summary()
+        assert s["finished"] and s["title"] == "Test" and s["players"][0]["name"] == "Ada"
+        q = s["questions"][0]
+        assert q["prompt"] == "2+2?" and q["answerText"] == "4" and q["counts"] == [1, 1, 0] and q["correctCount"] == 1
+        assert q["answers"][ada.id] == {"a": "4", "c": True, "p": 1000}
+        first = s["id"]
+        room.play_again()
+        assert room.summary()["id"] != first  # a rematch is its own history entry
+    run(body())

@@ -9,6 +9,7 @@ import { HostSetup } from "./pages/HostSetup";
 import { HostControl } from "./pages/HostControl";
 import { Display } from "./pages/Display";
 import { Designer } from "./pages/Designer";
+import { History } from "./pages/History";
 
 function CodeRoute() {
   const { code = "" } = useParams();
@@ -23,6 +24,8 @@ createRoot(document.getElementById("root")!).render(
         <Route path="/host" element={<HostSetup />} />
         <Route path="/host/:code" element={<HostControl />} />
         <Route path="/display/:code" element={<Display />} />
+        <Route path="/history" element={<History />} />
+        <Route path="/history/:id" element={<History />} />
         <Route path="/designer" element={<Designer />} />
         <Route path="/designer/:setId" element={<Designer />} />
         <Route path="/:code" element={<CodeRoute />} />

@@ -1,4 +1,4 @@
-import type { QuestionSet } from "./types";
+import type { GameSummary, QuestionSet } from "./types";
 
 const P = "trivia:";
 
@@ -37,6 +37,33 @@ export const store = {
   setPresenter: (v: boolean) => set("presenter", v),
   muted: () => get<boolean>("muted", false),
   setMuted: (m: boolean) => set("muted", m),
+
+  /** Results of every game hosted in this browser, newest first. */
+  history: (): GameSummary[] => get<GameSummary[]>("history", []),
+  saveGame(summary: GameSummary) {
+    let all = [summary, ...store.history().filter((g) => g.id !== summary.id)].slice(0, 100);
+    // Browsers allow ~5 MB here: if it's full, drop the oldest games until it fits.
+    while (all.length) {
+      try {
+        localStorage.setItem(P + "history", JSON.stringify(all));
+        return true;
+      } catch {
+        if (all.length === 1) return false;
+        all = all.slice(0, -1);
+      }
+    }
+    return false;
+  },
+  deleteGame(id: string) {
+    set("history", store.history().filter((g) => g.id !== id));
+  },
+  importGames(games: GameSummary[]) {
+    const byId = new Map(store.history().map((g) => [g.id, g]));
+    for (const g of games) if (g && g.id && Array.isArray(g.players)) byId.set(g.id, g);
+    const all = [...byId.values()].sort((a, b) => b.endedAt - a.endedAt);
+    set("history", all);
+    return all.length;
+  },
 
   sets: (): QuestionSet[] => get<QuestionSet[]>("sets", []),
   saveSet(s: QuestionSet) {

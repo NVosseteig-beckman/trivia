@@ -198,6 +198,8 @@ class Room:
         self.code = code
         self.host_token = secrets.token_urlsafe(18)
         self.created = now_ms()
+        self.started_at: int | None = None  # when the current game left the lobby (for the results history)
+        self.game_no = 1  # bumps on "play again", so each run is its own history entry
         self.last_activity = self.created
         # A pool board deals a fresh random board from its pool every game (and again on "play again").
         self.pool_source: dict | None = qset if qset.get("pool") else None
@@ -248,7 +250,7 @@ class Room:
         self.__dict__.setdefault("adjustments", {})
         for key, value in (("advance_at", None), ("advance_left", None), ("advance_total", 0), ("_advance_key", None),
                            ("_adv_gen", 0), ("hover", None), ("pool_source", None),
-                           ("recap", None)):
+                           ("recap", None), ("started_at", None), ("game_no", 1)):
             self.__dict__.setdefault(key, value)
         for p in self.players.values():
             p.conns = 0
@@ -509,6 +511,7 @@ class Room:
     def start(self) -> None:
         if self.phase != "lobby":
             raise GameError("The game has already started")
+        self.started_at = now_ms()
         if self.format == "board":
             active = self.active_players() or list(self.players.values())
             self.picker_id = random.choice(active).id if active else None
@@ -779,6 +782,8 @@ class Room:
             self.questions = deal_board(self.pool_source)["questions"]
             self.board = build_board(self.questions)
         self.rounds.clear()
+        self.game_no += 1
+        self.started_at = None
         self.prev_ranks = {}
         self.adjustments = {}
         self.picker_id = None
@@ -1187,6 +1192,58 @@ class Room:
         rows.sort(key=lambda r: (-(r.get("result") or {}).get("points", 0), "answer" not in r, r["name"].lower()))
         return {"question": self._question_view(rnd, with_answer=True), "breakdown": self._breakdown(rnd, censor=False),
                 "graded": rnd.graded, "players": rows, "answeredCount": len(rnd.answers)}
+
+    def summary(self) -> dict:
+        """Everything worth keeping about a finished game: standings and every question with each player's answer.
+        The host's browser stores this as its game history (the free server has no lasting storage)."""
+        ranks = self.ranks()
+        players = sorted(self.players.values(), key=lambda p: (ranks[p.id], p.joined))
+        questions = []
+        for index, rnd in self.rounds.items():  # in the order they were played
+            q = rnd.question
+            entry: dict[str, Any] = {
+                "index": index, "type": q["type"], "prompt": q["prompt"], "category": q.get("category"),
+                "points": rnd.settings["points"], "skipped": rnd.skipped, "answered": len(rnd.answers),
+                "answerText": self._answer_text(rnd),
+            }
+            if "choices" in q:
+                entry["choices"] = q["choices"]
+                entry["correct"] = self._correct(rnd)
+                entry["counts"] = self._breakdown(rnd, censor=False)["counts"]
+            answers = {}
+            for pid, ans in rnd.answers.items():
+                res = rnd.results.get(pid) or {}
+                answers[pid] = {"a": self._answer_label(q, ans.value), "c": bool(res.get("correct")),
+                                "p": res.get("points", 0)}
+            entry["answers"] = answers
+            entry["correctCount"] = sum(1 for a in answers.values() if a["c"])
+            questions.append(entry)
+        return {
+            "id": f"{self.code}-{self.created}-{self.game_no}",
+            "code": self.code, "title": self.title, "setId": self.set_id, "format": self.format,
+            "startedAt": self.started_at or self.created, "endedAt": now_ms(), "finished": self.phase == "final",
+            "players": [{"id": p.id, "name": p.name, "avatar": p.avatar, "score": p.score, "rank": ranks[p.id],
+                         "bot": p.bot, "adjust": self.adjustments.get(p.id, 0)} for p in players],
+            "questions": questions,
+        }
+
+    def _answer_text(self, rnd: Round) -> str:
+        q = rnd.question
+        if q["type"] == "free_text":
+            return q["accepted"][0]
+        if q["type"] == "numeric":
+            return format_number(q["answer"]) + (f" {q['unit']}" if q.get("unit") else "")
+        if q["type"] == "poll":
+            return ""
+        return " / ".join(q["choices"][i] for i in self._correct(rnd))
+
+    @staticmethod
+    def _answer_label(q: dict, value: Any) -> str:
+        if q["type"] in ("multiple_choice", "true_false", "poll"):
+            return q["choices"][value]
+        if q["type"] == "numeric":
+            return format_number(value)
+        return str(value)
 
     # ------------------------------------------------------------ export
 

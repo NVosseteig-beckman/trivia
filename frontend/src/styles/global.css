@@ -1008,3 +1008,54 @@ button.q-pill { border: none; font: inherit; cursor: pointer; }
 .adjust-btns { display: flex; gap: 6px; flex-wrap: wrap; }
 .adjust-custom { display: flex; gap: 6px; align-items: center; }
 .adjust-custom input { height: 32px; padding: 4px 8px !important; font-size: .9rem; }
+
+/* ---------- Game history ---------- */
+.history-main { max-width: 1100px; width: 100%; margin: 0 auto; padding: 24px; display: flex; flex-direction: column; gap: 18px; }
+.history-head { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; }
+.history-head h1 { display: flex; align-items: center; gap: 8px; font-size: 1.6rem; margin-bottom: 4px; }
+.history-head p { max-width: 640px; }
+.history-empty { padding: 36px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.history-empty > svg { font-size: 40px; color: var(--ink-3, var(--ink-2)); }
+.history-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+.history-card { padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; color: inherit; text-decoration: none; transition: transform .15s, box-shadow .15s; animation: slide-in .3s ease-out both; }
+.history-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-3, var(--shadow-2)); }
+.hc-top { display: flex; align-items: center; gap: 8px; }
+.hc-title { font-size: 1.05rem; }
+.hc-winner { display: flex; align-items: center; gap: 6px; }
+.hc-winner > svg { color: #c9a227; font-size: 18px; flex-shrink: 0; }
+.hc-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.hc-meta span { display: inline-flex; align-items: center; gap: 4px; }
+.history-section { padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; overflow-x: auto; }
+.history-section h2 { display: flex; align-items: center; gap: 6px; font-size: 1.15rem; }
+.history-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.history-table th { text-align: left; font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-2); font-weight: 700; padding: 6px 10px; border-bottom: 1px solid var(--line); }
+.history-table td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.history-table .ht-num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.history-table tr.top td:first-child { font-weight: 800; }
+.history-table tr.top-1 td:first-child { color: #b8860b; }
+.ht-avatar { display: inline-block; width: 1.5em; }
+.hq-row { cursor: pointer; }
+.hq-row:hover td { background: var(--n50, #f6f8fa); }
+.hq-row td:first-child { color: var(--ink-2); font-weight: 700; }
+.hq-detail > td { background: var(--n50, #f6f8fa); padding: 12px 16px 16px; }
+.hq-choices { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.hq-choice { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(80px, 200px) 90px; align-items: center; gap: 10px; }
+.hq-choice.right .hq-ctext { font-weight: 750; }
+.hq-choice.right .hq-ctext::after { content: " ✓"; color: var(--success-dark); }
+.hq-bar { height: 10px; border-radius: 5px; background: var(--n100); overflow: hidden; }
+.hq-bar > span { display: block; height: 100%; border-radius: 5px; transition: width .4s ease-out; }
+.hq-answers { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 4px 18px; }
+.hq-answers li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) 20px 48px; gap: 8px; align-items: center; padding: 4px 0; border-bottom: 1px dashed var(--line); }
+.hq-answers li > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hq-answers .ht-num, .hq-choice .ht-num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.hq-answers .ok { color: var(--success); }
+.hq-answers .no { color: var(--error); }
+@media (max-width: 700px) {
+  .history-main { padding: 14px; }
+  .hq-choice { grid-template-columns: auto minmax(0, 1fr) 70px; }
+  .hq-bar { display: none; }
+}
+.history-table th:first-child { width: 64px; }
+.history-table.questions th:nth-child(3) { width: 22%; }
+.history-table.questions th:last-child { width: 28px; }
+.history-table th.ht-num { width: 120px; }

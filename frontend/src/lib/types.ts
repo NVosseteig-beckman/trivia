@@ -103,6 +103,35 @@ export interface Breakdown {
   max?: number;
 }
 
+/** A finished game as kept in the host's history (see GET /api/rooms/{code}/summary). */
+export interface GameSummary {
+  id: string;
+  code: string;
+  title: string;
+  setId: string;
+  format: "sequence" | "board";
+  startedAt: number;
+  endedAt: number;
+  finished: boolean;
+  players: { id: string; name: string; avatar: string; score: number; rank: number; bot: boolean; adjust: number }[];
+  questions: {
+    index: number;
+    type: QuestionType;
+    prompt: string;
+    category?: string;
+    points: number;
+    skipped: boolean;
+    answered: number;
+    answerText: string;
+    choices?: string[];
+    correct?: number[];
+    counts?: number[];
+    correctCount: number;
+    /** playerId -> answer label, correct, points */
+    answers: Record<string, { a: string; c: boolean; p: number }>;
+  }[];
+}
+
 export interface LeaderRow {
   id: string;
   name: string;

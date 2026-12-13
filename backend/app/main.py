@@ -119,6 +119,15 @@ async def review_question(code: str, index: int, token: str = ""):
     return view
 
 
+@app.get("/api/rooms/{code}/summary")
+async def game_summary(code: str, token: str = ""):
+    """Host only: the full results of the game, for the host's history page."""
+    room = lobby.get(code)
+    if not room or not secrets.compare_digest(room.host_token, token):
+        raise HTTPException(404, "No such game")
+    return room.summary()
+
+
 @app.get("/api/rooms/{code}/leaderboard")
 async def room_leaderboard(code: str):
     """The standings players can pull up from their phone (the same list the big screen shows)."""
