@@ -1,0 +1,76 @@
+# Test every push to main, then deploy it to Render.
+# Render can't see pushes to this repo by itself (it's linked by URL, not through Render's GitHub app), so this
+# workflow starts the deploy through the Render API and waits until the new version is live.
+#
+# Needs the repository secret RENDER_API_KEY (Render: Account Settings -> API Keys).
+# Run it by hand from the Actions tab ("Run workflow") to redeploy without a new commit.
+name: Test and deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false   # never cut a deploy off halfway; queue the next one
+
+env:
+  RENDER_SERVICE_ID: srv-dcf112lg1s2s7392drqg
+  SITE_URL: https://trivia-y5qz.onrender.com
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Backend tests
+        run: |
+          uv sync --frozen
+          uv run pytest -q
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Type-check and build the frontend
+        working-directory: frontend
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Deploy this commit to Render
+        env:
+          RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${RENDER_API_KEY}" ]; then echo "::error::Add the RENDER_API_KEY repository secret"; exit 1; fi
+          api="https://api.render.com/v1/services/${RENDER_SERVICE_ID}/deploys"
+          auth="Authorization: Bearer ${RENDER_API_KEY}"
+          deploy=$(curl -fsS -X POST "$api" -H "$auth" -H "Content-Type: application/json" \
+            -d "{\"commitId\":\"${GITHUB_SHA}\",\"clearCache\":\"do_not_clear\"}")
+          id=$(echo "$deploy" | jq -r .id)
+          echo "Started deploy $id for ${GITHUB_SHA::7}"
+          for i in $(seq 1 120); do
+            status=$(curl -fsS "$api/$id" -H "$auth" | jq -r .status)
+            echo "$(date +%T) $status"
+            case "$status" in
+              live) break ;;
+              build_failed|update_failed|pre_deploy_failed|canceled|deactivated)
+                echo "::error::Render deploy $id ended as $status (see the Render dashboard logs)"; exit 1 ;;
+            esac
+            sleep 10
+          done
+          [ "$status" = live ] || { echo "::error::Timed out waiting for deploy $id"; exit 1; }
+      - name: Check the live site
+        run: |
+          curl -fsS --retry 5 --retry-delay 5 "${SITE_URL}/api/health"
+          echo
+          echo "Live at ${SITE_URL}" >> "$GITHUB_STEP_SUMMARY"
