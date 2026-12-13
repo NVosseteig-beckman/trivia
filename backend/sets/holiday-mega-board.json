@@ -1,0 +1,2198 @@
+{
+  "id": "holiday-mega-board",
+  "title": "Holiday Mega Board",
+  "description": "A fresh board every game! Six random categories dealt from a big holiday pool, five questions each, harder and worth more down each column.",
+  "format": "board",
+  "order": 1.1,
+  "settings": {
+    "speedBonus": false,
+    "timeLimit": 25,
+    "leaderboardEvery": 10
+  },
+  "pool": {
+    "categories": 6
+  },
+  "questions": [
+    {
+      "id": "hmb-a003",
+      "type": "multiple_choice",
+      "prompt": "In 'The Polar Express', where does the magical train take the children on Christmas Eve?",
+      "choices": [
+        "The North Pole",
+        "The South Pole",
+        "Toyland",
+        "The Moon"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The 2004 film is based on Chris Van Allsburg's 1985 picture book, which won the Caldecott Medal.",
+      "category": "Holiday Movies & TV",
+      "difficulty": "easy",
+      "points": 100
+    },
+    {
+      "id": "hmb-a006",
+      "type": "multiple_choice",
+      "prompt": "In 'Jingle All the Way' (1996), Arnold Schwarzenegger races around town hunting for which sold-out action figure?",
+      "choices": [
+        "Turbo-Man",
+        "Robo-Ranger",
+        "Captain Blast",
+        "Mega-Max"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "His son wants it more than anything. The figure's catchphrase: 'It's Turbo time!'",
+      "category": "Holiday Movies & TV",
+      "difficulty": "easy",
+      "points": 200
+    },
+    {
+      "id": "hmb-a007",
+      "type": "multiple_choice",
+      "prompt": "In 'Miracle on 34th Street' (1947), Kris Kringle is hired as the Santa at which New York department store?",
+      "choices": [
+        "Bloomingdale's",
+        "Saks Fifth Avenue",
+        "Lord & Taylor",
+        "Macy's"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Edmund Gwenn won the Academy Award for Best Supporting Actor for playing Kris.",
+      "category": "Holiday Movies & TV",
+      "difficulty": "medium",
+      "points": 300
+    },
+    {
+      "id": "hmb-a008",
+      "type": "true_false",
+      "prompt": "'A Charlie Brown Christmas' (1965) originally aired without a laugh track.",
+      "correct": [
+        0
+      ],
+      "explanation": "Charles Schulz refused one, and network executives feared a flop. It went on to win an Emmy and a Peabody Award.",
+      "category": "Holiday Movies & TV",
+      "difficulty": "medium",
+      "points": 300
+    },
+    {
+      "id": "hmb-a009",
+      "type": "multiple_choice",
+      "prompt": "In 'National Lampoon's Christmas Vacation' (1989), what does Clark Griswold get instead of his expected Christmas bonus?",
+      "choices": [
+        "A fruitcake",
+        "A Jelly of the Month Club membership",
+        "A gift card to a hardware store",
+        "A company calendar"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Cousin Eddie approves: 'Clark, that's the gift that keeps on giving the whole year.'",
+      "category": "Holiday Movies & TV",
+      "difficulty": "medium",
+      "points": 300
+    },
+    {
+      "id": "hmb-a010",
+      "type": "multiple_choice",
+      "prompt": "In the 1974 special 'The Year Without a Santa Claus', which squabbling brothers each control a kind of weather?",
+      "choices": [
+        "Heat Miser and Snow Miser",
+        "Sun King and Frost King",
+        "Blaze and Blizzard",
+        "Jack Frost and Jack Thaw"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Their mother, Mother Nature, makes them strike a deal so that it can snow in Southtown.",
+      "category": "Holiday Movies & TV",
+      "difficulty": "medium",
+      "points": 400
+    },
+    {
+      "id": "hmb-a011",
+      "type": "true_false",
+      "prompt": "In 'Gremlins' (1984), a mogwai multiplies if you feed it after midnight.",
+      "correct": [
+        1
+      ],
+      "explanation": "Water makes a mogwai multiply. Feeding it after midnight is what turns it into a gremlin, and bright light can kill it.",
+      "category": "Holiday Movies & TV",
+      "difficulty": "medium",
+      "points": 400
+    },
+    {
+      "id": "hmb-a012",
+      "type": "multiple_choice",
+      "prompt": "In 'The Santa Clause' (1994), how does Tim Allen's character, Scott Calvin, end up becoming Santa?",
+      "choices": [
+        "He eats Santa's cookies",
+        "He shakes a magic snow globe",
+        "He puts on Santa's suit",
+        "He signs a contract at the North Pole"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A card in the suit says whoever puts it on takes over the job: the 'clause' in the title is legal fine print.",
+      "category": "Holiday Movies & TV",
+      "difficulty": "medium",
+      "points": 400
+    },
+    {
+      "id": "hmb-a013",
+      "type": "multiple_choice",
+      "prompt": "'It's a Wonderful Life' (1946) is based on which short story?",
+      "choices": [
+        "The Gift of the Magi",
+        "The Greatest Gift",
+        "The Christmas Angel",
+        "A Bedford Falls Christmas"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Philip Van Doren Stern couldn't find a publisher, so in 1943 he printed it himself and mailed it to friends as a Christmas card.",
+      "category": "Holiday Movies & TV",
+      "difficulty": "hard",
+      "points": 500
+    },
+    {
+      "id": "hmb-a014",
+      "type": "multiple_choice",
+      "prompt": "In 'Scrooged' (1988), Bill Murray's Frank Cross is a modern Scrooge who runs what kind of business?",
+      "choices": [
+        "A bank",
+        "A toy company",
+        "A department store",
+        "A TV network"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Carol Kane plays a cheerfully slap-happy Ghost of Christmas Present.",
+      "category": "Holiday Movies & TV",
+      "difficulty": "hard",
+      "points": 500
+    },
+    {
+      "id": "hmb-a016",
+      "type": "multiple_choice",
+      "prompt": "Which spice gives gingerbread houses and gingerbread people their warm bite?",
+      "choices": [
+        "Nutmeg",
+        "Ginger",
+        "Cardamom",
+        "Black pepper"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Ginger is a rhizome, an underground stem, not a root.",
+      "category": "Festive Food & Drink",
+      "difficulty": "easy",
+      "points": 100
+    },
+    {
+      "id": "hmb-a020",
+      "type": "multiple_choice",
+      "prompt": "A French bûche de Noël is a cake shaped and decorated to look like what?",
+      "choices": [
+        "A star",
+        "A bell",
+        "A log",
+        "A wreath"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "It recalls the Yule log once burned on the hearth. Meringue mushrooms are a classic decoration.",
+      "category": "Festive Food & Drink",
+      "difficulty": "easy",
+      "points": 200
+    },
+    {
+      "id": "hmb-a021",
+      "type": "multiple_choice",
+      "prompt": "Which of these is NOT a typical spice for mulled wine?",
+      "choices": [
+        "Cumin",
+        "Cinnamon",
+        "Cloves",
+        "Star anise"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "In Germany it's called Glühwein, literally 'glow wine'.",
+      "category": "Festive Food & Drink",
+      "difficulty": "easy",
+      "points": 200
+    },
+    {
+      "id": "hmb-a022",
+      "type": "multiple_choice",
+      "prompt": "In Mexico and many Mexican-American homes, which corn-dough food steamed in husks is a Christmas Eve tradition?",
+      "choices": [
+        "Churros",
+        "Tostadas",
+        "Quesadillas",
+        "Tamales"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Families often gather for a 'tamalada', an assembly line that turns out dozens at once.",
+      "category": "Festive Food & Drink",
+      "difficulty": "medium",
+      "points": 300
+    },
+    {
+      "id": "hmb-a023",
+      "type": "multiple_choice",
+      "prompt": "A traditional British Christmas pudding is often doused in which spirit and set alight before serving?",
+      "choices": [
+        "Sherry",
+        "Brandy",
+        "Port",
+        "Cider"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "'Stir-up Sunday', the last Sunday before Advent, is the traditional day to make it.",
+      "category": "Festive Food & Drink",
+      "difficulty": "medium",
+      "points": 300
+    },
+    {
+      "id": "hmb-a024",
+      "type": "true_false",
+      "prompt": "Cranberries contain pockets of air, which is why growers can flood their bogs and harvest them as they float.",
+      "correct": [
+        0
+      ],
+      "explanation": "Floating berries are corralled with booms. Fresh, firm cranberries also bounce, which has been used to sort them.",
+      "category": "Festive Food & Drink",
+      "difficulty": "medium",
+      "points": 300
+    },
+    {
+      "id": "hmb-a025",
+      "type": "true_false",
+      "prompt": "Nutmeg and mace come from two different plants.",
+      "correct": [
+        1
+      ],
+      "explanation": "Both come from the fruit of the nutmeg tree, Myristica fragrans: nutmeg is the seed and mace is the lacy red covering around it.",
+      "category": "Festive Food & Drink",
+      "difficulty": "medium",
+      "points": 400
+    },
+    {
+      "id": "hmb-a026",
+      "type": "multiple_choice",
+      "prompt": "The name of the spiced drink wassail comes from an old greeting meaning what?",
+      "choices": [
+        "Be in good health",
+        "Pour another round",
+        "Merry midwinter",
+        "Warm the house"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Wassailing also meant singing to apple orchards in winter to bless the next year's harvest.",
+      "category": "Festive Food & Drink",
+      "difficulty": "medium",
+      "points": 400
+    },
+    {
+      "id": "hmb-a027",
+      "type": "multiple_choice",
+      "prompt": "Pavlova, the meringue dessert popular at Christmas in Australia and New Zealand, is named after a famous what?",
+      "choices": [
+        "Opera singer",
+        "Scientist",
+        "Ballerina",
+        "Racehorse"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "It honors Anna Pavlova, and both countries claim to have invented it after her tours in the 1920s.",
+      "category": "Festive Food & Drink",
+      "difficulty": "medium",
+      "points": 400
+    },
+    {
+      "id": "hmb-a029",
+      "type": "free_text",
+      "prompt": "Swedish lussekatter buns, baked for St. Lucia's Day on 13 December, get their golden color from which expensive spice?",
+      "accepted": [
+        "Saffron"
+      ],
+      "explanation": "Saffron is the dried stigmas of a crocus, and each flower yields only three, which is why it is so costly.",
+      "category": "Festive Food & Drink",
+      "difficulty": "hard",
+      "points": 500
+    },
+    {
+      "id": "hmb-a030",
+      "type": "multiple_choice",
+      "prompt": "In the Netherlands and Belgium, spiced speculaas cookies are traditional around the feast of which gift-bringer?",
+      "choices": [
+        "Père Noël",
+        "Ded Moroz",
+        "Julenisse",
+        "Sinterklaas"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Dutch children celebrate his arrival with gifts on the evening of 5 December.",
+      "category": "Festive Food & Drink",
+      "difficulty": "hard",
+      "points": 500
+    },
+    {
+      "id": "hmb-a031",
+      "type": "multiple_choice",
+      "prompt": "Which animal turns from brown to white in winter to blend in with the snow?",
+      "choices": [
+        "Raccoon",
+        "Snowshoe hare",
+        "Red squirrel",
+        "Beaver"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "It is named for its big, furry hind feet, which spread its weight like snowshoes.",
+      "category": "Winter Wonders",
+      "difficulty": "easy",
+      "points": 100
+    },
+    {
+      "id": "hmb-a033",
+      "type": "true_false",
+      "prompt": "Polar bears and penguins live side by side in the wild.",
+      "correct": [
+        1
+      ],
+      "explanation": "Polar bears live in the Arctic, while penguins live almost entirely in the Southern Hemisphere.",
+      "category": "Winter Wonders",
+      "difficulty": "easy",
+      "points": 100
+    },
+    {
+      "id": "hmb-a035",
+      "type": "multiple_choice",
+      "prompt": "What causes the northern lights, the aurora borealis?",
+      "choices": [
+        "Charged particles from the Sun hitting the upper atmosphere",
+        "Sunlight reflecting off polar ice",
+        "Moonlight scattered by ice crystals",
+        "Lightning high above the clouds"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The common green glow comes from oxygen atoms high in the atmosphere.",
+      "category": "Winter Wonders",
+      "difficulty": "easy",
+      "points": 200
+    },
+    {
+      "id": "hmb-a037",
+      "type": "multiple_choice",
+      "prompt": "Emperor penguin fathers balance the egg on their feet through the Antarctic winter. For roughly how long?",
+      "choices": [
+        "About two weeks",
+        "About six months",
+        "About two months",
+        "About one year"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The males huddle together and fast the whole time, while the females feed at sea.",
+      "category": "Winter Wonders",
+      "difficulty": "medium",
+      "points": 300
+    },
+    {
+      "id": "hmb-a038",
+      "type": "true_false",
+      "prompt": "Earth is closer to the Sun during the Northern Hemisphere's winter than during its summer.",
+      "correct": [
+        0
+      ],
+      "explanation": "Earth's closest approach comes in early January. Seasons come from the 23.4° tilt of Earth's axis, not distance.",
+      "category": "Winter Wonders",
+      "difficulty": "medium",
+      "points": 300
+    },
+    {
+      "id": "hmb-a039",
+      "type": "multiple_choice",
+      "prompt": "How does the North American wood frog survive the winter?",
+      "choices": [
+        "It freezes nearly solid and thaws in spring",
+        "It migrates south",
+        "It burrows deep below the frost line",
+        "It swims under the ice all winter"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Its liver floods its cells with glucose as an antifreeze, and its heart stops until it thaws.",
+      "category": "Winter Wonders",
+      "difficulty": "medium",
+      "points": 300
+    },
+    {
+      "id": "hmb-a040",
+      "type": "multiple_choice",
+      "prompt": "According to the US National Weather Service, blizzard conditions (strong winds and visibility under a quarter mile) must last at least how long?",
+      "choices": [
+        "30 minutes",
+        "1 hour",
+        "12 hours",
+        "3 hours"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The definition is about wind and visibility, so a blizzard doesn't need any new snow to fall at all.",
+      "category": "Winter Wonders",
+      "difficulty": "medium",
+      "points": 400
+    },
+    {
+      "id": "hmb-a041",
+      "type": "multiple_choice",
+      "prompt": "What are tiny ice crystals that fall from a clear sky on very cold days, glittering in the sunlight, called?",
+      "choices": [
+        "Hoarfrost",
+        "Diamond dust",
+        "Rime",
+        "Sleet"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "They often create sun pillars and halos around the Sun.",
+      "category": "Winter Wonders",
+      "difficulty": "medium",
+      "points": 400
+    },
+    {
+      "id": "hmb-a042",
+      "type": "multiple_choice",
+      "prompt": "How do many birds standing on ice keep their feet from freezing?",
+      "choices": [
+        "Countercurrent heat exchange",
+        "Antifreeze proteins in their feet",
+        "Hollow, air-filled toes",
+        "Shivering their legs"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Warm blood flowing to the feet heats the cold blood returning, so little heat is lost: the same idea as an engineer's heat exchanger.",
+      "category": "Winter Wonders",
+      "difficulty": "medium",
+      "points": 400
+    },
+    {
+      "id": "hmb-a045",
+      "type": "free_text",
+      "prompt": "What is the term for the fraction of sunlight a surface reflects, which is very high for fresh snow?",
+      "accepted": [
+        "Albedo"
+      ],
+      "explanation": "Fresh snow can reflect around 80 to 90% of sunlight, which is why snow blindness and sunburn are risks on the slopes.",
+      "category": "Winter Wonders",
+      "difficulty": "hard",
+      "points": 500
+    },
+    {
+      "id": "hmb-a046",
+      "type": "multiple_choice",
+      "prompt": "In 'The Twelve Days of Christmas', what does 'my true love' give on the first day?",
+      "choices": [
+        "Two turtle doves",
+        "A golden ring",
+        "A snowy owl",
+        "A partridge in a pear tree"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Add up every gift in every verse and you get 364, nearly one for each day of the year.",
+      "category": "Holiday Music",
+      "difficulty": "easy",
+      "points": 100
+    },
+    {
+      "id": "hmb-a047",
+      "type": "free_text",
+      "prompt": "Complete the song title: 'Rockin' Around the Christmas ___'.",
+      "accepted": [
+        "Tree"
+      ],
+      "explanation": "Brenda Lee recorded it in 1958, when she was just 13 years old.",
+      "category": "Holiday Music",
+      "difficulty": "easy",
+      "points": 100
+    },
+    {
+      "id": "hmb-a048",
+      "type": "multiple_choice",
+      "prompt": "In Elvis Presley's classic, what color will his Christmas be without you?",
+      "choices": [
+        "White",
+        "Blue",
+        "Silver",
+        "Green"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "'Blue Christmas' appeared on 'Elvis' Christmas Album' in 1957.",
+      "category": "Holiday Music",
+      "difficulty": "easy",
+      "points": 100
+    },
+    {
+      "id": "hmb-a049",
+      "type": "multiple_choice",
+      "prompt": "Who wrote and sang the 1970 bilingual hit 'Feliz Navidad'?",
+      "choices": [
+        "Ricky Martin",
+        "Julio Iglesias",
+        "Marc Anthony",
+        "José Feliciano"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The song mixes Spanish and English, wishing a Merry Christmas and a prosperous, happy new year.",
+      "category": "Holiday Music",
+      "difficulty": "easy",
+      "points": 200
+    },
+    {
+      "id": "hmb-a050",
+      "type": "multiple_choice",
+      "prompt": "In the Hanukkah song 'I Have a Little Dreidel', what is the dreidel made of?",
+      "choices": [
+        "Clay",
+        "Wood",
+        "Glass",
+        "Silver"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A dreidel's four Hebrew letters stand for 'A great miracle happened there'.",
+      "category": "Holiday Music",
+      "difficulty": "easy",
+      "points": 200
+    },
+    {
+      "id": "hmb-a051",
+      "type": "multiple_choice",
+      "prompt": "Which pop duo released 'Last Christmas' in 1984?",
+      "choices": [
+        "Tears for Fears",
+        "Pet Shop Boys",
+        "Wham!",
+        "Hall & Oates"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "In the UK it was kept from No. 1 by Band Aid's 'Do They Know It's Christmas?', on which George Michael also sang.",
+      "category": "Holiday Music",
+      "difficulty": "easy",
+      "points": 200
+    },
+    {
+      "id": "hmb-a053",
+      "type": "multiple_choice",
+      "prompt": "Which composer wrote 'Messiah', home of the 'Hallelujah' chorus?",
+      "choices": [
+        "George Frideric Handel",
+        "Johann Sebastian Bach",
+        "Joseph Haydn",
+        "Antonio Vivaldi"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "He wrote it in about 24 days in 1741, and it premiered in Dublin the following spring.",
+      "category": "Holiday Music",
+      "difficulty": "medium",
+      "points": 300
+    },
+    {
+      "id": "hmb-a054",
+      "type": "multiple_choice",
+      "prompt": "Which holiday song did Judy Garland introduce in the 1944 film 'Meet Me in St. Louis'?",
+      "choices": [
+        "Silver Bells",
+        "It's the Most Wonderful Time of the Year",
+        "I'll Be Home for Christmas",
+        "Have Yourself a Merry Little Christmas"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Frank Sinatra later asked for a cheerier line, which gave us 'Hang a shining star upon the highest bough'.",
+      "category": "Holiday Music",
+      "difficulty": "medium",
+      "points": 300
+    },
+    {
+      "id": "hmb-a055",
+      "type": "multiple_choice",
+      "prompt": "'Carol of the Bells' is based on a folk chant from which country?",
+      "choices": [
+        "Russia",
+        "Ukraine",
+        "Poland",
+        "Norway"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Mykola Leontovych's 'Shchedryk' was a New Year's song about a swallow promising a bountiful year.",
+      "category": "Holiday Music",
+      "difficulty": "medium",
+      "points": 400
+    },
+    {
+      "id": "hmb-a056",
+      "type": "multiple_choice",
+      "prompt": "Who recorded the original 1957 hit version of 'Jingle Bell Rock'?",
+      "choices": [
+        "Bobby Helms",
+        "Elvis Presley",
+        "Chuck Berry",
+        "Bing Crosby"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Despite the rock-and-roll title, it has a gentle country swing feel with a twangy guitar.",
+      "category": "Holiday Music",
+      "difficulty": "medium",
+      "points": 400
+    },
+    {
+      "id": "hmb-a057",
+      "type": "true_false",
+      "prompt": "'Let It Snow! Let It Snow! Let It Snow!' was written during a summer heat wave.",
+      "correct": [
+        0
+      ],
+      "explanation": "Sammy Cahn and Jule Styne wrote it in Hollywood in July 1945. The lyrics never actually mention Christmas.",
+      "category": "Holiday Music",
+      "difficulty": "medium",
+      "points": 400
+    },
+    {
+      "id": "hmb-a058",
+      "type": "multiple_choice",
+      "prompt": "In Leroy Anderson's orchestral piece 'Sleigh Ride', which instrument imitates the horse's whinny at the end?",
+      "choices": [
+        "Clarinet",
+        "Violin",
+        "Trumpet",
+        "Trombone"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The crack of the whip comes from a percussion instrument called a slapstick.",
+      "category": "Holiday Music",
+      "difficulty": "hard",
+      "points": 500
+    },
+    {
+      "id": "hmb-a059",
+      "type": "multiple_choice",
+      "prompt": "The traditional Hanukkah hymn 'Ma'oz Tzur' is known in English by what title?",
+      "choices": [
+        "Light of the Ages",
+        "Rock of Ages",
+        "Tower of Strength",
+        "Song of the Lamps"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "It is traditionally sung after lighting the Hanukkah candles each night.",
+      "category": "Holiday Music",
+      "difficulty": "hard",
+      "points": 500
+    },
+    {
+      "id": "hmb-a060",
+      "type": "multiple_choice",
+      "prompt": "The carol 'Good King Wenceslas' is about a real duke of which land?",
+      "choices": [
+        "Bavaria",
+        "Saxony",
+        "Hungary",
+        "Bohemia"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The song is set on the Feast of Stephen, 26 December. Wenceslas is now the patron saint of the Czech Republic.",
+      "category": "Holiday Music",
+      "difficulty": "hard",
+      "points": 500
+    },
+    {
+      "id": "hmb-a061",
+      "type": "true_false",
+      "prompt": "NORAD's famous Santa tracking began because of a misprinted phone number in a 1955 newspaper ad.",
+      "correct": [
+        0
+      ],
+      "explanation": "A Sears ad sent kids' calls to a military operations line, and Colonel Harry Shoup had his staff give them Santa's position.",
+      "category": "Holiday History",
+      "difficulty": "easy",
+      "points": 100
+    },
+    {
+      "id": "hmb-a062",
+      "type": "multiple_choice",
+      "prompt": "During which war did soldiers declare the unofficial 1914 Christmas Truce?",
+      "choices": [
+        "World War II",
+        "World War I",
+        "The Crimean War",
+        "The Franco-Prussian War"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Along parts of the Western Front, soldiers met in no man's land to swap small gifts and sing carols.",
+      "category": "Holiday History",
+      "difficulty": "easy",
+      "points": 100
+    },
+    {
+      "id": "hmb-a064",
+      "type": "multiple_choice",
+      "prompt": "Hanukkah commemorates the rededication of the Second Temple in which city?",
+      "choices": [
+        "Jerusalem",
+        "Babylon",
+        "Alexandria",
+        "Rome"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The word Hanukkah itself means 'dedication' in Hebrew.",
+      "category": "Holiday History",
+      "difficulty": "easy",
+      "points": 200
+    },
+    {
+      "id": "hmb-a065",
+      "type": "multiple_choice",
+      "prompt": "Boxing Day, celebrated on 26 December, originated in which country?",
+      "choices": [
+        "Canada",
+        "Australia",
+        "Britain",
+        "South Africa"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The name likely comes from 'Christmas boxes' of money or gifts given to servants and tradespeople.",
+      "category": "Holiday History",
+      "difficulty": "easy",
+      "points": 200
+    },
+    {
+      "id": "hmb-a066",
+      "type": "multiple_choice",
+      "prompt": "On Christmas Eve 1968, the crew of which mission became the first humans to orbit the Moon?",
+      "choices": [
+        "Apollo 11",
+        "Apollo 1",
+        "Apollo 8",
+        "Gemini 7"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "On that same day they took the famous 'Earthrise' photograph of Earth rising over the lunar horizon.",
+      "category": "Holiday History",
+      "difficulty": "easy",
+      "points": 200
+    },
+    {
+      "id": "hmb-a067",
+      "type": "multiple_choice",
+      "prompt": "Which ancient Roman festival in December featured feasting, gift-giving and masters serving their servants?",
+      "choices": [
+        "Saturnalia",
+        "Lupercalia",
+        "Floralia",
+        "Bacchanalia"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "It honored the god Saturn, and popular gifts included candles and small clay figurines.",
+      "category": "Holiday History",
+      "difficulty": "medium",
+      "points": 300
+    },
+    {
+      "id": "hmb-a070",
+      "type": "multiple_choice",
+      "prompt": "Who commissioned the first commercial Christmas card, in London in 1843?",
+      "choices": [
+        "Prince Albert",
+        "Henry Cole",
+        "Louis Prang",
+        "Robert Peel"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Cole also helped organize the 1851 Great Exhibition and became the first director of what is now the V&A museum.",
+      "category": "Holiday History",
+      "difficulty": "medium",
+      "points": 400
+    },
+    {
+      "id": "hmb-a071",
+      "type": "multiple_choice",
+      "prompt": "Which US president lit the first National Christmas Tree near the White House, in 1923?",
+      "choices": [
+        "Calvin Coolidge",
+        "Woodrow Wilson",
+        "Herbert Hoover",
+        "Franklin D. Roosevelt"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "It was a fir tree that stood on the Ellipse, just south of the White House.",
+      "category": "Holiday History",
+      "difficulty": "medium",
+      "points": 400
+    },
+    {
+      "id": "hmb-a072",
+      "type": "true_false",
+      "prompt": "Celebrating Christmas was once against the law in Massachusetts.",
+      "correct": [
+        0
+      ],
+      "explanation": "In the Massachusetts Bay Colony, from 1659 to 1681, celebrating it could cost you a five-shilling fine.",
+      "category": "Holiday History",
+      "difficulty": "medium",
+      "points": 400
+    },
+    {
+      "id": "hmb-a074",
+      "type": "multiple_choice",
+      "prompt": "Early tinsel, invented in Germany in the 1600s, was made from thin strips of which metal?",
+      "choices": [
+        "Gold",
+        "Silver",
+        "Brass",
+        "Copper"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Real silver tarnished quickly in candle smoke, so cheaper metals later took its place.",
+      "category": "Holiday History",
+      "difficulty": "hard",
+      "points": 500
+    },
+    {
+      "id": "hmb-a075",
+      "type": "multiple_choice",
+      "prompt": "The Christmas tree tradition at New York's Rockefeller Center began in 1931 with a tree put up by whom?",
+      "choices": [
+        "The mayor of New York",
+        "A department store",
+        "The city's fire department",
+        "Construction workers building the center"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Workers pooled their money during the Depression for a small tree decorated with paper garlands and tin cans.",
+      "category": "Holiday History",
+      "difficulty": "hard",
+      "points": 500
+    },
+    {
+      "id": "hmb-b001",
+      "type": "multiple_choice",
+      "prompt": "Which Mexican Christmas tradition reenacts Mary and Joseph's search for a place to stay, over nine nights of processions?",
+      "choices": [
+        "Día de los Muertos",
+        "Las Posadas",
+        "Cinco de Mayo",
+        "La Tomatina"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Las Posadas runs from 16 to 24 December. Each night ends at a 'welcoming' house, often with a piñata.",
+      "category": "Traditions Around the World",
+      "difficulty": "easy",
+      "points": 100
+    },
+    {
+      "id": "hmb-b002",
+      "type": "multiple_choice",
+      "prompt": "In many countries, what do children hang by the fireplace on Christmas Eve for Santa to fill?",
+      "choices": [
+        "Stockings",
+        "Mittens",
+        "Hats",
+        "Scarves"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Legend says St. Nicholas dropped gold coins down a chimney, and they landed in stockings hung by the fire to dry.",
+      "category": "Traditions Around the World",
+      "difficulty": "easy",
+      "points": 100
+    },
+    {
+      "id": "hmb-b003",
+      "type": "multiple_choice",
+      "prompt": "In Britain, what are the paper tubes that snap with a bang when two people pull them at Christmas dinner?",
+      "choices": [
+        "Crackers",
+        "Poppers",
+        "Snappers",
+        "Bangers"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "London confectioner Tom Smith came up with them in the 1840s. Inside: a paper crown, a joke and a small trinket.",
+      "category": "Traditions Around the World",
+      "difficulty": "easy",
+      "points": 100
+    },
+    {
+      "id": "hmb-b004",
+      "type": "multiple_choice",
+      "prompt": "Boxing Day, a public holiday in the UK, Canada, Australia and New Zealand, falls on which date?",
+      "choices": [
+        "24 December",
+        "31 December",
+        "26 December",
+        "1 January"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The name most likely comes from Christmas 'boxes' of money or gifts given to servants and tradespeople.",
+      "category": "Traditions Around the World",
+      "difficulty": "easy",
+      "points": 200
+    },
+    {
+      "id": "hmb-b005",
+      "type": "multiple_choice",
+      "prompt": "In Australia, Christmas falls in which season?",
+      "choices": [
+        "Winter",
+        "Spring",
+        "Autumn",
+        "Summer"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "December is southern summer, so a beach day, a barbecue or a seafood lunch is a popular way to celebrate.",
+      "category": "Traditions Around the World",
+      "difficulty": "easy",
+      "points": 200
+    },
+    {
+      "id": "hmb-b006",
+      "type": "true_false",
+      "prompt": "Orthodox churches that still follow the Julian calendar celebrate Christmas on 7 January.",
+      "correct": [
+        0
+      ],
+      "explanation": "Their 25 December lands on the Gregorian 7 January, because the two calendars are currently 13 days apart.",
+      "category": "Traditions Around the World",
+      "difficulty": "easy",
+      "points": 200
+    },
+    {
+      "id": "hmb-b007",
+      "type": "multiple_choice",
+      "prompt": "Which hot spiced wine is a staple of German Christmas markets?",
+      "choices": [
+        "Schnapps",
+        "Radler",
+        "Eierlikör",
+        "Glühwein"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The name means 'glow wine'. Many markets serve it in collectible mugs you can take home.",
+      "category": "Traditions Around the World",
+      "difficulty": "medium",
+      "points": 300
+    },
+    {
+      "id": "hmb-b008",
+      "type": "multiple_choice",
+      "prompt": "Iceland's 'Jólabókaflóð' (Christmas book flood) tradition involves giving what on Christmas Eve?",
+      "choices": [
+        "Books",
+        "Socks",
+        "Candles",
+        "Chocolate"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Families traditionally spend the evening reading their new books, so a burst of titles is published each autumn.",
+      "category": "Traditions Around the World",
+      "difficulty": "medium",
+      "points": 300
+    },
+    {
+      "id": "hmb-b009",
+      "type": "free_text",
+      "prompt": "In Alpine folklore, what is the name of the horned, furry companion of St. Nicholas who frightens naughty children?",
+      "accepted": [
+        "Krampus"
+      ],
+      "explanation": "He gets his own night, Krampusnacht, on 5 December, when costumed Krampus runs still parade through some Alpine towns.",
+      "category": "Traditions Around the World",
+      "difficulty": "medium",
+      "points": 300
+    },
+    {
+      "id": "hmb-b010",
+      "type": "multiple_choice",
+      "prompt": "In Italian folklore, who delivers gifts to children on the night before Epiphany (5 January)?",
+      "choices": [
+        "Krampus",
+        "La Befana",
+        "Ded Moroz",
+        "Tomte"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "La Befana is a kindly witch on a broomstick. Naughty children may find a lump of (usually sugar) coal.",
+      "category": "Traditions Around the World",
+      "difficulty": "medium",
+      "points": 400
+    },
+    {
+      "id": "hmb-b011",
+      "type": "multiple_choice",
+      "prompt": "In Russian tradition, Ded Moroz ('Grandfather Frost') brings New Year gifts with the help of which companion?",
+      "choices": [
+        "Baba Yaga",
+        "Matryoshka",
+        "Snegurochka",
+        "Kikimora"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Snegurochka, the Snow Maiden, is usually described as his granddaughter. In Russia the big gift-giving holiday is New Year.",
+      "category": "Traditions Around the World",
+      "difficulty": "medium",
+      "points": 400
+    },
+    {
+      "id": "hmb-b012",
+      "type": "multiple_choice",
+      "prompt": "The Lantern Festival, which closes the Lunar New Year celebrations, falls on which day of the first lunar month?",
+      "choices": [
+        "1st",
+        "7th",
+        "15th",
+        "30th"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "It's the first full moon of the new year. Lantern riddles and sweet rice balls called tangyuan are favorite traditions.",
+      "category": "Traditions Around the World",
+      "difficulty": "medium",
+      "points": 400
+    },
+    {
+      "id": "hmb-b013",
+      "type": "multiple_choice",
+      "prompt": "Red envelopes of money given at Lunar New Year are called what in Mandarin?",
+      "choices": [
+        "Hongbao",
+        "Jiaozi",
+        "Nian",
+        "Baozi"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "In Cantonese they are 'lai see'. Givers favor crisp new bills and avoid amounts with the unlucky number four.",
+      "category": "Traditions Around the World",
+      "difficulty": "hard",
+      "points": 500
+    },
+    {
+      "id": "hmb-b014",
+      "type": "multiple_choice",
+      "prompt": "Simbang Gabi, a series of nine dawn or evening Masses before Christmas, is a beloved tradition in which country?",
+      "choices": [
+        "Mexico",
+        "Portugal",
+        "Brazil",
+        "Philippines"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "It runs from 16 to 24 December, and many churchgoers treat themselves to rice cakes like bibingka afterwards.",
+      "category": "Traditions Around the World",
+      "difficulty": "hard",
+      "points": 500
+    },
+    {
+      "id": "hmb-b015",
+      "type": "multiple_choice",
+      "prompt": "The Mari Lwyd, a decorated horse's skull carried door to door around New Year, is a folk tradition from which country?",
+      "choices": [
+        "Ireland",
+        "Wales",
+        "Denmark",
+        "Netherlands"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Its party challenges each household to a battle of rhyming verses before being let in. The name is usually translated 'grey mare'.",
+      "category": "Traditions Around the World",
+      "difficulty": "hard",
+      "points": 500
+    },
+    {
+      "id": "hmb-b016",
+      "type": "multiple_choice",
+      "prompt": "At what temperature does pure water freeze at sea level, in degrees Fahrenheit?",
+      "choices": [
+        "0 °F",
+        "32 °F",
+        "100 °F",
+        "212 °F"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "That's 0 °C. Fahrenheit set 0 °F using a brine of ice, water and salt.",
+      "category": "Science of the Season",
+      "difficulty": "easy",
+      "points": 100
+    },
+    {
+      "id": "hmb-b017",
+      "type": "multiple_choice",
+      "prompt": "In the Northern Hemisphere, the shortest day of the year falls on which event?",
+      "choices": [
+        "Spring equinox",
+        "Summer solstice",
+        "Autumn equinox",
+        "Winter solstice"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "It lands on 21 or 22 December. Far north of the Arctic Circle, the Sun doesn't rise at all that day.",
+      "category": "Science of the Season",
+      "difficulty": "easy",
+      "points": 100
+    },
+    {
+      "id": "hmb-b018",
+      "type": "multiple_choice",
+      "prompt": "Ice is clear, so why does fresh snow look white?",
+      "choices": [
+        "It scatters all colors of visible light about equally",
+        "It contains tiny white minerals",
+        "It absorbs blue light",
+        "It glows faintly in the cold"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Countless crystal faces bounce every wavelength around and back out. Deep snow holes can look blue, because ice absorbs a little red light.",
+      "category": "Science of the Season",
+      "difficulty": "easy",
+      "points": 100
+    },
+    {
+      "id": "hmb-b019",
+      "type": "true_false",
+      "prompt": "Reindeer and caribou belong to the same species.",
+      "correct": [
+        0
+      ],
+      "explanation": "Both are Rangifer tarandus. 'Reindeer' is the usual name in Europe and for domesticated herds; 'caribou' for wild herds in North America.",
+      "category": "Science of the Season",
+      "difficulty": "easy",
+      "points": 200
+    },
+    {
+      "id": "hmb-b020",
+      "type": "multiple_choice",
+      "prompt": "The waxy coating on pine and fir needles mainly helps the tree do what in winter?",
+      "choices": [
+        "Absorb extra sunlight",
+        "Store food",
+        "Attract birds",
+        "Reduce water loss"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "With the ground frozen, water is hard to come by in winter. Narrow needles also expose less surface to drying winds.",
+      "category": "Science of the Season",
+      "difficulty": "easy",
+      "points": 200
+    },
+    {
+      "id": "hmb-b021",
+      "type": "multiple_choice",
+      "prompt": "Why can you see your breath on a cold day?",
+      "choices": [
+        "Water vapor in your breath condenses into tiny droplets",
+        "Carbon dioxide in your breath freezes",
+        "Cold air makes your breath glow",
+        "Your breath stirs up dust"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Warm, moist breath cools quickly in cold air, forming a mini cloud, the same way real clouds form.",
+      "category": "Science of the Season",
+      "difficulty": "easy",
+      "points": 200
+    },
+    {
+      "id": "hmb-b022",
+      "type": "multiple_choice",
+      "prompt": "In which deer species do the females regularly grow antlers too?",
+      "choices": [
+        "Moose",
+        "White-tailed deer",
+        "Elk",
+        "Reindeer"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Males usually shed their antlers in late autumn while females keep theirs through winter, so Santa's antlered team in December was probably mostly female.",
+      "category": "Science of the Season",
+      "difficulty": "medium",
+      "points": 300
+    },
+    {
+      "id": "hmb-b023",
+      "type": "multiple_choice",
+      "prompt": "Which compound in chocolate makes it dangerous for dogs?",
+      "choices": [
+        "Theobromine",
+        "Capsaicin",
+        "Tryptophan",
+        "Menthol"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Dogs break it down much more slowly than people. Dark chocolate and baking cocoa contain the most.",
+      "category": "Science of the Season",
+      "difficulty": "medium",
+      "points": 300
+    },
+    {
+      "id": "hmb-b024",
+      "type": "true_false",
+      "prompt": "Turkey's tryptophan is the main reason people feel sleepy after a big holiday dinner.",
+      "correct": [
+        1
+      ],
+      "explanation": "Turkey has about as much tryptophan as chicken or beef. A large meal, plenty of carbohydrates and a relaxed day are better explanations.",
+      "category": "Science of the Season",
+      "difficulty": "medium",
+      "points": 300
+    },
+    {
+      "id": "hmb-b025",
+      "type": "multiple_choice",
+      "prompt": "The most common green glow of the northern lights comes from which gas in the upper atmosphere?",
+      "choices": [
+        "Nitrogen",
+        "Oxygen",
+        "Neon",
+        "Hydrogen"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Oxygen gives the green and, higher up, rarer deep red. Nitrogen adds blue and purple fringes.",
+      "category": "Science of the Season",
+      "difficulty": "medium",
+      "points": 400
+    },
+    {
+      "id": "hmb-b026",
+      "type": "multiple_choice",
+      "prompt": "Which hormone, made by the pineal gland in darkness, rises during long winter nights?",
+      "choices": [
+        "Insulin",
+        "Adrenaline",
+        "Melatonin",
+        "Oxytocin"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "It helps signal 'night' to the body. Bright morning light helps keep the internal clock on schedule in winter.",
+      "category": "Science of the Season",
+      "difficulty": "medium",
+      "points": 400
+    },
+    {
+      "id": "hmb-b027",
+      "type": "multiple_choice",
+      "prompt": "Wood frogs can survive winter partly frozen, with their hearts stopped. Which substance do they flood their cells with for protection?",
+      "choices": [
+        "Salt",
+        "Ethanol",
+        "Glucose",
+        "Caffeine"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Their liver releases sugar as ice starts to form, acting as an antifreeze inside the cells. In spring they thaw and hop away.",
+      "category": "Science of the Season",
+      "difficulty": "medium",
+      "points": 400
+    },
+    {
+      "id": "hmb-b028",
+      "type": "multiple_choice",
+      "prompt": "Under its white-looking fur, what color is a polar bear's skin?",
+      "choices": [
+        "White",
+        "Pink",
+        "Yellow",
+        "Black"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The fur hairs themselves are translucent and only look white because they scatter light.",
+      "category": "Science of the Season",
+      "difficulty": "hard",
+      "points": 500
+    },
+    {
+      "id": "hmb-b029",
+      "type": "free_text",
+      "prompt": "What German-derived word names the soft, crumbly snow pellets that form when supercooled droplets freeze onto falling snowflakes?",
+      "accepted": [
+        "Graupel"
+      ],
+      "explanation": "The coating process is called riming. Graupel is softer than hail and tends to break apart when it lands.",
+      "category": "Science of the Season",
+      "difficulty": "hard",
+      "points": 500
+    },
+    {
+      "id": "hmb-b030",
+      "type": "multiple_choice",
+      "prompt": "The bright red 'petals' of a poinsettia are actually what?",
+      "choices": [
+        "Sepals",
+        "Bracts",
+        "Stamens",
+        "Fruits"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Bracts are modified leaves. The real flowers are the tiny yellow clusters in the middle. The plant is named after Joel Poinsett, the first U.S. minister to Mexico.",
+      "category": "Science of the Season",
+      "difficulty": "hard",
+      "points": 500
+    },
+    {
+      "id": "hmb-b031",
+      "type": "multiple_choice",
+      "prompt": "What color are the berries of the classic Christmas holly?",
+      "choices": [
+        "White",
+        "Blue",
+        "Red",
+        "Purple"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Only female holly plants bear berries, and they need a male plant nearby to do it.",
+      "category": "Lights & Decorations",
+      "difficulty": "easy",
+      "points": 100
+    },
+    {
+      "id": "hmb-b032",
+      "type": "multiple_choice",
+      "prompt": "Which plant is traditionally hung so people can kiss underneath it?",
+      "choices": [
+        "Holly",
+        "Mistletoe",
+        "Ivy",
+        "Poinsettia"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Mistletoe is a partial parasite: it grows on host trees and draws water and nutrients from them.",
+      "category": "Lights & Decorations",
+      "difficulty": "easy",
+      "points": 100
+    },
+    {
+      "id": "hmb-b033",
+      "type": "multiple_choice",
+      "prompt": "Classic candy canes are striped in red and which other color?",
+      "choices": [
+        "White",
+        "Green",
+        "Gold",
+        "Silver"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Early candy canes were plain white. The red stripes became common around the start of the 20th century.",
+      "category": "Lights & Decorations",
+      "difficulty": "easy",
+      "points": 100
+    },
+    {
+      "id": "hmb-b034",
+      "type": "multiple_choice",
+      "prompt": "Prince Albert helped make the decorated Christmas tree fashionable in Britain, bringing the custom from his homeland. Which present-day country was he from?",
+      "choices": [
+        "France",
+        "Denmark",
+        "Italy",
+        "Germany"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "An 1848 newspaper picture of the royal family around their tree helped spread the fashion in Britain and America.",
+      "category": "Lights & Decorations",
+      "difficulty": "easy",
+      "points": 200
+    },
+    {
+      "id": "hmb-b035",
+      "type": "multiple_choice",
+      "prompt": "How many candles does a Kwanzaa kinara hold?",
+      "choices": [
+        "Five",
+        "Seven",
+        "Eight",
+        "Nine"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Three red, three green and one black in the center, one for each of the seven principles.",
+      "category": "Lights & Decorations",
+      "difficulty": "easy",
+      "points": 200
+    },
+    {
+      "id": "hmb-b037",
+      "type": "multiple_choice",
+      "prompt": "The first electrically lit Christmas tree was shown in 1882 by Edward Johnson, a colleague of which inventor?",
+      "choices": [
+        "Nikola Tesla",
+        "Alexander Graham Bell",
+        "Thomas Edison",
+        "George Westinghouse"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Johnson hand-wired 80 red, white and blue bulbs in his New York home, and the tree even rotated.",
+      "category": "Lights & Decorations",
+      "difficulty": "medium",
+      "points": 300
+    },
+    {
+      "id": "hmb-b038",
+      "type": "multiple_choice",
+      "prompt": "A traditional Advent wreath holds how many candles, one lit on each Sunday of Advent?",
+      "choices": [
+        "Three",
+        "Four",
+        "Seven",
+        "Twelve"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The first Advent wreath, made in Hamburg in 1839, was a wooden cartwheel with a candle for every day of Advent.",
+      "category": "Lights & Decorations",
+      "difficulty": "medium",
+      "points": 300
+    },
+    {
+      "id": "hmb-b039",
+      "type": "multiple_choice",
+      "prompt": "What does LED stand for?",
+      "choices": [
+        "Light-emitting diode",
+        "Low-energy display",
+        "Light emission device",
+        "Linear electron display"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "LED holiday lights use a small fraction of the power of old incandescent bulbs and barely get warm.",
+      "category": "Lights & Decorations",
+      "difficulty": "medium",
+      "points": 300
+    },
+    {
+      "id": "hmb-b040",
+      "type": "multiple_choice",
+      "prompt": "Paper bags weighted with sand and holding a lit candle line paths and rooftops on Christmas Eve, especially in which U.S. state?",
+      "choices": [
+        "Maine",
+        "New Mexico",
+        "Florida",
+        "Ohio"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Locals argue over the name: 'luminarias' in Albuquerque, 'farolitos' in Santa Fe.",
+      "category": "Lights & Decorations",
+      "difficulty": "medium",
+      "points": 400
+    },
+    {
+      "id": "hmb-b041",
+      "type": "true_false",
+      "prompt": "In old series-wired strings of Christmas lights, one burned-out bulb could make the whole string go dark.",
+      "correct": [
+        0
+      ],
+      "explanation": "Current had to flow through every bulb in turn. Later bulbs added a shunt that keeps the circuit closed when the filament fails.",
+      "category": "Lights & Decorations",
+      "difficulty": "medium",
+      "points": 400
+    },
+    {
+      "id": "hmb-b042",
+      "type": "multiple_choice",
+      "prompt": "What color does pure neon gas glow in a sign tube?",
+      "choices": [
+        "Blue",
+        "Green",
+        "White",
+        "Red-orange"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Other colors come from other gases, such as argon with a little mercury for blue, or from colored phosphor coatings.",
+      "category": "Lights & Decorations",
+      "difficulty": "medium",
+      "points": 400
+    },
+    {
+      "id": "hmb-b043",
+      "type": "multiple_choice",
+      "prompt": "Glass Christmas baubles were first made in the 1840s in which German town of glassblowers?",
+      "choices": [
+        "Lauscha",
+        "Nuremberg",
+        "Dresden",
+        "Bonn"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Lauscha in Thuringia had a long glassmaking tradition. Its blown-glass ornaments later became popular worldwide.",
+      "category": "Lights & Decorations",
+      "difficulty": "hard",
+      "points": 500
+    },
+    {
+      "id": "hmb-b044",
+      "type": "multiple_choice",
+      "prompt": "In which year did three scientists win the Nobel Prize in Physics for the efficient blue LED, which made bright white LED lighting possible?",
+      "choices": [
+        "2000",
+        "2009",
+        "2014",
+        "2019"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Isamu Akasaki, Hiroshi Amano and Shuji Nakamura shared it. Red and green LEDs had existed for decades; blue was the hard part.",
+      "category": "Lights & Decorations",
+      "difficulty": "hard",
+      "points": 500
+    },
+    {
+      "id": "hmb-b045",
+      "type": "free_text",
+      "prompt": "What is the name of the star-shaped Christmas lantern that is a symbol of the season in the Philippines?",
+      "accepted": [
+        "Parol"
+      ],
+      "explanation": "The word comes from the Spanish 'farol' (lantern). Traditional ones are made of bamboo and paper; the city of San Fernando is famous for giant, light-filled versions.",
+      "category": "Lights & Decorations",
+      "difficulty": "hard",
+      "points": 500
+    },
+    {
+      "id": "hmb-b046",
+      "type": "multiple_choice",
+      "prompt": "Which toy is a long coiled spring that can 'walk' down a flight of stairs?",
+      "choices": [
+        "Yo-yo",
+        "Slinky",
+        "Hula hoop",
+        "Etch A Sketch"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Naval engineer Richard James got the idea in 1943 when a spring fell off a shelf and kept moving.",
+      "category": "Toys & Games",
+      "difficulty": "easy",
+      "points": 100
+    },
+    {
+      "id": "hmb-b047",
+      "type": "multiple_choice",
+      "prompt": "In chess, which piece can only move diagonally?",
+      "choices": [
+        "Rook",
+        "Knight",
+        "Bishop",
+        "King"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Because of that, each bishop stays on the same color square for the whole game.",
+      "category": "Toys & Games",
+      "difficulty": "easy",
+      "points": 100
+    },
+    {
+      "id": "hmb-b048",
+      "type": "multiple_choice",
+      "prompt": "The teddy bear is named after which U.S. president?",
+      "choices": [
+        "Theodore Roosevelt",
+        "Abraham Lincoln",
+        "William Taft",
+        "Harry Truman"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "In 1902 Roosevelt refused to shoot a bear that had been tied up for him on a hunting trip, and a toymaker named a stuffed bear after him.",
+      "category": "Toys & Games",
+      "difficulty": "easy",
+      "points": 100
+    },
+    {
+      "id": "hmb-b049",
+      "type": "multiple_choice",
+      "prompt": "The name LEGO comes from the Danish words 'leg godt'. What do they mean?",
+      "choices": [
+        "Build together",
+        "Little bricks",
+        "Good toy",
+        "Play well"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Ole Kirk Christiansen founded the company in 1932, and it started out making wooden toys.",
+      "category": "Toys & Games",
+      "difficulty": "easy",
+      "points": 200
+    },
+    {
+      "id": "hmb-b050",
+      "type": "multiple_choice",
+      "prompt": "The Rubik's Cube was invented in 1974 in which country?",
+      "choices": [
+        "Japan",
+        "Hungary",
+        "Germany",
+        "United States"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Ernő Rubik, an architecture professor in Budapest, built it to help explain 3D movement to his students.",
+      "category": "Toys & Games",
+      "difficulty": "easy",
+      "points": 200
+    },
+    {
+      "id": "hmb-b051",
+      "type": "true_false",
+      "prompt": "On a standard six-sided die, opposite faces always add up to seven.",
+      "correct": [
+        0
+      ],
+      "explanation": "1 is opposite 6, 2 is opposite 5 and 3 is opposite 4, so the top and bottom always total seven.",
+      "category": "Toys & Games",
+      "difficulty": "easy",
+      "points": 200
+    },
+    {
+      "id": "hmb-b053",
+      "type": "multiple_choice",
+      "prompt": "Which toy company launched the Barbie doll in 1959?",
+      "choices": [
+        "Hasbro",
+        "Fisher-Price",
+        "LEGO",
+        "Mattel"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Co-founder Ruth Handler named her after her daughter, Barbara. Ken, named after her son, arrived in 1961.",
+      "category": "Toys & Games",
+      "difficulty": "medium",
+      "points": 300
+    },
+    {
+      "id": "hmb-b054",
+      "type": "free_text",
+      "prompt": "In chess, what is the special move in which the king and a rook move at the same time?",
+      "accepted": [
+        "Castling",
+        "Castle",
+        "Castles"
+      ],
+      "explanation": "The king moves two squares toward the rook, which hops over to the other side. Neither piece can have moved before.",
+      "category": "Toys & Games",
+      "difficulty": "medium",
+      "points": 300
+    },
+    {
+      "id": "hmb-b055",
+      "type": "multiple_choice",
+      "prompt": "Before it became Scrabble, Alfred Butts's word game went by which name?",
+      "choices": [
+        "Criss-Crosswords",
+        "Word Squares",
+        "Spellbound",
+        "Letterbox"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Butts, an out-of-work architect, worked out letter values by counting letters on the front page of the New York Times.",
+      "category": "Toys & Games",
+      "difficulty": "medium",
+      "points": 400
+    },
+    {
+      "id": "hmb-b056",
+      "type": "multiple_choice",
+      "prompt": "The street names on the classic U.S. Monopoly board come from which city?",
+      "choices": [
+        "Boston",
+        "Atlantic City",
+        "Chicago",
+        "Philadelphia"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The board even keeps an old typo: Marvin Gardens is really Marven Gardens, a neighborhood just outside the city.",
+      "category": "Toys & Games",
+      "difficulty": "medium",
+      "points": 400
+    },
+    {
+      "id": "hmb-b057",
+      "type": "multiple_choice",
+      "prompt": "A standard full-size Go board has a grid of how many lines?",
+      "choices": [
+        "9 × 9",
+        "13 × 13",
+        "19 × 19",
+        "21 × 21"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "That gives 361 intersections. Beginners often start on the smaller 9 × 9 and 13 × 13 boards.",
+      "category": "Toys & Games",
+      "difficulty": "medium",
+      "points": 400
+    },
+    {
+      "id": "hmb-b058",
+      "type": "multiple_choice",
+      "prompt": "The modern Sudoku first appeared in a U.S. puzzle magazine in 1979 under what name?",
+      "choices": [
+        "Magic Grid",
+        "Nine Box",
+        "Digit Square",
+        "Number Place"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "It was devised by Howard Garns. Japanese publisher Nikoli later named it Sudoku, short for 'the digits must remain single'.",
+      "category": "Toys & Games",
+      "difficulty": "hard",
+      "points": 500
+    },
+    {
+      "id": "hmb-b059",
+      "type": "multiple_choice",
+      "prompt": "The game Snakes and Ladders originated in which country?",
+      "choices": [
+        "India",
+        "China",
+        "Egypt",
+        "Greece"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Versions such as Moksha Patam were teaching games about virtue and vice: ladders for good deeds, snakes for bad ones.",
+      "category": "Toys & Games",
+      "difficulty": "hard",
+      "points": 500
+    },
+    {
+      "id": "hmb-b060",
+      "type": "multiple_choice",
+      "prompt": "The four Hebrew letters on a dreidel stand for a phrase meaning what?",
+      "choices": [
+        "Light the candles tonight",
+        "A great miracle happened there",
+        "Blessed are the children",
+        "The oil burned eight days"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Nun, Gimel, Hei, Shin: 'Nes gadol haya sham'. Dreidels in Israel swap Shin for Pe: 'happened here'.",
+      "category": "Toys & Games",
+      "difficulty": "hard",
+      "points": 500
+    },
+    {
+      "id": "hmb-b061",
+      "type": "multiple_choice",
+      "prompt": "Which shallow, lidded dish is used to grow bacteria on agar?",
+      "choices": [
+        "Beaker",
+        "Watch glass",
+        "Petri dish",
+        "Crucible"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Named after Julius Petri, who worked in Robert Koch's lab in the 1880s. Agar itself comes from seaweed.",
+      "category": "Lab Life",
+      "difficulty": "easy",
+      "points": 100
+    },
+    {
+      "id": "hmb-b062",
+      "type": "multiple_choice",
+      "prompt": "What does DNA stand for?",
+      "choices": [
+        "Deoxyribonucleic acid",
+        "Dinitrogen acid",
+        "Deoxyribose nitrate",
+        "Dual nucleotide array"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Stretched out end to end, the DNA in a single human cell would be about two metres long.",
+      "category": "Lab Life",
+      "difficulty": "easy",
+      "points": 100
+    },
+    {
+      "id": "hmb-b063",
+      "type": "multiple_choice",
+      "prompt": "On the pH scale, what does a value of 7 indicate?",
+      "choices": [
+        "Neutral",
+        "Strongly acidic",
+        "Strongly basic",
+        "Saturated"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Pure water at 25 °C is pH 7. Each step on the scale is a tenfold change in hydrogen ion concentration.",
+      "category": "Lab Life",
+      "difficulty": "easy",
+      "points": 100
+    },
+    {
+      "id": "hmb-b064",
+      "type": "multiple_choice",
+      "prompt": "What is the SI unit of electrical resistance?",
+      "choices": [
+        "Volt",
+        "Ohm",
+        "Ampere",
+        "Watt"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Named after Georg Ohm. Its symbol is the Greek letter omega, Ω.",
+      "category": "Lab Life",
+      "difficulty": "easy",
+      "points": 200
+    },
+    {
+      "id": "hmb-b065",
+      "type": "multiple_choice",
+      "prompt": "Marie Curie won Nobel Prizes in Physics and in which other field?",
+      "choices": [
+        "Medicine",
+        "Peace",
+        "Chemistry",
+        "Literature"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Physics in 1903 and Chemistry in 1911. She was the first person ever to win two Nobel Prizes.",
+      "category": "Lab Life",
+      "difficulty": "easy",
+      "points": 200
+    },
+    {
+      "id": "hmb-b066",
+      "type": "true_false",
+      "prompt": "Velcro was inspired by burrs that stuck to a dog's fur after a walk.",
+      "correct": [
+        0
+      ],
+      "explanation": "Swiss engineer George de Mestral studied the burrs under a microscope in the 1940s. The name blends 'velours' and 'crochet'.",
+      "category": "Lab Life",
+      "difficulty": "easy",
+      "points": 200
+    },
+    {
+      "id": "hmb-b067",
+      "type": "multiple_choice",
+      "prompt": "Which chemist published a periodic table in 1869 that left gaps for elements not yet discovered?",
+      "choices": [
+        "John Dalton",
+        "Antoine Lavoisier",
+        "Niels Bohr",
+        "Dmitri Mendeleev"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "His predicted 'eka-aluminium' turned up in 1875 as gallium, a metal that melts in your hand.",
+      "category": "Lab Life",
+      "difficulty": "medium",
+      "points": 300
+    },
+    {
+      "id": "hmb-b068",
+      "type": "multiple_choice",
+      "prompt": "What does an autoclave use to sterilize lab equipment?",
+      "choices": [
+        "Ultraviolet light",
+        "Ethanol vapor",
+        "Pressurized steam",
+        "Dry ice"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A standard cycle holds 121 °C at about one atmosphere above normal pressure. Charles Chamberland, a colleague of Louis Pasteur, invented it in 1879.",
+      "category": "Lab Life",
+      "difficulty": "medium",
+      "points": 300
+    },
+    {
+      "id": "hmb-b069",
+      "type": "free_text",
+      "prompt": "Which long, graduated glass tube with a stopcock at the bottom is used to deliver precise volumes during a titration?",
+      "accepted": [
+        "Burette",
+        "Buret"
+      ],
+      "explanation": "You read it from the bottom of the meniscus, at eye level, to avoid parallax error.",
+      "category": "Lab Life",
+      "difficulty": "medium",
+      "points": 300
+    },
+    {
+      "id": "hmb-b070",
+      "type": "multiple_choice",
+      "prompt": "Who developed the first vaccine, against smallpox, in 1796?",
+      "choices": [
+        "Louis Pasteur",
+        "Robert Koch",
+        "Jonas Salk",
+        "Edward Jenner"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "He used material from cowpox. The word 'vaccine' comes from 'vacca', Latin for cow.",
+      "category": "Lab Life",
+      "difficulty": "medium",
+      "points": 400
+    },
+    {
+      "id": "hmb-b071",
+      "type": "multiple_choice",
+      "prompt": "Which element has the chemical symbol Hg?",
+      "choices": [
+        "Mercury",
+        "Magnesium",
+        "Hydrogen",
+        "Silver"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "From the Latin 'hydrargyrum', 'liquid silver'. Bromine is the only other element that is liquid at room temperature.",
+      "category": "Lab Life",
+      "difficulty": "medium",
+      "points": 400
+    },
+    {
+      "id": "hmb-b072",
+      "type": "true_false",
+      "prompt": "Liquid nitrogen boils at about −196 °C.",
+      "correct": [
+        0
+      ],
+      "explanation": "That's about 77 K. Spilled on a warm bench, it skitters around on a cushion of its own vapor: the Leidenfrost effect.",
+      "category": "Lab Life",
+      "difficulty": "medium",
+      "points": 400
+    },
+    {
+      "id": "hmb-b073",
+      "type": "multiple_choice",
+      "prompt": "The SI unit of radioactivity is named after which scientist, who discovered radioactivity in 1896?",
+      "choices": [
+        "Ernest Rutherford",
+        "Hans Geiger",
+        "Henri Becquerel",
+        "Wilhelm Röntgen"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "He noticed that uranium salts fogged a photographic plate wrapped in black paper. He shared the 1903 Nobel Prize with Marie and Pierre Curie.",
+      "category": "Lab Life",
+      "difficulty": "hard",
+      "points": 500
+    },
+    {
+      "id": "hmb-b074",
+      "type": "multiple_choice",
+      "prompt": "In the word 'laser', what does the S stand for?",
+      "choices": [
+        "Spectral",
+        "Solid",
+        "Synchronized",
+        "Stimulated"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Light Amplification by Stimulated Emission of Radiation. Theodore Maiman built the first working laser in 1960 using a ruby crystal.",
+      "category": "Lab Life",
+      "difficulty": "hard",
+      "points": 500
+    },
+    {
+      "id": "hmb-b075",
+      "type": "multiple_choice",
+      "prompt": "Who first observed bacteria, in the 1670s, using single-lens microscopes he made himself?",
+      "choices": [
+        "Robert Koch",
+        "Antonie van Leeuwenhoek",
+        "Louis Pasteur",
+        "Robert Hooke"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A Dutch cloth merchant by trade, he called the tiny creatures 'animalcules' and reported them in letters to the Royal Society.",
+      "category": "Lab Life",
+      "difficulty": "hard",
+      "points": 500
+    }
+  ]
+}

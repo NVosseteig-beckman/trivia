@@ -58,8 +58,9 @@ with sync_playwright() as pw:
     shot(host, "03-host-lobby")
     shot(phones[0], "04-phone-lobby")
 
-    board = SET_ID == "holiday-board"
     host.keyboard.press("Space")
+    host.wait_for_timeout(800)
+    board = host.locator(".stage-board").count() > 0  # any board-format set
     rounds = int(sys.argv[sys.argv.index("--rounds") + 1]) if "--rounds" in sys.argv else 3
     for r in range(rounds):
         if board:
