@@ -13,7 +13,7 @@ import { sfx } from "../lib/sound";
 import type { GameState } from "../lib/types";
 import { SilverBar, Wordmark } from "../components/Brand";
 import { TimerRing } from "../components/Timer";
-import { ResponsesView } from "../components/Results";
+import { ResponsesView, ResultsChart } from "../components/Results";
 import { Leaderboard, Podium } from "../components/Leaderboard";
 import { BoardGrid } from "../components/Board";
 
@@ -266,8 +266,12 @@ function QuestionScene({ state, remaining }: { state: GameState; remaining: numb
           </div>
         ) : (
           (showResponses || !textual) && (
-            <div className={textual ? "d-text-responses" : ""}>
-              <ResponsesView q={q} breakdown={showResponses ? state.breakdown : undefined} revealed={revealed} size="lg" />
+            <div className={textual ? "d-text-responses" : "d-choices"}>
+              {revealed && !textual ? (
+                <ResultsChart q={q} breakdown={state.breakdown} />
+              ) : (
+                <ResponsesView q={q} breakdown={showResponses ? state.breakdown : undefined} revealed={revealed} size="lg" />
+              )}
             </div>
           )
         )}

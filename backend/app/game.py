@@ -132,6 +132,7 @@ class Round:
     answers: dict[str, Answer] = field(default_factory=dict)
     results: dict[str, dict] = field(default_factory=dict)
     overrides: dict[str, bool] = field(default_factory=dict)  # free text: normalized answer -> correct
+    correct_override: list[int] | None = None  # choice questions: host-chosen correct choices after closing
     graded: bool = False
     skipped: bool = False
     all_in: bool = False
@@ -195,6 +196,7 @@ class Room:
         self.qi = -1
         self.rounds: dict[int, Round] = {}
         self.prev_ranks: dict[str, int] = {}
+        self.adjustments: dict[str, int] = {}  # host bonus/penalty points per player
         self.deadline = 0
         self.paused_remaining: int | None = None
         self._timer_gen = 0
@@ -216,6 +218,7 @@ class Room:
         self._flush_handle = None
         self.on_change = None
         self.settings = clean_settings(self.settings)  # picks up settings added since the save
+        self.__dict__.setdefault("adjustments", {})
         for p in self.players.values():
             p.conns = 0
 
@@ -311,6 +314,7 @@ class Room:
 
     def kick(self, player_id: str) -> None:
         player = self.players.pop(player_id, None)
+        self.adjustments.pop(player_id, None)
         if not player:
             return
         for rnd in self.rounds.values():
@@ -644,6 +648,7 @@ class Room:
         self._wake.set()
         self.rounds.clear()
         self.prev_ranks = {}
+        self.adjustments = {}
         self.picker_id = None
         self.qi = -1
         self.phase = "lobby"
@@ -663,7 +668,7 @@ class Room:
         q = rnd.question
         qtype = q["type"]
         if qtype in ("multiple_choice", "true_false"):
-            return value in q["correct"]
+            return value in self._correct(rnd)
         if qtype == "free_text":
             key = normalize_text(value)
             if key in rnd.overrides:
@@ -710,6 +715,42 @@ class Room:
         rnd.graded = True
         self._recompute_scores()
 
+    @staticmethod
+    def _correct(rnd: Round) -> list[int]:
+        return rnd.correct_override if rnd.correct_override is not None else rnd.question.get("correct", [])
+
+    def set_correct(self, indexes: Any) -> None:
+        """Host changes which choices count as correct after the question closed (a bad or ambiguous question),
+        e.g. accept B as well as C, or every choice to give everyone who answered their points."""
+        rnd = self.current
+        q = rnd.question if rnd else None
+        if rnd is None or not rnd.graded or q["type"] not in ("multiple_choice", "true_false"):
+            raise GameError("You can change the right answer once time is up")
+        if not isinstance(indexes, list):
+            raise GameError("Pick at least one choice")
+        chosen = sorted({i for i in indexes if isinstance(i, int) and 0 <= i < len(q["choices"])})
+        if not chosen:
+            raise GameError("At least one choice has to be correct")
+        rnd.correct_override = None if chosen == q["correct"] else chosen
+        self._grade(rnd)
+        self.broadcast_now()
+
+    def adjust(self, player_id: Any, delta: Any) -> None:
+        """Host gives (or takes) points to a player outside the normal scoring."""
+        if player_id not in self.players:
+            raise GameError("That player isn't in the game")
+        try:
+            delta = int(float(delta))
+        except (TypeError, ValueError):
+            raise GameError("Enter a number of points") from None
+        if not delta or abs(delta) > 1_000_000:
+            raise GameError("Enter a number of points")
+        self.adjustments[player_id] = self.adjustments.get(player_id, 0) + delta
+        if not self.adjustments[player_id]:
+            del self.adjustments[player_id]
+        self._recompute_scores()
+        self.broadcast_now()
+
     def override(self, key: Any, correct: Any) -> None:
         """Host marks a free text answer group right or wrong (after the question closed)."""
         rnd = self.current
@@ -722,7 +763,7 @@ class Room:
     def _recompute_scores(self) -> None:
         graded = [self.rounds[i] for i in sorted(self.rounds) if self.rounds[i].graded]
         for p in self.players.values():
-            p.score = sum(r.results.get(p.id, {}).get("points", 0) for r in graded)
+            p.score = sum(r.results.get(p.id, {}).get("points", 0) for r in graded) + self.adjustments.get(p.id, 0)
             streak = 0
             for r in reversed(graded):
                 if r.skipped or not TYPES[r.question["type"]]["scored"]:
@@ -806,7 +847,10 @@ class Room:
         q = rnd.question
         out: dict[str, Any] = {"explanation": q.get("explanation")}
         if "correct" in q:
-            out["correct"] = q["correct"]
+            out["correct"] = self._correct(rnd)
+            if rnd.correct_override is not None:
+                out["correctChanged"] = True
+                out["originalCorrect"] = q["correct"]
         if q["type"] == "free_text":
             out["accepted"] = q["accepted"]
             out["answerText"] = q["accepted"][0]
@@ -934,7 +978,7 @@ class Room:
         for p in sorted(players, key=lambda p: (ranks[p.id], p.joined)):
             row: dict[str, Any] = {
                 "id": p.id, "name": p.name, "avatar": p.avatar, "connected": p.connected, "bot": p.bot,
-                "score": p.score, "rank": ranks[p.id], "streak": p.streak,
+                "score": p.score, "rank": ranks[p.id], "streak": p.streak, "adjust": self.adjustments.get(p.id, 0),
             }
             if rnd and in_question:
                 ans = rnd.answers.get(p.id)
@@ -973,13 +1017,13 @@ class Room:
         buf = io.StringIO()
         writer = csv.writer(buf)
         graded = [self.rounds[i] for i in sorted(self.rounds) if self.rounds[i].graded]
-        header = ["Rank", "Player", "Score"]
+        header = ["Rank", "Player", "Score", "Host adjustments"]
         for r in graded:
             header.append(f"Q{r.index + 1}: {r.question['prompt'][:60]}")
         writer.writerow(header)
         ranks = self.ranks()
         for p in sorted(self.players.values(), key=lambda p: (ranks[p.id], p.joined)):
-            row: list[Any] = [ranks[p.id], p.name, p.score]
+            row: list[Any] = [ranks[p.id], p.name, p.score, self.adjustments.get(p.id, 0) or ""]
             for r in graded:
                 ans = r.answers.get(p.id)
                 if ans is None:

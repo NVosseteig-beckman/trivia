@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { QRCodeSVG } from "qrcode.react";
 import {
@@ -43,7 +43,7 @@ export function HostControl() {
   // Tag every host command with the phase and question it was meant for, so a double press can't skip a step.
   const send = useCallback((msg: Record<string, unknown>) => {
     const s = game.state;
-    return game.send(s && !["settings", "kick", "add_bots", "remove_bots"].includes(String(msg.type)) ? { phase: s.phase, qIndex: s.qIndex, ...msg } : msg);
+    return game.send(s && !["settings", "kick", "add_bots", "remove_bots", "adjust"].includes(String(msg.type)) ? { phase: s.phase, qIndex: s.qIndex, ...msg } : msg);
   }, [game.send, game.state]);
   const toast = useToast();
   const [showSettings, setShowSettings] = useState(false);
@@ -302,6 +302,7 @@ function QuestionStage({ state, send, remaining }: { state: GameState; send: (m:
       <h1 className="sq-prompt">{q.prompt}</h1>
       {q.type !== "poll" && (
         <p className="sq-answer"><CheckmarkCircleFilled /> Answer: <b>{answerText}</b>
+          {q.correctChanged && <span className="chip chip-soft">changed by you</span>}
           {q.type === "free_text" && (q.accepted?.length ?? 0) > 1 && <span className="muted small"> (also accepts {q.accepted!.slice(1).join(", ")})</span>}
           {q.type === "numeric" && q.tolerance ? <span className="muted small"> ± {fmtNumber(q.tolerance)}</span> : null}
         </p>
@@ -318,6 +319,9 @@ function QuestionStage({ state, send, remaining }: { state: GameState; send: (m:
           <div className="progress"><div style={{ transform: `scaleX(${total ? state.answeredCount / total : 0})` }} /></div>
           <ResponsesView q={q} breakdown={state.breakdown} revealed={state.graded ?? false} size="md" mark
             onToggle={state.graded ? (key, correct) => send({ type: "override", key, correct }) : undefined} />
+          {(q.type === "multiple_choice" || q.type === "true_false") && state.graded && (
+            <CorrectEditor q={q} onSet={(indexes) => send({ type: "set_correct", indexes })} />
+          )}
           {q.type === "free_text" && state.graded && (
             <p className="muted small">Typos are forgiven automatically. Tap ✓ or ✗ to rule on any answer; scores update instantly.</p>
           )}
@@ -374,6 +378,11 @@ function PlayerList({ state, onKick, send }: {
   const graded = !!state.graded;
   const q = state.question;
   const [filter, setFilter] = useState<"all" | "waiting">("all");
+  const [adjusting, setAdjusting] = useState<string | null>(null);
+  const [custom, setCustom] = useState("");
+  const give = (p: PlayerSummary, delta: number) => {
+    if (Number.isFinite(delta) && delta !== 0) send({ type: "adjust", playerId: p.id, delta: Math.round(delta) });
+  };
   const shown = filter === "waiting" ? players.filter((p) => !p.answered) : players;
   const describe = (p: PlayerSummary) => {
     if (p.answer === undefined || !q) return "";
@@ -396,12 +405,16 @@ function PlayerList({ state, onKick, send }: {
       {!players.length && <p className="muted center">No one yet. Share the code!</p>}
       <ul className="player-list">
         {shown.map((p) => (
-          <li key={p.id} className={`player-row ${p.connected ? "" : "offline"}`}>
+          <Fragment key={p.id}>
+          <li className={`player-row ${p.connected ? "" : "offline"} ${adjusting === p.id ? "adjusting" : ""}`}>
             <span className="pl-avatar">{p.avatar}</span>
             <span className="pl-main">
               <span className="pl-name"><span className="pl-name-text">{p.name}</span>{p.bot && <span className="bot-tag">bot</span>}</span>
               {inQ && p.answered && <span className="pl-answer" title={describe(p)}>{describe(p)}</span>}
               {!p.connected && <span className="pl-answer"><WifiOffRegular /> offline</span>}
+              {!!p.adjust && (
+                <span className={`pl-adjust ${p.adjust < 0 ? "neg" : ""}`}>{p.adjust > 0 ? "+" : ""}{p.adjust.toLocaleString()} from you</span>
+              )}
             </span>
             {inQ && (
               <span className="pl-status">
@@ -418,11 +431,35 @@ function PlayerList({ state, onKick, send }: {
                 )}
               </span>
             )}
-            <span className="pl-score">{(p.score ?? 0).toLocaleString()}</span>
+            <button className="pl-score" title={`Give or take points: ${p.name}`}
+              onClick={() => { setAdjusting(adjusting === p.id ? null : p.id); setCustom(""); }}>
+              {(p.score ?? 0).toLocaleString()}
+            </button>
             <button className="pl-kick" onClick={() => onKick(p)} title={`Remove ${p.name}`} aria-label={`Remove ${p.name}`}>
               <DismissRegular />
             </button>
           </li>
+          {adjusting === p.id && (
+            <li className="adjust-row">
+              <span className="muted small">Points for {p.name}</span>
+              <div className="adjust-btns">
+                {[-100, 100, 250, 500].map((d) => (
+                  <button key={d} className={`btn btn-ghost btn-sm ${d < 0 ? "danger" : ""}`} onClick={() => give(p, d)}>
+                    {d > 0 ? "+" : "−"}{Math.abs(d)}
+                  </button>
+                ))}
+              </div>
+              <form className="adjust-custom" onSubmit={(e) => { e.preventDefault(); give(p, Number(custom)); setCustom(""); }}>
+                <input type="number" value={custom} placeholder="e.g. 300 or -200" onChange={(e) => setCustom(e.target.value)} />
+                <button className="btn btn-primary btn-sm" disabled={!custom || !Number(custom)}>Apply</button>
+                {!!p.adjust && (
+                  <button type="button" className="btn btn-ghost btn-sm" title="Undo everything you gave or took"
+                    onClick={() => give(p, -(p.adjust ?? 0))}>Undo all</button>
+                )}
+              </form>
+            </li>
+          )}
+          </Fragment>
         ))}
       </ul>
       <div className="bot-bar" title="Simulated players that join and answer at random, for testing">
@@ -451,6 +488,38 @@ function Progress({ state }: { state: GameState }) {
         <span key={q.index} className={`q-pill ${q.status} ${q.index === state.qIndex ? "current" : ""}`}
           title={`Q${q.index + 1}: ${q.prompt}`}>{q.index + 1}</span>
       ))}
+    </div>
+  );
+}
+
+/** After a choice question closes: change which choices count as correct (scores update instantly). */
+function CorrectEditor({ q, onSet }: { q: NonNullable<GameState["question"]>; onSet: (indexes: number[]) => void }) {
+  const choices = q.choices ?? [];
+  const correct = new Set(q.correct ?? []);
+  const toggle = (i: number) => {
+    const next = new Set(correct);
+    if (next.has(i)) next.delete(i); else next.add(i);
+    if (next.size) onSet([...next].sort());
+  };
+  return (
+    <div className="correct-editor">
+      <span className="muted small">Counts as correct</span>
+      <div className="correct-chips">
+        {choices.map((c, i) => (
+          <button key={i} className={`correct-chip ${correct.has(i) ? "on" : ""}`} onClick={() => toggle(i)}
+            title={correct.has(i) ? `Stop accepting ${c}` : `Also accept ${c}`}>
+            {correct.has(i) ? <CheckmarkCircleFilled /> : <CircleRegular />}
+            {q.type === "true_false" ? c : LETTERS[i]}
+          </button>
+        ))}
+      </div>
+      {q.type === "multiple_choice" && correct.size < choices.length && (
+        <button className="btn btn-ghost btn-sm" onClick={() => onSet(choices.map((_, i) => i))}
+          title="Throw the question out in everyone's favour: every answer scores">Accept every answer</button>
+      )}
+      {q.correctChanged && q.originalCorrect && (
+        <button className="btn btn-ghost btn-sm" onClick={() => onSet(q.originalCorrect!)}>Reset</button>
+      )}
     </div>
   );
 }

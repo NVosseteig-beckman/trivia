@@ -2,14 +2,18 @@ import type { Question, QuestionSet, QuestionType, Settings } from "./types";
 
 export const APP_NAME = "Trivia";
 
-/** Answer tile colors: the BCLS secondary palette (Industrial Design Style Guide, p. 8). */
+/**
+ * Answer colors (tiles and result charts): the BCLS secondary palette (Industrial Design Style Guide, p. 8), in an
+ * order checked with the dataviz palette validator: every neighbouring pair stays distinguishable for deutan/protan
+ * color vision. Navy and plum sit below the chart lightness band, so every answer also carries its letter and label.
+ */
 export const CHOICE_COLORS = [
-  { bg: "#0D426A", fg: "#FFFFFF" }, // navy   PMS 7694 C
-  { bg: "#008775", fg: "#FFFFFF" }, // teal   PMS 327 C
-  { bg: "#6F295B", fg: "#FFFFFF" }, // plum   PMS 7651 C
-  { bg: "#0098CE", fg: "#FFFFFF" }, // blue   PMS 801 C
-  { bg: "#E28431", fg: "#1F2328" }, // orange PMS 7413 C
-  { bg: "#73B744", fg: "#1F2328" }, // green  PMS 360 C
+  { bg: "#0D426A", fg: "#FFFFFF" }, // A navy   PMS 7694 C
+  { bg: "#008775", fg: "#FFFFFF" }, // B teal   PMS 327 C
+  { bg: "#6F295B", fg: "#FFFFFF" }, // C plum   PMS 7651 C
+  { bg: "#E28431", fg: "#1F2328" }, // D orange PMS 7413 C
+  { bg: "#0098CE", fg: "#FFFFFF" }, // E blue   PMS 801 C
+  { bg: "#73B744", fg: "#1F2328" }, // F green  PMS 360 C
 ];
 export const TF_COLORS = [CHOICE_COLORS[1], CHOICE_COLORS[2]];
 export const LETTERS = "ABCDEF";

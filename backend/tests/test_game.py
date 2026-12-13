@@ -308,3 +308,34 @@ def test_games_survive_restart(tmp_path):
         assert room.phase == "leaderboard"
 
     run(second_server())
+
+
+def test_host_gives_points_and_changes_correct_answer():
+    async def body():
+        room = make_room(speedBonus=False, leaderboardEvery=0)
+        ada, bob = room.join("Ada", None), room.join("Bob", None)
+        ca = conn_for(room, "player", ada)
+        conn_for(room, "player", bob)
+        room.start()
+        room.answer(ada, 0, 1)  # right ("4")
+        room.answer(bob, 0, 2)  # wrong ("5")
+        room.next()
+        assert (ada.score, bob.score) == (1000, 0)
+        with pytest.raises(GameError):
+            room.set_correct([])
+        room.set_correct([1, 2])  # host: "5" counts too
+        assert bob.score == 1000 and room.snapshot(ca)["question"]["correct"] == [1, 2]
+        room.set_correct([1])  # back to the original
+        assert bob.score == 0 and room.current.correct_override is None
+        room.adjust(bob.id, 250)
+        room.adjust(bob.id, "50")
+        assert bob.score == 300
+        room.next()  # later rounds keep the adjustment
+        room.next()
+        assert bob.score == 300
+        assert "300" in room.results_csv()
+        with pytest.raises(GameError):
+            room.adjust("nobody", 10)
+        room.play_again()
+        assert bob.score == 0
+    run(body())

@@ -1,0 +1,25 @@
+[project]
+name = "trivia"
+version = "1.0.0"
+description = "Live multiplayer trivia: FastAPI + WebSockets backend serving a React frontend"
+requires-python = ">=3.12"
+dependencies = [
+    "better-profanity>=0.7.0",
+    "fastapi>=0.168.0",
+    "httpx>=0.29.0",
+    "uvicorn[standard]>=0.56.0",
+    "websockets>=17.4",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "playwright>=1.50",  # tests/e2e.py drives the installed Edge (no browser download needed)
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+pythonpath = ["backend"]

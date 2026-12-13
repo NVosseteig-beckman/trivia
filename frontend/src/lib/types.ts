@@ -81,6 +81,8 @@ export interface LiveQuestion {
   // after reveal (always for host)
   explanation?: string;
   correct?: number[];
+  correctChanged?: boolean;
+  originalCorrect?: number[];
   accepted?: string[];
   answerText?: string;
   answer?: number;
@@ -128,6 +130,7 @@ export interface PlayerSummary {
   connected: boolean;
   bot?: boolean;
   score?: number;
+  adjust?: number;
   rank?: number;
   streak?: number;
   answered?: boolean;

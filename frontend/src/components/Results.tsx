@@ -21,15 +21,16 @@ export function ChoiceGrid({ q, breakdown, revealed, size = "lg", mark }: {
   const correct = new Set(q.correct ?? []);
   const showCorrect = revealed && q.type !== "poll";
   return (
-    <div className={`choice-grid choice-grid-${size} n${choices.length} ${q.type}`}>
+    <div className={`choice-grid choice-grid-${size} n${choices.length} ${q.type} ${counts ? "with-bars" : ""}`}>
       {choices.map((text, i) => {
         const color = choiceColor(q.type, i);
         const isRight = correct.has(i);
         const dim = showCorrect && !isRight;
         const share = counts ? pct(counts[i], total) : 0;
         return (
-          <div key={i} className={`choice-tile ${dim ? "dim" : ""} ${showCorrect && isRight ? "right" : ""}`}
-            style={{ ["--c" as string]: color.bg, ["--fg" as string]: color.fg }}>
+          <div key={i} className={`choice-tile ${counts ? "bars" : ""} ${dim ? "dim" : ""} ${showCorrect && isRight ? "right" : ""}`}
+            style={{ ["--c" as string]: color.bg, ["--fg" as string]: color.fg }}
+            title={counts ? `${LETTERS[i]}. ${text}: ${counts[i]} of ${total} (${share}%)` : undefined}>
             {counts && <div className="choice-fill" style={{ transform: `scaleX(${share / 100})` }} />}
             <span className="choice-letter">{q.type === "true_false" ? (i === 0 ? "T" : "F") : LETTERS[i]}</span>
             <span className="choice-text">{text}</span>
@@ -44,6 +45,56 @@ export function ChoiceGrid({ q, breakdown, revealed, size = "lg", mark }: {
         );
       })}
     </div>
+  );
+}
+
+/**
+ * The reveal graphic for choice questions: one column per answer, height = share of the votes. Each column carries
+ * its letter and answer text (identity never by color alone), values sit above the bars in text ink, and the correct
+ * answer gets a check and a "Correct" label.
+ */
+export function ResultsChart({ q, breakdown }: { q: LiveQuestion; breakdown?: Breakdown }) {
+  const choices = q.choices ?? [];
+  const counts = breakdown?.counts ?? choices.map(() => 0);
+  const total = breakdown?.answered ?? 0;
+  const max = Math.max(1, ...counts);
+  const poll = q.type === "poll";
+  const correct = new Set(q.correct ?? []);
+  const summary = choices.map((c, i) => `${LETTERS[i]} ${c}: ${pct(counts[i], total)}%`).join(", ");
+  return (
+    <figure className={`results-chart n${choices.length}`} aria-label={`Responses: ${summary}`}>
+      <div className="rc-plot" style={{ gridTemplateColumns: `repeat(${choices.length}, minmax(0, 1fr))` }}>
+        {choices.map((text, i) => {
+          const color = choiceColor(q.type, i);
+          const right = !poll && correct.has(i);
+          return (
+            <div key={i} className={`rc-col ${right ? "right" : ""} ${!poll && !right ? "dim" : ""}`}
+              title={`${LETTERS[i]}. ${text}: ${counts[i]} of ${total} (${pct(counts[i], total)}%)`}>
+              <div className="rc-value">
+                <b>{pct(counts[i], total)}%</b>
+                <small>{counts[i]} {counts[i] === 1 ? "vote" : "votes"}</small>
+              </div>
+              <div className="rc-bar" style={{ ["--c" as string]: color.bg, ["--h" as string]: counts[i] / max, ["--d" as string]: `${i * 90}ms` }} />
+            </div>
+          );
+        })}
+      </div>
+      <div className="rc-labels" style={{ gridTemplateColumns: `repeat(${choices.length}, minmax(0, 1fr))` }}>
+        {choices.map((text, i) => {
+          const color = choiceColor(q.type, i);
+          const right = !poll && correct.has(i);
+          return (
+            <div key={i} className={`rc-label ${!poll && !right ? "dim" : ""}`}>
+              <span className="choice-letter" style={{ background: color.bg, color: color.fg }}>
+                {q.type === "true_false" ? (i === 0 ? "T" : "F") : LETTERS[i]}
+              </span>
+              <span className="rc-text">{text}</span>
+              {right && <span className="rc-correct"><CheckmarkCircleFilled /> Correct</span>}
+            </div>
+          );
+        })}
+      </div>
+    </figure>
   );
 }
 

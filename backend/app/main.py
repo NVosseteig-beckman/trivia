@@ -251,6 +251,10 @@ def _handle(room: Room, conn: Conn, msg: dict) -> None:
         room.timer(str(msg.get("action")), msg.get("seconds"))
     elif kind == "show_display":
         room.set_show_display(msg.get("show"))
+    elif kind == "set_correct":
+        room.set_correct(msg.get("indexes"))
+    elif kind == "adjust":
+        room.adjust(msg.get("playerId"), msg.get("delta"))
     elif kind == "override":
         room.override(msg.get("key"), msg.get("correct"))
     elif kind == "add_bots":

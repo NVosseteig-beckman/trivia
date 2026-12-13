@@ -1,16 +1,15 @@
-# Render Blueprint: New > Blueprint > pick this repo. One free web service on Render's native Python runtime
-# (Node is preinstalled there too, so the build also compiles the React app, which FastAPI then serves).
+# Render Blueprint: New > Blueprint > pick this repo. One free web service on Render's native Python runtime.
+# Render adds uv because uv.lock is in the repo root, and Node is preinstalled, so the build installs the Python
+# dependencies and compiles the React app, which FastAPI then serves. Python version comes from .python-version.
 services:
   - type: web
     name: trivia
     runtime: python
     plan: free
-    buildCommand: pip install -r backend/requirements.txt && cd frontend && npm ci --no-audit --no-fund && npm run build
-    startCommand: cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*' --ws-ping-interval 20 --ws-ping-timeout 30
+    buildCommand: uv sync --frozen --no-dev && cd frontend && npm ci --no-audit --no-fund && npm run build
+    startCommand: uv run --no-sync uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*' --ws-ping-interval 20 --ws-ping-timeout 30
     healthCheckPath: /api/health
     autoDeploy: true
     envVars:
-      - key: PYTHON_VERSION
-        value: "3.13.1"
       - key: NODE_VERSION
         value: "22"

@@ -36,10 +36,9 @@ device (for example, the host's phone).
 ## Develop
 
 ```sh
-# backend (Python 3.12+)
-cd backend
-python -m venv .venv && .venv/Scripts/pip install -r requirements.txt pytest   # (.venv/bin on macOS/Linux)
-.venv/Scripts/python dev.py            # auto-reloads on code changes; add --lan to let phones on your network join
+# backend, with uv (https://docs.astral.sh/uv/): run from the repo root; uv creates .venv and installs everything
+uv sync
+uv run backend/dev.py           # http://127.0.0.1:8000, auto-reloads on code changes; --lan lets phones on your network join
 
 # frontend (Node 20+), proxies /api and /ws to :8000
 cd frontend
@@ -53,15 +52,15 @@ reload (or a crash) doesn't end a game. Browsers reconnect by themselves, and th
 `STATE_FILE=""` to keep games in memory only. While testing, the host's **🤖 Test bots** buttons add simulated players
 who answer at random.
 
-Tests: `cd backend && .venv/Scripts/python -m pytest -q` (game engine), then against a running server that serves the
+Tests: `uv run pytest -q` (game engine), then against a running server that serves the
 built frontend (`npm run build` and uvicorn serves `frontend/dist`):
-`python tests/e2e.py http://127.0.0.1:8000 [--set holiday-board]` (headless Edge: host + display + 4 phones, screenshots
-in `tests/shots/`) and `python tests/load.py http://127.0.0.1:8000 150` (150 simulated phones).
+`uv run tests/e2e.py http://127.0.0.1:8000 [--set holiday-board]` (headless Edge: host + display + 4 phones, screenshots
+in `tests/shots/`) and `uv run tests/load.py http://127.0.0.1:8000 150` (150 simulated phones).
 
 ## Deploy to Render (free)
 
 1. Push this repo to GitHub.
-2. In Render: **New → Blueprint**, pick the repo (it reads `render.yaml`: one free web service on the native Python runtime; the build also compiles the frontend with Node, which Render preinstalls).
+2. In Render: **New → Blueprint**, pick the repo (it reads `render.yaml`: one free web service on the native Python runtime; Render adds uv because `uv.lock` is in the repo root, and the build also compiles the frontend with Node).
 3. Open `https://<service>.onrender.com/host`.
 
 Notes on the free plan:
