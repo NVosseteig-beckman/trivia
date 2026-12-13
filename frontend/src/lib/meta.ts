@@ -136,7 +136,7 @@ export const SETTINGS: SettingDef[] = [
   { key: "showResponsesOnDisplay", label: "Always show live responses on the big screen", help: "Off: you can still show them per question", kind: "bool", group: "Big screen" },
   {
     key: "leaderboardEvery", label: "Show the leaderboard", kind: "select", group: "Big screen",
-    options: [[1, "After every question"], [2, "Every 2 questions"], [3, "Every 3 questions"], [5, "Every 5 questions"], [0, "Only at the end"]],
+    options: [[1, "After every question"], [2, "Every 2 questions"], [3, "Every 3 questions"], [5, "Every 5 questions"], [10, "Every 10 questions"], [0, "Only at the end"]],
   },
   {
     key: "boardPicker", label: "Who picks the next tile", kind: "select", group: "Board", formats: ["board"],
@@ -154,7 +154,7 @@ export const DEFAULT_SETTINGS: Settings = {
   showResponsesOnDisplay: false,
   autoReveal: true,
   allAnsweredSeconds: 10,
-  leaderboardEvery: 1,
+  leaderboardEvery: 10,
   showQuestionOnPhones: true,
   allowLateJoin: true,
   showJoinOnDisplay: false,

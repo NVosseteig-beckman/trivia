@@ -57,7 +57,7 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "showJoinOnDisplay": False,    # keep the join QR code and game code on the projector during the game
     "autoReveal": True,            # reveal the answer as soon as time is up
     "allAnsweredSeconds": 10,      # when everyone has answered, cut the timer to this (-1 off, 0 end now)
-    "leaderboardEvery": 1,         # leaderboard after every N questions (0 = only at the end)
+    "leaderboardEvery": 10,        # leaderboard after every N questions (0 = only at the end)
     "showQuestionOnPhones": True,  # show the question text on phones too
     "allowLateJoin": True,         # players may join after the game has started
     "maxPlayers": 250,

@@ -7,7 +7,7 @@
   "settings": {
     "speedBonus": false,
     "timeLimit": 25,
-    "leaderboardEvery": 5
+    "leaderboardEvery": 10
   },
   "questions": [
     {

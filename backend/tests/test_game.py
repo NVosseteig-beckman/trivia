@@ -281,7 +281,7 @@ def test_games_survive_restart(tmp_path):
 
     async def first_server():
         lobby = Lobby(state)
-        room = lobby.create(normalize_set(json.loads(json.dumps(SET))), {"timeLimit": 30})
+        room = lobby.create(normalize_set(json.loads(json.dumps(SET))), {"timeLimit": 30, "leaderboardEvery": 1})
         ada = room.join("Ada", None)
         conn_for(room, "player", ada)
         room.add_bots(2)
