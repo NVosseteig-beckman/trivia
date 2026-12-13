@@ -1,0 +1,16 @@
+# Render Blueprint: New > Blueprint > pick this repo. One free web service on Render's native Python runtime
+# (Node is preinstalled there too, so the build also compiles the React app, which FastAPI then serves).
+services:
+  - type: web
+    name: trivia
+    runtime: python
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt && cd frontend && npm ci --no-audit --no-fund && npm run build
+    startCommand: cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*' --ws-ping-interval 20 --ws-ping-timeout 30
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.1"
+      - key: NODE_VERSION
+        value: "22"

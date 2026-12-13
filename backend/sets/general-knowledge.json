@@ -1,0 +1,402 @@
+{
+  "id": "general-knowledge",
+  "title": "General Knowledge",
+  "description": "Geography, history, food, animals, games and more, with something for everyone.",
+  "order": 5,
+  "questions": [
+    {
+      "id": "gen-001",
+      "type": "multiple_choice",
+      "prompt": "What is the capital of Australia?",
+      "choices": [
+        "Sydney",
+        "Melbourne",
+        "Canberra",
+        "Perth"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Canberra was purpose-built as a compromise between rivals Sydney and Melbourne.",
+      "category": "Geography",
+      "difficulty": "easy"
+    },
+    {
+      "id": "gen-002",
+      "type": "multiple_choice",
+      "prompt": "Which river flows through Cairo?",
+      "choices": [
+        "Tigris",
+        "Nile",
+        "Euphrates",
+        "Jordan"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The Nile flows north, emptying into the Mediterranean.",
+      "category": "Geography",
+      "difficulty": "easy"
+    },
+    {
+      "id": "gen-003",
+      "type": "multiple_choice",
+      "prompt": "Which is the largest ocean?",
+      "choices": [
+        "Atlantic",
+        "Indian",
+        "Arctic",
+        "Pacific"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The Pacific covers about a third of Earth's surface, more than all the land combined.",
+      "category": "Geography",
+      "difficulty": "easy"
+    },
+    {
+      "id": "gen-004",
+      "type": "multiple_choice",
+      "prompt": "In which country is Machu Picchu?",
+      "choices": [
+        "Peru",
+        "Chile",
+        "Bolivia",
+        "Mexico"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The Inca citadel was built in the 15th century, high in the Andes.",
+      "category": "Geography",
+      "difficulty": "easy"
+    },
+    {
+      "id": "gen-005",
+      "type": "multiple_choice",
+      "prompt": "What is the official language of Brazil?",
+      "choices": [
+        "Portuguese",
+        "Spanish",
+        "French",
+        "Italian"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Brazil has more Portuguese speakers than Portugal, by a wide margin.",
+      "category": "Language",
+      "difficulty": "easy"
+    },
+    {
+      "id": "gen-006",
+      "type": "multiple_choice",
+      "prompt": "Guacamole is made mainly from which fruit?",
+      "choices": [
+        "Avocado",
+        "Lime",
+        "Tomatillo",
+        "Green mango"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Both words come from Nahuatl, the Aztec language: 'āhuacatl' (avocado) and 'mōlli' (sauce).",
+      "category": "Food",
+      "difficulty": "easy"
+    },
+    {
+      "id": "gen-007",
+      "type": "multiple_choice",
+      "prompt": "Which spice comes from the stigmas of a crocus flower?",
+      "choices": [
+        "Turmeric",
+        "Paprika",
+        "Cardamom",
+        "Saffron"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Each flower gives only three stigmas, picked by hand, which is why saffron is so expensive.",
+      "category": "Food",
+      "difficulty": "medium"
+    },
+    {
+      "id": "gen-008",
+      "type": "multiple_choice",
+      "prompt": "Sushi rice is traditionally seasoned with sugar, salt and what?",
+      "choices": [
+        "Soy sauce",
+        "Rice vinegar",
+        "Fish sauce",
+        "Lime juice"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "'Sushi' refers to the vinegared rice, not the raw fish.",
+      "category": "Food",
+      "difficulty": "medium"
+    },
+    {
+      "id": "gen-009",
+      "type": "multiple_choice",
+      "prompt": "Which Nintendo character is a plumber in a red cap?",
+      "choices": [
+        "Luigi",
+        "Wario",
+        "Mario",
+        "Toad"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "He debuted in 1981's Donkey Kong as 'Jumpman'. His brother Luigi wears green.",
+      "category": "Pop Culture",
+      "difficulty": "easy"
+    },
+    {
+      "id": "gen-010",
+      "type": "multiple_choice",
+      "prompt": "Which 1977 film introduced the line 'May the Force be with you'?",
+      "choices": [
+        "Star Wars",
+        "Star Trek",
+        "Close Encounters",
+        "Superman"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Fans now celebrate Star Wars Day on May the 4th.",
+      "category": "Pop Culture",
+      "difficulty": "easy"
+    },
+    {
+      "id": "gen-011",
+      "type": "multiple_choice",
+      "prompt": "The Beatles came from which English city?",
+      "choices": [
+        "Manchester",
+        "London",
+        "Birmingham",
+        "Liverpool"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "They made their name at Liverpool's Cavern Club in the early 1960s.",
+      "category": "Pop Culture",
+      "difficulty": "easy"
+    },
+    {
+      "id": "gen-012",
+      "type": "multiple_choice",
+      "prompt": "What is a baby kangaroo called?",
+      "choices": [
+        "Kit",
+        "Cub",
+        "Joey",
+        "Calf"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A newborn joey is about the size of a jellybean and crawls into the pouch to keep developing.",
+      "category": "Animals",
+      "difficulty": "easy"
+    },
+    {
+      "id": "gen-013",
+      "type": "multiple_choice",
+      "prompt": "What is the fastest land animal?",
+      "choices": [
+        "Cheetah",
+        "Pronghorn",
+        "Lion",
+        "Greyhound"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Cheetahs sprint at around 100 km/h. The pronghorn is slower but can hold a high speed for much longer.",
+      "category": "Animals",
+      "difficulty": "easy"
+    },
+    {
+      "id": "gen-014",
+      "type": "multiple_choice",
+      "prompt": "How many players does each soccer team have on the field?",
+      "choices": [
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Ten outfield players plus a goalkeeper.",
+      "category": "Sports",
+      "difficulty": "easy"
+    },
+    {
+      "id": "gen-015",
+      "type": "multiple_choice",
+      "prompt": "How many holes are in a standard round of golf?",
+      "choices": [
+        "9",
+        "12",
+        "21",
+        "18"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "St Andrews cut its course from 22 holes to 18 in 1764, and the rest of golf followed.",
+      "category": "Sports",
+      "difficulty": "easy"
+    },
+    {
+      "id": "gen-016",
+      "type": "multiple_choice",
+      "prompt": "Which country gave the Statue of Liberty to the United States?",
+      "choices": [
+        "United Kingdom",
+        "France",
+        "Spain",
+        "Netherlands"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Gustave Eiffel engineered its internal iron framework. It was dedicated in 1886.",
+      "category": "History",
+      "difficulty": "easy"
+    },
+    {
+      "id": "gen-017",
+      "type": "multiple_choice",
+      "prompt": "Tetris was created in 1984 in which country?",
+      "choices": [
+        "Japan",
+        "Soviet Union",
+        "United States",
+        "Finland"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Alexey Pajitnov wrote it at a computing centre of the Soviet Academy of Sciences in Moscow.",
+      "category": "Pop Culture",
+      "difficulty": "medium"
+    },
+    {
+      "id": "gen-018",
+      "type": "multiple_choice",
+      "prompt": "Which of the Seven Wonders of the Ancient World still stands?",
+      "choices": [
+        "Colossus of Rhodes",
+        "Hanging Gardens of Babylon",
+        "Lighthouse of Alexandria",
+        "Great Pyramid of Giza"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "It is also the oldest of the seven, built around 4,500 years ago.",
+      "category": "History",
+      "difficulty": "easy"
+    },
+    {
+      "id": "gen-019",
+      "type": "multiple_choice",
+      "prompt": "Mount Everest lies on the border between Nepal and which country?",
+      "choices": [
+        "India",
+        "China",
+        "Bhutan",
+        "Pakistan"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Its summit straddles the border with the Tibet region of China.",
+      "category": "Geography",
+      "difficulty": "medium"
+    },
+    {
+      "id": "gen-020",
+      "type": "true_false",
+      "prompt": "Botanically speaking, a tomato is a fruit.",
+      "correct": [
+        0
+      ],
+      "explanation": "It develops from the flower's ovary and holds seeds; botanists even call it a berry.",
+      "category": "Food",
+      "difficulty": "easy"
+    },
+    {
+      "id": "gen-021",
+      "type": "true_false",
+      "prompt": "The Great Wall of China is visible from the Moon with the naked eye.",
+      "correct": [
+        1
+      ],
+      "explanation": "From the Moon you can't make out any individual human structure. The wall is long but only a few metres wide.",
+      "category": "Geography",
+      "difficulty": "easy"
+    },
+    {
+      "id": "gen-022",
+      "type": "true_false",
+      "prompt": "An octopus has three hearts.",
+      "correct": [
+        0
+      ],
+      "explanation": "Two pump blood through the gills and one through the body. Their blood is blue, thanks to copper-based hemocyanin.",
+      "category": "Animals",
+      "difficulty": "easy"
+    },
+    {
+      "id": "gen-023",
+      "type": "free_text",
+      "prompt": "What is the national animal of Scotland?",
+      "accepted": [
+        "Unicorn",
+        "The unicorn",
+        "A unicorn"
+      ],
+      "explanation": "Yes, really. The unicorn appears on the royal coat of arms used in Scotland.",
+      "category": "Geography",
+      "difficulty": "medium"
+    },
+    {
+      "id": "gen-024",
+      "type": "free_text",
+      "prompt": "What is the name of the school of witchcraft and wizardry in the Harry Potter books?",
+      "accepted": [
+        "Hogwarts",
+        "Hogwarts School",
+        "Hogwarts School of Witchcraft and Wizardry",
+        "Hogwart's"
+      ],
+      "explanation": "Its motto translates as 'Never tickle a sleeping dragon'.",
+      "category": "Pop Culture",
+      "difficulty": "easy"
+    },
+    {
+      "id": "gen-025",
+      "type": "numeric",
+      "prompt": "How many keys does a standard modern piano have?",
+      "answer": 88,
+      "tolerance": 0,
+      "unit": "keys",
+      "explanation": "52 white and 36 black, spanning a bit over seven octaves.",
+      "category": "Music",
+      "difficulty": "medium"
+    }
+  ]
+}

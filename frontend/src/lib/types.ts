@@ -1,0 +1,181 @@
+export type QuestionType = "multiple_choice" | "true_false" | "free_text" | "numeric" | "poll";
+export type Phase = "lobby" | "board" | "question" | "locked" | "reveal" | "leaderboard" | "final";
+export type Role = "host" | "display" | "player";
+
+/** A question as stored in a set (designer / JSON files). */
+export interface Question {
+  id: string;
+  type: QuestionType;
+  prompt: string;
+  choices?: string[];
+  correct?: number[];
+  accepted?: string[];
+  fuzzy?: boolean;
+  answer?: number;
+  tolerance?: number;
+  unit?: string;
+  explanation?: string;
+  category?: string;
+  difficulty?: string;
+  image?: string;
+  source?: string;
+  timeLimit?: number;
+  points?: number;
+  settings?: Partial<Record<string, number | boolean>>;
+}
+
+export type SetFormat = "sequence" | "board";
+
+export interface QuestionSet {
+  id: string;
+  title: string;
+  description?: string;
+  format?: SetFormat;
+  settings?: Partial<Settings>;
+  questions: Question[];
+  builtIn?: boolean;
+  updated?: number;
+}
+
+export interface Settings {
+  timeLimit: number;
+  points: number;
+  speedBonus: boolean;
+  allowAnswerChange: boolean;
+  shuffleChoices: boolean;
+  closestWins: boolean;
+  showResponsesOnDisplay: boolean;
+  autoReveal: boolean;
+  allAnsweredSeconds: number;
+  leaderboardEvery: number;
+  showQuestionOnPhones: boolean;
+  allowLateJoin: boolean;
+  maxPlayers: number;
+  boardPicker: "host" | "player";
+  wrongPenalty: boolean;
+}
+
+export interface TimerView {
+  deadline: number;
+  remaining: number;
+  paused: boolean;
+  total: number;
+  allIn: boolean;
+}
+
+export interface LiveQuestion {
+  index: number;
+  count: number;
+  id: string;
+  type: QuestionType;
+  prompt: string;
+  category?: string;
+  image?: string;
+  unit?: string;
+  points: number;
+  timeLimit: number;
+  allowAnswerChange: boolean;
+  skipped: boolean;
+  choices?: string[];
+  // after reveal (always for host)
+  explanation?: string;
+  correct?: number[];
+  accepted?: string[];
+  answerText?: string;
+  answer?: number;
+  tolerance?: number;
+  closest?: { value: number; names: string[]; count: number };
+}
+
+export interface Breakdown {
+  answered: number;
+  counts?: number[];
+  groups?: { key: string; text: string; count: number; correct?: boolean }[];
+  groupCount?: number;
+  values?: number[];
+  median?: number;
+  min?: number;
+  max?: number;
+}
+
+export interface LeaderRow {
+  id: string;
+  name: string;
+  avatar: string;
+  score: number;
+  rank: number;
+  prevRank?: number;
+  delta: number;
+  streak: number;
+}
+
+export interface BoardTile {
+  index: number;
+  points: number;
+  state: "open" | "played" | "skipped";
+}
+
+export interface BoardColumn {
+  name: string;
+  tiles: BoardTile[];
+}
+
+export interface PlayerSummary {
+  id: string;
+  name: string;
+  avatar: string;
+  connected: boolean;
+  bot?: boolean;
+  score?: number;
+  rank?: number;
+  streak?: number;
+  answered?: boolean;
+  answer?: number | string;
+  answeredIn?: number;
+  result?: { correct: boolean; points: number };
+}
+
+export interface GameState {
+  type: "state";
+  role: Role;
+  now: number;
+  code: string;
+  title: string;
+  phase: Phase;
+  qIndex: number;
+  qCount: number;
+  playerCount: number;
+  activeCount: number;
+  answeredCount: number;
+  showQuestionOnPhones: boolean;
+  timer?: TimerView;
+  question?: LiveQuestion;
+  format?: SetFormat;
+  board?: BoardColumn[];
+  picker?: { id: string; name: string; avatar: string } | null;
+  // player
+  me?: {
+    id: string;
+    name: string;
+    avatar: string;
+    score: number;
+    rank?: number;
+    streak: number;
+    answer?: number | string;
+    result?: { correct: boolean; points: number; missed?: boolean };
+    ahead?: { name: string; gap: number };
+  };
+  avatars?: string[];
+  // display / host
+  players?: PlayerSummary[];
+  showResponses?: boolean;
+  breakdown?: Breakdown;
+  leaderboard?: LeaderRow[];
+  // host
+  settings?: Settings;
+  questions?: { index: number; type: QuestionType; prompt: string; category?: string; status: string }[];
+  nextQuestion?: { index: number; type: QuestionType; prompt: string };
+  leaderboardDue?: boolean;
+  graded?: boolean;
+  overrides?: Record<string, boolean>;
+}

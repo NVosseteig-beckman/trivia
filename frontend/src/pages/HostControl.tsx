@@ -1,0 +1,456 @@
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { QRCodeSVG } from "qrcode.react";
+import {
+  AddRegular, ArrowDownloadRegular, ArrowRepeatAllRegular, CheckmarkCircleFilled, CircleRegular, CopyRegular,
+  DismissCircleFilled, DismissRegular, EyeOffRegular, EyeRegular, LinkRegular, NextRegular, PauseRegular, PeopleRegular,
+  PlayRegular, SettingsRegular, StopRegular, SubtractRegular, TimerRegular, TrophyRegular, WifiOffRegular, WindowNewRegular,
+  ArrowRightFilled, CheckmarkRegular,
+} from "@fluentui/react-icons";
+import { useGameSocket, useRemaining } from "../lib/socket";
+import { store } from "../lib/storage";
+import { fmtNumber, joinUrl, LETTERS, prettyHost, TYPE_INFO } from "../lib/meta";
+import type { GameState, PlayerSummary } from "../lib/types";
+import { SilverBar, Wordmark } from "../components/Brand";
+import { fmtClock, TimerRing } from "../components/Timer";
+import { ResponsesView } from "../components/Results";
+import { Leaderboard, Podium } from "../components/Leaderboard";
+import { BoardGrid } from "../components/Board";
+import { ConnectionBanner, SettingsForm, Toggle, useToast } from "../components/Controls";
+
+function useHostToken(code: string) {
+  return useMemo(() => {
+    const m = location.hash.match(/t=([\w-]+)/);
+    if (m) {
+      store.setHostToken(code, m[1]);
+      history.replaceState(null, "", location.pathname);
+      return m[1];
+    }
+    return store.hostToken(code);
+  }, [code]);
+}
+
+export function openDisplay(code: string) {
+  window.open(`/display/${code}`, "trivia-display");
+}
+
+export function HostControl() {
+  const { code: raw = "" } = useParams();
+  const code = raw.toUpperCase();
+  const token = useHostToken(code);
+  const game = useGameSocket(code, "host", token);
+  const { state, status } = game;
+  // Tag every host command with the phase and question it was meant for, so a double press can't skip a step.
+  const send = useCallback((msg: Record<string, unknown>) => {
+    const s = game.state;
+    return game.send(s && !["settings", "kick", "add_bots", "remove_bots"].includes(String(msg.type)) ? { phase: s.phase, qIndex: s.qIndex, ...msg } : msg);
+  }, [game.send, game.state]);
+  const toast = useToast();
+  const [showSettings, setShowSettings] = useState(false);
+  const nav = useNavigate();
+
+  useEffect(() => {
+    if (game.error) {
+      toast.show(game.error.message, "error");
+      game.clearError();
+    }
+  }, [game.error]);
+
+  const primary = state ? primaryAction(state) : null;
+  const doPrimary = useCallback(() => {
+    if (primary && !primary.disabled) send({ type: primary.type });
+  }, [primary, send]);
+
+  // Space or → advances, unless the host is typing somewhere.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement;
+      if (t.closest("input, textarea, select, [contenteditable]") || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === " " || e.key === "ArrowRight") {
+        e.preventDefault();
+        doPrimary();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [doPrimary]);
+
+  if (status === "denied" || (!token && status !== "gone"))
+    return (
+      <Centered>
+        <h1>Host controls are locked</h1>
+        <p className="muted">This browser didn't create game <b>{code}</b>. Open the remote-control link from the host's
+          screen, or show the public display instead.</p>
+        <div className="row">
+          <Link className="btn btn-primary" to={`/display/${code}`}>Open the display</Link>
+          <Link className="btn btn-ghost" to="/host">Host a new game</Link>
+        </div>
+      </Centered>
+    );
+  if (status === "gone")
+    return (
+      <Centered>
+        <h1>That game has ended</h1>
+        <p className="muted">Game <b>{code}</b> isn't running any more (games are kept in memory and close after a few idle
+          hours or when the server restarts).</p>
+        <Link className="btn btn-primary" to="/host">Host a new game</Link>
+      </Centered>
+    );
+  if (!state) return <Centered><div className="spinner" /><p className="muted">Connecting…</p></Centered>;
+
+  const copy = async (text: string, what: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      toast.show(`${what} copied`);
+    } catch {
+      toast.show(text);
+    }
+  };
+  const endGame = () => {
+    if (confirm("End the game now and show the final results?")) send({ type: "finish" });
+  };
+
+  return (
+    <div className="page host">
+      <header className="topbar">
+        <Wordmark size="sm" />
+        <span className="topbar-title">{state.title}</span>
+        <span className="code-chip" title="Game code">{state.code}</span>
+        <span className="muted small hide-narrow">{prettyHost()}/{state.code}</span>
+        <span className="spacer" />
+        <button className="btn btn-ghost" onClick={() => openDisplay(code)}><WindowNewRegular /> Big screen</button>
+        <button className="btn btn-ghost" onClick={() => copy(joinUrl(code), "Join link")}><CopyRegular /> Join link</button>
+        <button className="btn btn-ghost hide-narrow" title="Run the game from another device (e.g. your phone)"
+          onClick={() => copy(`${location.origin}/host/${code}#t=${token}`, "Remote-control link")}>
+          <LinkRegular /> Remote
+        </button>
+        <button className={`btn btn-ghost ${showSettings ? "active" : ""}`} onClick={() => setShowSettings(!showSettings)}>
+          <SettingsRegular /> Options
+        </button>
+        {state.phase !== "final" && state.phase !== "lobby" && (
+          <button className="btn btn-ghost danger" onClick={endGame}><StopRegular /> End</button>
+        )}
+      </header>
+
+      <div className="host-body">
+        <main className="host-stage">
+          <Stage state={state} game={{ ...game, send }} />
+        </main>
+        <aside className="host-side">
+          {showSettings ? (
+            <div className="card side-card">
+              <div className="side-head">
+                <h3>Options</h3>
+                <button className="btn btn-ghost btn-icon" onClick={() => setShowSettings(false)} aria-label="Close"><DismissRegular /></button>
+              </div>
+              <p className="muted small">Changes apply right away (time and points from the next question).</p>
+              <SettingsForm value={state.settings!} format={state.format ?? "sequence"} compact
+                onChange={(s) => send({ type: "settings", settings: s })} />
+            </div>
+          ) : (
+            <PlayerList state={state} send={send} onKick={(p) => {
+              if (confirm(`Remove ${p.name} from the game?`)) send({ type: "kick", playerId: p.id });
+            }} />
+          )}
+        </aside>
+      </div>
+
+      <footer className="host-foot">
+        <Progress state={state} />
+        <span className="spacer" />
+        {state.phase === "final" ? (
+          <>
+            <a className="btn btn-ghost" href={`/api/rooms/${code}/results.csv?token=${encodeURIComponent(token ?? "")}`}>
+              <ArrowDownloadRegular /> Results (CSV)
+            </a>
+            <button className="btn btn-ghost" onClick={() => { if (confirm("Start over with the same players? Scores reset.")) send({ type: "play_again" }); }}>
+              <ArrowRepeatAllRegular /> Play again
+            </button>
+            <button className="btn btn-primary btn-lg" onClick={() => nav("/host")}><AddRegular /> New game</button>
+          </>
+        ) : (
+          <>
+            {(state.phase === "question" || state.phase === "locked") && (
+              <button className="btn btn-ghost" onClick={() => send({ type: "skip" })} title="Throw this question out (no points)">
+                <NextRegular /> Skip question
+              </button>
+            )}
+            {state.phase === "reveal" && !state.leaderboardDue && (
+              <button className="btn btn-ghost" onClick={() => send({ type: "leaderboard" })}><TrophyRegular /> Leaderboard</button>
+            )}
+            {primary && (
+              <button className="btn btn-primary btn-lg host-next" disabled={primary.disabled} onClick={doPrimary}>
+                {primary.label} <ArrowRightFilled />
+                <kbd>Space</kbd>
+              </button>
+            )}
+          </>
+        )}
+      </footer>
+      <SilverBar />
+      <ConnectionBanner status={status} />
+      {toast.node}
+    </div>
+  );
+}
+
+function Centered({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="page phone">
+      <header className="phone-header"><Wordmark size="sm" /></header>
+      <main className="phone-main"><div className="phone-center">{children}</div></main>
+      <SilverBar />
+    </div>
+  );
+}
+
+function hasMore(s: GameState) {
+  if (s.format === "board") return (s.board ?? []).some((c) => c.tiles.some((t) => t.state === "open" && t.index !== s.qIndex));
+  return !!s.nextQuestion;
+}
+
+function primaryAction(s: GameState): { type: string; label: string; disabled?: boolean } | null {
+  const board = s.format === "board";
+  switch (s.phase) {
+    case "lobby":
+      return { type: "start", label: board ? "Start: show the board" : "Start game", disabled: s.playerCount === 0 };
+    case "board":
+      return { type: "next", label: "Pick a tile", disabled: true };
+    case "question":
+      return { type: "next", label: "End question now" };
+    case "locked":
+      return { type: "reveal", label: "Reveal answer" };
+    case "reveal":
+      if (s.leaderboardDue) return { type: "next", label: "Show leaderboard" };
+      return { type: "next", label: !hasMore(s) ? "Final results" : board ? "Back to the board" : "Next question" };
+    case "leaderboard":
+      return { type: "next", label: !hasMore(s) ? "Final results" : board ? "Back to the board" : "Next question" };
+    default:
+      return null;
+  }
+}
+
+function Stage({ state, game }: { state: GameState; game: ReturnType<typeof useGameSocket> }) {
+  const send = game.send;
+  const remaining = useRemaining(state, game.offset);
+  switch (state.phase) {
+    case "lobby":
+      return (
+        <div className="stage-lobby">
+          <div className="lobby-qr card">
+            <QRCodeSVG value={joinUrl(state.code)} size={180} marginSize={1} />
+          </div>
+          <div>
+            <h1 className="stage-title">Waiting for players</h1>
+            <p className="lead">Players join at <b>{prettyHost()}</b> with code <b className="code-inline">{state.code}</b>,
+              or by scanning the QR code on the big screen.</p>
+            <p className="big-count"><PeopleRegular /> {state.playerCount} joined</p>
+            <p className="muted small">Tip: open <b>Big screen</b>, drag it to the projector and press <kbd>F</kbd> for full
+              screen. Press <kbd>Space</kbd> here to move the game along.</p>
+          </div>
+        </div>
+      );
+    case "board":
+      return (
+        <div className="stage-board">
+          <h1 className="stage-title">
+            {state.picker ? <>{state.picker.avatar} {state.picker.name} is picking</> : "Pick the next tile"}
+          </h1>
+          {state.picker && <p className="muted">They answered fastest. You can also pick for them.</p>}
+          <BoardGrid board={state.board ?? []} size="md" onPick={(index) => send({ type: "pick", index })} />
+        </div>
+      );
+    case "question":
+    case "locked":
+    case "reveal":
+      return <QuestionStage state={state} send={send} remaining={remaining} />;
+    case "leaderboard":
+      return (
+        <div>
+          <h1 className="stage-title">Leaderboard</h1>
+          <Leaderboard rows={state.leaderboard ?? []} limit={15} />
+        </div>
+      );
+    case "final":
+      return (
+        <div className="stage-final">
+          <h1 className="stage-title">Final results</h1>
+          <Podium rows={state.leaderboard ?? []} />
+          <Leaderboard rows={state.leaderboard ?? []} limit={50} showDelta={false} />
+        </div>
+      );
+  }
+}
+
+function QuestionStage({ state, send, remaining }: { state: GameState; send: (m: Record<string, unknown>) => boolean; remaining: number }) {
+  const q = state.question!;
+  const timer = state.timer!;
+  const open = state.phase === "question";
+  const revealed = state.phase === "reveal";
+  const total = Math.max(state.activeCount, state.answeredCount);
+  const answerText = q.answerText
+    ?? (q.correct ?? []).map((i) => `${q.type === "true_false" ? "" : LETTERS[i] + ". "}${q.choices?.[i]}`).join(" / ");
+  return (
+    <div className="stage-question">
+      <div className="sq-head">
+        <span className="chip">{state.format === "board" ? `${q.category} · ${q.points}` : `Question ${q.index + 1} of ${q.count}`}</span>
+        <span className="chip chip-soft">{TYPE_INFO[q.type].label}</span>
+        {state.format !== "board" && q.category && <span className="chip chip-soft">{q.category}</span>}
+        <span className="spacer" />
+        <span className={`phase-pill ${state.phase}`}>{open ? (timer.paused ? "Paused" : "Answering") : revealed ? "Revealed" : "Time's up"}</span>
+      </div>
+      <h1 className="sq-prompt">{q.prompt}</h1>
+      {q.type !== "poll" && (
+        <p className="sq-answer"><CheckmarkCircleFilled /> Answer: <b>{answerText}</b>
+          {q.type === "free_text" && (q.accepted?.length ?? 0) > 1 && <span className="muted small"> (also accepts {q.accepted!.slice(1).join(", ")})</span>}
+          {q.type === "numeric" && q.tolerance ? <span className="muted small"> ± {fmtNumber(q.tolerance)}</span> : null}
+        </p>
+      )}
+
+      <div className="sq-grid">
+        <div className="sq-responses card">
+          <div className="side-head">
+            <h3>Responses <span className="muted">{state.answeredCount} / {total}</span></h3>
+            <Toggle checked={!!state.showResponses || revealed} disabled={revealed}
+              onChange={(v) => send({ type: "show_display", show: v })}
+              label={<>{state.showResponses || revealed ? <EyeRegular /> : <EyeOffRegular />} On big screen</>} />
+          </div>
+          <div className="progress"><div style={{ transform: `scaleX(${total ? state.answeredCount / total : 0})` }} /></div>
+          <ResponsesView q={q} breakdown={state.breakdown} revealed={state.graded ?? false} size="md" mark
+            onToggle={state.graded ? (key, correct) => send({ type: "override", key, correct }) : undefined} />
+          {q.type === "free_text" && state.graded && (
+            <p className="muted small">Typos are forgiven automatically. Tap ✓ or ✗ to rule on any answer; scores update instantly.</p>
+          )}
+          {q.type === "numeric" && q.closest && revealed && (
+            <p className="muted small">Closest: <b>{q.closest.names.join(", ")}</b> with {fmtNumber(q.closest.value)}</p>
+          )}
+        </div>
+
+        <div className="sq-timer card">
+          {open ? (
+            <>
+              <TimerRing remaining={remaining} total={timer.total} paused={timer.paused} size={132} />
+              <div className="timer-clock">{fmtClock(remaining)}</div>
+              {timer.allIn && <p className="all-in small">Everyone's in!</p>}
+              <div className="timer-btns">
+                <button className="btn btn-ghost" onClick={() => send({ type: "timer", action: "add", seconds: -10 })}><SubtractRegular /> 10s</button>
+                <button className="btn btn-ghost" onClick={() => send({ type: "timer", action: "add", seconds: 10 })}><AddRegular /> 10s</button>
+                <button className="btn btn-ghost" onClick={() => send({ type: "timer", action: "set", seconds: 10 })}><TimerRegular /> 10s left</button>
+                {timer.paused ? (
+                  <button className="btn btn-ghost" onClick={() => send({ type: "timer", action: "resume" })}><PlayRegular /> Resume</button>
+                ) : (
+                  <button className="btn btn-ghost" onClick={() => send({ type: "timer", action: "pause" })}><PauseRegular /> Pause</button>
+                )}
+              </div>
+              <button className="btn btn-red" onClick={() => send({ type: "timer", action: "end" })}><StopRegular /> End now</button>
+            </>
+          ) : (
+            <div className="sq-closed">
+              <TimerRegular className="sq-closed-icon" />
+              <b>{revealed ? "Answer revealed" : "Time's up"}</b>
+              {!revealed && <button className="btn btn-primary" onClick={() => send({ type: "reveal" })}>Reveal answer</button>}
+            </div>
+          )}
+          {q.explanation && (
+            <div className="sq-explain">
+              <span className="muted small">Shown at reveal</span>
+              <p>{q.explanation}</p>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function PlayerList({ state, onKick, send }: {
+  state: GameState;
+  onKick: (p: PlayerSummary) => void;
+  send: (m: Record<string, unknown>) => boolean;
+}) {
+  const players = state.players ?? [];
+  const bots = players.filter((p) => p.bot).length;
+  const inQ = ["question", "locked", "reveal"].includes(state.phase);
+  const graded = !!state.graded;
+  const q = state.question;
+  const [filter, setFilter] = useState<"all" | "waiting">("all");
+  const shown = filter === "waiting" ? players.filter((p) => !p.answered) : players;
+  const describe = (p: PlayerSummary) => {
+    if (p.answer === undefined || !q) return "";
+    if (typeof p.answer === "number" && q.choices) return q.type === "true_false" ? q.choices[p.answer] : `${LETTERS[p.answer]}. ${q.choices[p.answer]}`;
+    return typeof p.answer === "number" ? fmtNumber(p.answer) : p.answer;
+  };
+  return (
+    <div className="card side-card players-card">
+      <div className="side-head">
+        <h3><PeopleRegular /> Players <span className="muted">{players.length}</span></h3>
+        {inQ && (
+          <div className="seg">
+            <button className={filter === "all" ? "on" : ""} onClick={() => setFilter("all")}>All</button>
+            <button className={filter === "waiting" ? "on" : ""} onClick={() => setFilter("waiting")}>
+              Waiting {players.filter((p) => !p.answered).length}
+            </button>
+          </div>
+        )}
+      </div>
+      {!players.length && <p className="muted center">No one yet. Share the code!</p>}
+      <ul className="player-list">
+        {shown.map((p) => (
+          <li key={p.id} className={`player-row ${p.connected ? "" : "offline"}`}>
+            <span className="pl-avatar">{p.avatar}</span>
+            <span className="pl-main">
+              <span className="pl-name"><span className="pl-name-text">{p.name}</span>{p.bot && <span className="bot-tag">bot</span>}</span>
+              {inQ && p.answered && <span className="pl-answer" title={describe(p)}>{describe(p)}</span>}
+              {!p.connected && <span className="pl-answer"><WifiOffRegular /> offline</span>}
+            </span>
+            {inQ && (
+              <span className="pl-status">
+                {graded && p.result ? (
+                  p.result.correct ? <span className="pl-pts right"><CheckmarkCircleFilled /> +{p.result.points}</span>
+                    : q?.type === "poll" ? <CheckmarkRegular className="pl-ok" />
+                    : <span className="pl-pts wrong"><DismissCircleFilled />{p.result.points < 0 ? ` ${p.result.points}` : ""}</span>
+                ) : p.answered ? (
+                  <CheckmarkCircleFilled className="pl-ok" title="Answered" />
+                ) : graded ? (
+                  <span className="muted small">–</span>
+                ) : (
+                  <CircleRegular className="pl-wait" title="Waiting" />
+                )}
+              </span>
+            )}
+            <span className="pl-score">{(p.score ?? 0).toLocaleString()}</span>
+            <button className="pl-kick" onClick={() => onKick(p)} title={`Remove ${p.name}`} aria-label={`Remove ${p.name}`}>
+              <DismissRegular />
+            </button>
+          </li>
+        ))}
+      </ul>
+      <div className="bot-bar" title="Simulated players that join and answer at random, for testing">
+        <span className="muted small">🤖 Test bots</span>
+        {[1, 5, 10].map((n) => (
+          <button key={n} className="btn btn-ghost btn-sm" onClick={() => send({ type: "add_bots", count: n })}>+{n}</button>
+        ))}
+        {bots > 0 && (
+          <button className="btn btn-ghost btn-sm danger" onClick={() => send({ type: "remove_bots" })}>Remove {bots}</button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function Progress({ state }: { state: GameState }) {
+  if (state.format === "board") {
+    const tiles = (state.board ?? []).flatMap((c) => c.tiles);
+    const done = tiles.filter((t) => t.state !== "open").length;
+    return <span className="muted"><b>{done}</b> of {tiles.length} tiles played</span>;
+  }
+  const qs = state.questions ?? [];
+  return (
+    <div className="q-pills" aria-label="Question progress">
+      {qs.map((q) => (
+        <span key={q.index} className={`q-pill ${q.status} ${q.index === state.qIndex ? "current" : ""}`}
+          title={`Q${q.index + 1}: ${q.prompt}`}>{q.index + 1}</span>
+      ))}
+    </div>
+  );
+}

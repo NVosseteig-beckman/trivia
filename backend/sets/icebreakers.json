@@ -1,0 +1,80 @@
+{
+  "id": "icebreakers",
+  "title": "Polls & Icebreakers",
+  "description": "No wrong answers, just strong opinions. See where the room stands.",
+  "order": 7,
+  "questions": [
+    {
+      "id": "ice-001",
+      "type": "poll",
+      "prompt": "The eternal question: tabs or spaces?",
+      "choices": ["Tabs", "Spaces", "Whatever the formatter decides", "I mix them (sorry)"],
+      "explanation": "Either way, it's the formatter's problem now.",
+      "category": "Icebreaker",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ice-002",
+      "type": "poll",
+      "prompt": "Light mode or dark mode?",
+      "choices": ["Dark mode, always", "Light mode, always", "Follows the sun", "I never touched the setting"],
+      "explanation": "The projector, for one, prefers dark mode.",
+      "category": "Icebreaker",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ice-003",
+      "type": "poll",
+      "prompt": "Which piece of lab or office equipment would you take to a desert island?",
+      "choices": ["Centrifuge", "Microscope", "Oscilloscope", "3D printer", "The coffee machine"],
+      "explanation": "The coffee machine is a strong survival strategy.",
+      "category": "Lab Life",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ice-004",
+      "type": "poll",
+      "prompt": "What's your go-to debugging technique?",
+      "choices": ["print() everywhere", "A proper debugger", "Explaining it to a rubber duck", "Turn it off and on again"],
+      "explanation": "Rubber-duck debugging is in 'The Pragmatic Programmer'. Explaining a bug out loud often reveals it.",
+      "category": "Tech",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ice-005",
+      "type": "poll",
+      "prompt": "Which sci-fi technology would help you most at work?",
+      "choices": ["Teleporter", "Replicator", "Universal translator", "Time machine", "Cloning (for meetings)"],
+      "explanation": "Most of the room would probably settle for meetings that end on time.",
+      "category": "Icebreaker",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ice-006",
+      "type": "poll",
+      "prompt": "How many browser tabs do you have open right now?",
+      "choices": ["Under 10", "10 to 30", "30 to 100", "I'm afraid to count"],
+      "explanation": "No judgement. Each one is definitely important.",
+      "category": "Tech",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ice-007",
+      "type": "poll",
+      "prompt": "Which unit of measurement deserves more love?",
+      "choices": ["The furlong", "The parsec", "The smoot", "The light-nanosecond (≈30 cm)", "The Planck length"],
+      "explanation": "The smoot (about 1.70 m) measures Boston's Harvard Bridge, which is 364.4 smoots long, 'plus one ear'.",
+      "category": "Icebreaker",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ice-008",
+      "type": "poll",
+      "prompt": "Best fuel for a long troubleshooting session?",
+      "choices": ["Pizza", "Donuts", "Chocolate", "Fruit (really)", "More coffee"],
+      "explanation": "Whatever works, as long as it stays out of the lab.",
+      "category": "Food",
+      "difficulty": "easy"
+    }
+  ]
+}

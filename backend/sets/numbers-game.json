@@ -1,0 +1,128 @@
+{
+  "id": "numbers-game",
+  "title": "Numbers Game",
+  "description": "Estimate it! Closest guess wins, so give it your best shot.",
+  "order": 6,
+  "questions": [
+    {
+      "id": "num-001",
+      "type": "numeric",
+      "prompt": "In what year did Apollo 11 land on the Moon?",
+      "answer": 1969,
+      "tolerance": 0,
+      "unit": "",
+      "explanation": "20 July 1969. Armstrong and Aldrin spent about 21.5 hours on the lunar surface.",
+      "category": "Space",
+      "difficulty": "easy",
+      "timeLimit": 25
+    },
+    {
+      "id": "num-002",
+      "type": "numeric",
+      "prompt": "What is the speed of light in a vacuum, in kilometres per second?",
+      "answer": 299792,
+      "tolerance": 1000,
+      "unit": "km/s",
+      "explanation": "Exactly 299,792.458 km/s, by definition: since 1983 the metre has been defined by the speed of light.",
+      "category": "Physics",
+      "difficulty": "medium",
+      "timeLimit": 30
+    },
+    {
+      "id": "num-003",
+      "type": "numeric",
+      "prompt": "What is absolute zero in degrees Fahrenheit?",
+      "answer": -459.67,
+      "tolerance": 1,
+      "unit": "°F",
+      "explanation": "That's −273.15 °C, or 0 K. The Rankine scale starts its zero there but uses Fahrenheit-sized degrees.",
+      "category": "Physics",
+      "difficulty": "hard",
+      "timeLimit": 30
+    },
+    {
+      "id": "num-004",
+      "type": "numeric",
+      "prompt": "How many bones are in a typical adult human skeleton?",
+      "answer": 206,
+      "tolerance": 5,
+      "unit": "bones",
+      "explanation": "Babies start with around 270 or more; many fuse as we grow. Over half of the adult total are in the hands and feet.",
+      "category": "Biology",
+      "difficulty": "medium",
+      "timeLimit": 25
+    },
+    {
+      "id": "num-005",
+      "type": "numeric",
+      "prompt": "The periodic table's seventh row was completed in 2016. How many elements does the table contain?",
+      "answer": 118,
+      "tolerance": 0,
+      "unit": "elements",
+      "explanation": "The last four to be named were nihonium, moscovium, tennessine and oganesson (118).",
+      "category": "Chemistry",
+      "difficulty": "medium",
+      "timeLimit": 25
+    },
+    {
+      "id": "num-006",
+      "type": "numeric",
+      "prompt": "Avogadro's number is about 6.022 × 10 to the power of what?",
+      "answer": 23,
+      "tolerance": 0,
+      "unit": "",
+      "explanation": "Since 2019 it is fixed exactly: 6.02214076 × 10²³ per mole.",
+      "category": "Chemistry",
+      "difficulty": "easy",
+      "timeLimit": 20
+    },
+    {
+      "id": "num-007",
+      "type": "numeric",
+      "prompt": "What is the average distance from Earth to the Moon, in kilometres?",
+      "answer": 384400,
+      "tolerance": 20000,
+      "unit": "km",
+      "explanation": "About 384,400 km. Light covers it in about 1.3 seconds, and the Moon drifts away by roughly 3.8 cm per year.",
+      "category": "Space",
+      "difficulty": "medium",
+      "timeLimit": 30
+    },
+    {
+      "id": "num-008",
+      "type": "numeric",
+      "prompt": "In what year was the first working transistor demonstrated at Bell Labs?",
+      "answer": 1947,
+      "tolerance": 2,
+      "unit": "",
+      "explanation": "December 1947. Bardeen, Brattain and Shockley shared the 1956 Nobel Prize in Physics for it.",
+      "category": "Tech",
+      "difficulty": "medium",
+      "timeLimit": 25
+    },
+    {
+      "id": "num-009",
+      "type": "numeric",
+      "prompt": "Counting squares of every size (1×1 up to 8×8), how many squares are on a chessboard?",
+      "answer": 204,
+      "tolerance": 10,
+      "unit": "squares",
+      "explanation": "1² + 2² + … + 8² = 204. Only 64 of them are the little ones.",
+      "category": "Math",
+      "difficulty": "hard",
+      "timeLimit": 30
+    },
+    {
+      "id": "num-010",
+      "type": "numeric",
+      "prompt": "How many seconds are in one day?",
+      "answer": 86400,
+      "tolerance": 1000,
+      "unit": "seconds",
+      "explanation": "24 × 60 × 60 = 86,400. Leap seconds were occasionally added to keep clocks in step with Earth's rotation.",
+      "category": "Math",
+      "difficulty": "easy",
+      "timeLimit": 30
+    }
+  ]
+}

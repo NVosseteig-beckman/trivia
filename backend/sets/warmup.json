@@ -1,0 +1,125 @@
+{
+  "id": "warmup",
+  "title": "Geek Warm-Up",
+  "description": "Easy questions to get everyone's thumbs moving.",
+  "order": 2,
+  "questions": [
+    {
+      "id": "warm-001",
+      "type": "multiple_choice",
+      "prompt": "What does CPU stand for?",
+      "choices": ["Central Processing Unit", "Core Program Utility", "Computer Power Unit", "Central Peripheral Unit"],
+      "correct": [0],
+      "explanation": "The CPU is the chip that runs a computer's instructions.",
+      "category": "Tech",
+      "difficulty": "easy"
+    },
+    {
+      "id": "warm-002",
+      "type": "poll",
+      "prompt": "Be honest: what's fuelling you right now?",
+      "choices": ["Coffee", "Tea", "Energy drink", "Water, I'm virtuous", "Pure enthusiasm"],
+      "explanation": "No wrong answers here, only differently caffeinated ones.",
+      "category": "Icebreaker",
+      "difficulty": "easy"
+    },
+    {
+      "id": "warm-003",
+      "type": "multiple_choice",
+      "prompt": "Which planet is known as the Red Planet?",
+      "choices": ["Venus", "Jupiter", "Mars", "Mercury"],
+      "correct": [2],
+      "explanation": "Mars gets its rusty color from iron oxide in its dust and rocks.",
+      "category": "Space",
+      "difficulty": "easy"
+    },
+    {
+      "id": "warm-004",
+      "type": "multiple_choice",
+      "prompt": "What is the chemical symbol for gold?",
+      "choices": ["Ag", "Au", "Gd", "Go"],
+      "correct": [1],
+      "explanation": "Au comes from the Latin 'aurum'. Ag is silver, from 'argentum'.",
+      "category": "Chemistry",
+      "difficulty": "easy"
+    },
+    {
+      "id": "warm-005",
+      "type": "true_false",
+      "prompt": "Water boils at a lower temperature at high altitude than at sea level.",
+      "correct": [0],
+      "explanation": "Lower air pressure means a lower boiling point. On the summit of Everest water boils at roughly 70 °C.",
+      "category": "Physics",
+      "difficulty": "easy"
+    },
+    {
+      "id": "warm-006",
+      "type": "multiple_choice",
+      "prompt": "In modern computing, how many bits are in a byte?",
+      "choices": ["4", "16", "32", "8"],
+      "correct": [3],
+      "explanation": "Half a byte (4 bits) is called a nibble.",
+      "category": "Tech",
+      "difficulty": "easy"
+    },
+    {
+      "id": "warm-007",
+      "type": "multiple_choice",
+      "prompt": "Which gas do plants take in from the air for photosynthesis?",
+      "choices": ["Oxygen", "Nitrogen", "Hydrogen", "Carbon dioxide"],
+      "correct": [3],
+      "explanation": "Plants use CO2, water and light to make sugar, and release oxygen as a by-product.",
+      "category": "Biology",
+      "difficulty": "easy"
+    },
+    {
+      "id": "warm-008",
+      "type": "multiple_choice",
+      "prompt": "What is the hardest substance in the human body?",
+      "choices": ["Bone", "Tooth enamel", "Fingernail", "Cartilage"],
+      "correct": [1],
+      "explanation": "Enamel is about 96% mineral, mostly hydroxyapatite.",
+      "category": "Biology",
+      "difficulty": "easy"
+    },
+    {
+      "id": "warm-009",
+      "type": "true_false",
+      "prompt": "Lightning never strikes the same place twice.",
+      "correct": [1],
+      "explanation": "The Empire State Building is struck around 20 or more times in a typical year.",
+      "category": "Science",
+      "difficulty": "easy"
+    },
+    {
+      "id": "warm-010",
+      "type": "multiple_choice",
+      "prompt": "Who is credited with inventing the World Wide Web?",
+      "choices": ["Vint Cerf", "Bill Gates", "Tim Berners-Lee", "Linus Torvalds"],
+      "correct": [2],
+      "explanation": "Berners-Lee proposed it in 1989 while working at CERN. Vint Cerf co-designed TCP/IP, the internet underneath it.",
+      "category": "Tech",
+      "difficulty": "easy"
+    },
+    {
+      "id": "warm-011",
+      "type": "multiple_choice",
+      "prompt": "How many legs does a spider have?",
+      "choices": ["8", "6", "10", "12"],
+      "correct": [0],
+      "explanation": "Spiders are arachnids, not insects. Insects have six legs.",
+      "category": "Biology",
+      "difficulty": "easy"
+    },
+    {
+      "id": "warm-012",
+      "type": "multiple_choice",
+      "prompt": "Which star is closest to Earth?",
+      "choices": ["Proxima Centauri", "Sirius", "Polaris", "The Sun"],
+      "correct": [3],
+      "explanation": "Gotcha! The Sun is about 8 light-minutes away. Proxima Centauri, the next closest, is about 4.2 light-years away.",
+      "category": "Space",
+      "difficulty": "easy"
+    }
+  ]
+}

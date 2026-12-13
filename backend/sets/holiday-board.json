@@ -1,0 +1,523 @@
+{
+  "id": "holiday-board",
+  "title": "Holiday Category Board",
+  "description": "Pick a tile! Six categories, five questions each, harder and worth more down each column.",
+  "format": "board",
+  "order": 1,
+  "settings": {
+    "speedBonus": false,
+    "timeLimit": 25,
+    "leaderboardEvery": 5
+  },
+  "questions": [
+    {
+      "id": "hb-001",
+      "type": "multiple_choice",
+      "prompt": "How many animals are in the Chinese zodiac cycle celebrated at Lunar New Year?",
+      "choices": [
+        "10",
+        "12",
+        "8",
+        "13"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Rat, Ox, Tiger, Rabbit, Dragon, Snake, Horse, Goat, Monkey, Rooster, Dog and Pig.",
+      "category": "Holiday Traditions",
+      "difficulty": "easy",
+      "points": 100
+    },
+    {
+      "id": "hb-002",
+      "type": "multiple_choice",
+      "prompt": "For how many nights is Hanukkah celebrated?",
+      "choices": [
+        "Five",
+        "Seven",
+        "Eight",
+        "Twelve"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "One more candle is lit each night. The menorah's extra helper candle is the shamash.",
+      "category": "Holiday Traditions",
+      "difficulty": "easy",
+      "points": 200
+    },
+    {
+      "id": "hb-003",
+      "type": "true_false",
+      "prompt": "In Japan, eating KFC fried chicken is a popular Christmas tradition.",
+      "correct": [
+        0
+      ],
+      "explanation": "It took off after a 1974 'Kentucky for Christmas' campaign. Many families pre-order their bucket weeks ahead.",
+      "category": "Holiday Traditions",
+      "difficulty": "medium",
+      "points": 300
+    },
+    {
+      "id": "hb-004",
+      "type": "multiple_choice",
+      "prompt": "Which country's capital sends London a Christmas tree for Trafalgar Square every year?",
+      "choices": [
+        "Sweden",
+        "Denmark",
+        "Finland",
+        "Norway"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Oslo has sent one every year since 1947 as a thank-you for Britain's help during the Second World War.",
+      "category": "Holiday Traditions",
+      "difficulty": "medium",
+      "points": 400
+    },
+    {
+      "id": "hb-005",
+      "type": "multiple_choice",
+      "prompt": "The name Kwanzaa comes from a phrase meaning 'first fruits' in which language?",
+      "choices": [
+        "Swahili",
+        "Yoruba",
+        "Zulu",
+        "Amharic"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "From 'matunda ya kwanza'. Created in 1966, Kwanzaa runs from 26 December to 1 January, one principle per day.",
+      "category": "Holiday Traditions",
+      "difficulty": "hard",
+      "points": 500
+    },
+    {
+      "id": "hb-006",
+      "type": "multiple_choice",
+      "prompt": "In 'Home Alone' (1990), where is Kevin's family flying when they leave him behind?",
+      "choices": [
+        "Paris",
+        "London",
+        "Rome",
+        "Miami"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Paris. In the 1992 sequel the family heads to Miami while Kevin ends up in New York.",
+      "category": "Pop Culture",
+      "difficulty": "easy",
+      "points": 100
+    },
+    {
+      "id": "hb-007",
+      "type": "free_text",
+      "prompt": "What is the name of the Grinch's loyal dog?",
+      "accepted": [
+        "Max"
+      ],
+      "explanation": "Max gets strapped into antlers and pulls the sleigh in Dr. Seuss's 1957 book.",
+      "category": "Pop Culture",
+      "difficulty": "easy",
+      "points": 200
+    },
+    {
+      "id": "hb-008",
+      "type": "multiple_choice",
+      "prompt": "Who plays Buddy, the human raised by elves, in the 2003 film 'Elf'?",
+      "choices": [
+        "Jim Carrey",
+        "Adam Sandler",
+        "Will Ferrell",
+        "Jack Black"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Buddy's four food groups: candy, candy canes, candy corn and syrup.",
+      "category": "Pop Culture",
+      "difficulty": "medium",
+      "points": 300
+    },
+    {
+      "id": "hb-009",
+      "type": "multiple_choice",
+      "prompt": "In 'The Nightmare Before Christmas', Jack Skellington is the Pumpkin King of which town?",
+      "choices": [
+        "Halloween Town",
+        "Christmas Town",
+        "Valentine Town",
+        "Thanksgiving Town"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Jack stumbles into Christmas Town through a door in a tree and decides to take over the holiday.",
+      "category": "Pop Culture",
+      "difficulty": "medium",
+      "points": 400
+    },
+    {
+      "id": "hb-010",
+      "type": "multiple_choice",
+      "prompt": "In the 1978 'Star Wars Holiday Special', Chewbacca's family celebrates which holiday?",
+      "choices": [
+        "Wookiee Week",
+        "Kashyyyk Night",
+        "Force Fest",
+        "Life Day"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The special aired once on TV and is notorious among fans, but it did give us Boba Fett's first appearance, in a cartoon.",
+      "category": "Pop Culture",
+      "difficulty": "hard",
+      "points": 500
+    },
+    {
+      "id": "hb-011",
+      "type": "multiple_choice",
+      "prompt": "Snowflakes typically have how many arms or sides?",
+      "choices": [
+        "4",
+        "5",
+        "6",
+        "8"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Water molecules freeze into a hexagonal crystal lattice, so the symmetry is sixfold.",
+      "category": "Science",
+      "difficulty": "easy",
+      "points": 100
+    },
+    {
+      "id": "hb-012",
+      "type": "multiple_choice",
+      "prompt": "At what temperature do the Celsius and Fahrenheit scales read the same?",
+      "choices": [
+        "−40°",
+        "0°",
+        "−32°",
+        "−273°"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "−40 °C is exactly −40 °F, a handy fact for very cold mornings.",
+      "category": "Science",
+      "difficulty": "easy",
+      "points": 200
+    },
+    {
+      "id": "hb-013",
+      "type": "multiple_choice",
+      "prompt": "Which gas makes up most of Earth's atmosphere?",
+      "choices": [
+        "Oxygen",
+        "Carbon dioxide",
+        "Argon",
+        "Nitrogen"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "About 78% nitrogen, 21% oxygen and nearly 1% argon. CO2 is only about 0.04%.",
+      "category": "Science",
+      "difficulty": "medium",
+      "points": 300
+    },
+    {
+      "id": "hb-014",
+      "type": "multiple_choice",
+      "prompt": "Which astronomer wrote a 1611 essay asking why snowflakes have six corners?",
+      "choices": [
+        "Galileo Galilei",
+        "Johannes Kepler",
+        "Tycho Brahe",
+        "Nicolaus Copernicus"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Kepler wrote it as a New Year's gift for his patron. It is an early reflection on crystal symmetry and sphere packing.",
+      "category": "Science",
+      "difficulty": "hard",
+      "points": 400
+    },
+    {
+      "id": "hb-015",
+      "type": "multiple_choice",
+      "prompt": "Frost forms when water vapor turns directly into ice. What is that phase change called?",
+      "choices": [
+        "Sublimation",
+        "Condensation",
+        "Deposition",
+        "Fusion"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Sublimation is the reverse: solid straight to gas, like dry ice fog.",
+      "category": "Science",
+      "difficulty": "hard",
+      "points": 500
+    },
+    {
+      "id": "hb-016",
+      "type": "multiple_choice",
+      "prompt": "What is the capital of Canada?",
+      "choices": [
+        "Toronto",
+        "Vancouver",
+        "Montreal",
+        "Ottawa"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "In winter part of Ottawa's Rideau Canal becomes a skateway nearly 8 km long.",
+      "category": "General Knowledge",
+      "difficulty": "easy",
+      "points": 100
+    },
+    {
+      "id": "hb-017",
+      "type": "multiple_choice",
+      "prompt": "Rovaniemi, which bills itself as Santa Claus's official hometown, is in which country?",
+      "choices": [
+        "Norway",
+        "Finland",
+        "Sweden",
+        "Iceland"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "It sits right on the Arctic Circle in Finnish Lapland.",
+      "category": "General Knowledge",
+      "difficulty": "medium",
+      "points": 200
+    },
+    {
+      "id": "hb-018",
+      "type": "free_text",
+      "prompt": "Which is the only letter of the alphabet that appears in no U.S. state name?",
+      "accepted": [
+        "Q"
+      ],
+      "explanation": "J is saved by New Jersey and Z by Arizona; X appears in Texas and New Mexico.",
+      "category": "General Knowledge",
+      "difficulty": "medium",
+      "points": 300
+    },
+    {
+      "id": "hb-019",
+      "type": "multiple_choice",
+      "prompt": "Which Great Lake has the smallest surface area?",
+      "choices": [
+        "Erie",
+        "Huron",
+        "Michigan",
+        "Ontario"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Lake Ontario. Erie, the shallowest, is the smallest by volume.",
+      "category": "General Knowledge",
+      "difficulty": "hard",
+      "points": 400
+    },
+    {
+      "id": "hb-020",
+      "type": "multiple_choice",
+      "prompt": "The abbreviation 'e.g.' stands for which Latin phrase?",
+      "choices": [
+        "Exempli gratia",
+        "Id est",
+        "Ex gratia",
+        "Et genus"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "'For the sake of example'. 'i.e.' is 'id est', 'that is'.",
+      "category": "General Knowledge",
+      "difficulty": "hard",
+      "points": 500
+    },
+    {
+      "id": "hb-021",
+      "type": "multiple_choice",
+      "prompt": "Which song begins 'Dashing through the snow'?",
+      "choices": [
+        "Sleigh Ride",
+        "Jingle Bells",
+        "Let It Snow!",
+        "Winter Wonderland"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "James Lord Pierpont published it in 1857 as 'One Horse Open Sleigh'.",
+      "category": "Winter Holiday Music",
+      "difficulty": "easy",
+      "points": 100
+    },
+    {
+      "id": "hb-022",
+      "type": "multiple_choice",
+      "prompt": "Who recorded the 1994 hit 'All I Want for Christmas Is You'?",
+      "choices": [
+        "Whitney Houston",
+        "Celine Dion",
+        "Madonna",
+        "Mariah Carey"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "It was released on her album 'Merry Christmas' and returns to the charts almost every December.",
+      "category": "Winter Holiday Music",
+      "difficulty": "easy",
+      "points": 200
+    },
+    {
+      "id": "hb-023",
+      "type": "multiple_choice",
+      "prompt": "Who composed the music for the ballet 'The Nutcracker'?",
+      "choices": [
+        "Tchaikovsky",
+        "Mozart",
+        "Stravinsky",
+        "Rachmaninoff"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "It premiered in St Petersburg in December 1892.",
+      "category": "Winter Holiday Music",
+      "difficulty": "medium",
+      "points": 300
+    },
+    {
+      "id": "hb-024",
+      "type": "multiple_choice",
+      "prompt": "Who wrote the song 'White Christmas'?",
+      "choices": [
+        "Cole Porter",
+        "Irving Berlin",
+        "George Gershwin",
+        "Johnny Mercer"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Bing Crosby introduced it in the 1942 film 'Holiday Inn'.",
+      "category": "Winter Holiday Music",
+      "difficulty": "hard",
+      "points": 400
+    },
+    {
+      "id": "hb-025",
+      "type": "free_text",
+      "prompt": "Which bell-like keyboard instrument plays the 'Dance of the Sugar Plum Fairy'?",
+      "accepted": [
+        "Celesta",
+        "Celeste",
+        "Celesta Mustel"
+      ],
+      "explanation": "Tchaikovsky found it in Paris in 1891 and asked to keep it secret so rival composers wouldn't use it first.",
+      "category": "Winter Holiday Music",
+      "difficulty": "hard",
+      "points": 500
+    },
+    {
+      "id": "hb-026",
+      "type": "multiple_choice",
+      "prompt": "Which instrument spins samples at high speed to separate them by density?",
+      "choices": [
+        "Autoclave",
+        "Vortex mixer",
+        "Centrifuge",
+        "Spectrophotometer"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Benchtop ultracentrifuges can exceed 1,000,000 × g, enough to sediment viruses and large macromolecules.",
+      "category": "Lab Life",
+      "difficulty": "easy",
+      "points": 100
+    },
+    {
+      "id": "hb-027",
+      "type": "multiple_choice",
+      "prompt": "How many microlitres are in one millilitre?",
+      "choices": [
+        "10",
+        "100",
+        "1,000",
+        "1,000,000"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "And a microlitre is exactly one cubic millimetre.",
+      "category": "Lab Life",
+      "difficulty": "easy",
+      "points": 200
+    },
+    {
+      "id": "hb-028",
+      "type": "free_text",
+      "prompt": "The flat-bottomed conical flask is named after which German chemist?",
+      "accepted": [
+        "Erlenmeyer",
+        "Emil Erlenmeyer",
+        "Richard Erlenmeyer",
+        "Erlenmeyer flask"
+      ],
+      "explanation": "Emil Erlenmeyer introduced it in 1860. The narrow neck reduces splashing when you swirl.",
+      "category": "Lab Life",
+      "difficulty": "medium",
+      "points": 300
+    },
+    {
+      "id": "hb-029",
+      "type": "multiple_choice",
+      "prompt": "What is a hemocytometer used for?",
+      "choices": [
+        "Measuring hemoglobin",
+        "Counting cells",
+        "Measuring clotting time",
+        "Typing blood groups"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "It is a thick glass slide with a precisely ruled grid and a chamber of known depth, so a count under the microscope gives a concentration.",
+      "category": "Lab Life",
+      "difficulty": "medium",
+      "points": 400
+    },
+    {
+      "id": "hb-030",
+      "type": "true_false",
+      "prompt": "Trypan blue stains live cells blue and leaves dead cells clear.",
+      "correct": [
+        1
+      ],
+      "explanation": "It's the opposite: intact membranes keep the dye out, so dead cells turn blue. That's the basis of dye-exclusion viability counts.",
+      "category": "Lab Life",
+      "difficulty": "hard",
+      "points": 500
+    }
+  ]
+}

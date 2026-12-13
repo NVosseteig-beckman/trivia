@@ -1,0 +1,254 @@
+{
+  "id": "engineers-and-scientists",
+  "title": "Engineers & Scientists",
+  "description": "Physics, chemistry, math, computing history and engineering feats.",
+  "order": 3,
+  "questions": [
+    {
+      "id": "eng-001",
+      "type": "multiple_choice",
+      "prompt": "Which of these is an SI base unit?",
+      "choices": ["Volt", "Ohm", "Ampere", "Coulomb"],
+      "correct": [2],
+      "explanation": "The ampere is one of the seven SI base units. Volt, ohm and coulomb are all derived from it and the others.",
+      "category": "Physics",
+      "difficulty": "medium"
+    },
+    {
+      "id": "eng-002",
+      "type": "multiple_choice",
+      "prompt": "Since 2019, the kilogram has been defined by fixing the value of which constant?",
+      "choices": ["Planck constant", "Avogadro constant", "Gravitational constant", "Boltzmann constant"],
+      "correct": [0],
+      "explanation": "This retired 'Le Grand K', the metal cylinder near Paris that had defined the kilogram since 1889.",
+      "category": "Physics",
+      "difficulty": "hard"
+    },
+    {
+      "id": "eng-003",
+      "type": "multiple_choice",
+      "prompt": "Which element has the highest electronegativity on the Pauling scale?",
+      "choices": ["Oxygen", "Chlorine", "Nitrogen", "Fluorine"],
+      "correct": [3],
+      "explanation": "Fluorine tops the scale at 3.98, which is why it reacts with almost everything.",
+      "category": "Chemistry",
+      "difficulty": "medium"
+    },
+    {
+      "id": "eng-004",
+      "type": "multiple_choice",
+      "prompt": "Which of these metals is a liquid at a room temperature of 20 °C?",
+      "choices": ["Gallium", "Mercury", "Caesium", "Sodium"],
+      "correct": [1],
+      "explanation": "Gallium is a close call: it melts at about 29.8 °C, so it melts in your hand.",
+      "category": "Chemistry",
+      "difficulty": "easy"
+    },
+    {
+      "id": "eng-005",
+      "type": "multiple_choice",
+      "prompt": "Who wrote an algorithm for Babbage's Analytical Engine to compute Bernoulli numbers?",
+      "choices": ["Grace Hopper", "Ada Lovelace", "Emmy Noether", "Hedy Lamarr"],
+      "correct": [1],
+      "explanation": "It appears in 'Note G' of her 1843 notes on the Engine, which was never actually built.",
+      "category": "Tech",
+      "difficulty": "medium"
+    },
+    {
+      "id": "eng-006",
+      "type": "multiple_choice",
+      "prompt": "In 1947, Harvard Mark II operators taped what into their log as the 'first actual case of bug being found'?",
+      "choices": ["A moth", "A cockroach", "A beetle", "A spider"],
+      "correct": [0],
+      "explanation": "Engineers already said 'bug' (Edison used it in the 1870s), hence the joke. The logbook is at the Smithsonian.",
+      "category": "Tech",
+      "difficulty": "easy"
+    },
+    {
+      "id": "eng-007",
+      "type": "multiple_choice",
+      "prompt": "Which logic gate outputs 1 only when its two inputs are different?",
+      "choices": ["AND", "NOR", "XOR", "NAND"],
+      "correct": [2],
+      "explanation": "XOR is a one-bit adder without the carry, and the workhorse of many checksums and ciphers.",
+      "category": "Engineering",
+      "difficulty": "medium"
+    },
+    {
+      "id": "eng-008",
+      "type": "multiple_choice",
+      "prompt": "Who formulated the uncertainty principle in 1927?",
+      "choices": ["Niels Bohr", "Paul Dirac", "Erwin Schrödinger", "Werner Heisenberg"],
+      "correct": [3],
+      "explanation": "You can't know a particle's position and momentum both exactly: Δx·Δp ≥ ħ/2.",
+      "category": "Physics",
+      "difficulty": "medium"
+    },
+    {
+      "id": "eng-009",
+      "type": "multiple_choice",
+      "prompt": "What is the approximate value of the golden ratio φ?",
+      "choices": ["1.414", "1.618", "1.732", "2.718"],
+      "correct": [1],
+      "explanation": "φ = (1 + √5) / 2. The distractors are √2, √3 and e.",
+      "category": "Math",
+      "difficulty": "medium"
+    },
+    {
+      "id": "eng-010",
+      "type": "multiple_choice",
+      "prompt": "Which canal uses locks to lift ships about 26 m up to an artificial lake?",
+      "choices": ["Suez Canal", "Kiel Canal", "Corinth Canal", "Panama Canal"],
+      "correct": [3],
+      "explanation": "Ships climb to Gatun Lake. The Suez Canal, by contrast, has no locks at all.",
+      "category": "Engineering",
+      "difficulty": "medium"
+    },
+    {
+      "id": "eng-011",
+      "type": "multiple_choice",
+      "prompt": "How many horizontal pixels does a 4K UHD TV have?",
+      "choices": ["4000", "4096", "3840", "2160"],
+      "correct": [2],
+      "explanation": "4K UHD is 3840 × 2160. The 4096-pixel width belongs to the cinema (DCI) 4K standard.",
+      "category": "Tech",
+      "difficulty": "medium"
+    },
+    {
+      "id": "eng-012",
+      "type": "multiple_choice",
+      "prompt": "Roughly how much erasable memory (RAM) did the Apollo Guidance Computer have?",
+      "choices": ["About 256 bytes", "About 4 KB", "About 64 KB", "About 1 MB"],
+      "correct": [1],
+      "explanation": "2,048 16-bit words. Its program lived in about 72 KB of 'core rope' memory, woven by hand.",
+      "category": "Engineering",
+      "difficulty": "hard"
+    },
+    {
+      "id": "eng-013",
+      "type": "multiple_choice",
+      "prompt": "Moore's law is about the doubling of what?",
+      "choices": ["Clock speed", "Hard-drive capacity", "Power efficiency", "Transistors per chip"],
+      "correct": [3],
+      "explanation": "Gordon Moore predicted it in 1965 (doubling yearly) and revised it in 1975 to every two years.",
+      "category": "Tech",
+      "difficulty": "easy"
+    },
+    {
+      "id": "eng-014",
+      "type": "multiple_choice",
+      "prompt": "Which HTTP status code means 'I'm a teapot'?",
+      "choices": ["404", "451", "418", "503"],
+      "correct": [2],
+      "explanation": "It comes from RFC 2324, the Hyper Text Coffee Pot Control Protocol, an April Fools' RFC from 1998.",
+      "category": "Tech",
+      "difficulty": "medium"
+    },
+    {
+      "id": "eng-015",
+      "type": "multiple_choice",
+      "prompt": "Which SI prefix means 10⁻¹⁵?",
+      "choices": ["Femto", "Pico", "Atto", "Zepto"],
+      "correct": [0],
+      "explanation": "Pico is 10⁻¹², atto 10⁻¹⁸ and zepto 10⁻²¹. A femtolitre is a cubic micrometre.",
+      "category": "Physics",
+      "difficulty": "hard"
+    },
+    {
+      "id": "eng-016",
+      "type": "true_false",
+      "prompt": "Old church windows are thicker at the bottom because glass slowly flows over centuries.",
+      "correct": [1],
+      "explanation": "It's a myth. Old panes were made unevenly and often installed thick side down. At room temperature glass would take far longer than the age of the universe to sag visibly.",
+      "category": "Physics",
+      "difficulty": "medium"
+    },
+    {
+      "id": "eng-017",
+      "type": "true_false",
+      "prompt": "Sound travels faster in water than in air.",
+      "correct": [0],
+      "explanation": "About 1,480 m/s in water versus about 343 m/s in air at 20 °C.",
+      "category": "Physics",
+      "difficulty": "easy"
+    },
+    {
+      "id": "eng-018",
+      "type": "true_false",
+      "prompt": "The C programming language was created at Bell Labs.",
+      "correct": [0],
+      "explanation": "Dennis Ritchie developed C there in the early 1970s, alongside Unix.",
+      "category": "Tech",
+      "difficulty": "medium"
+    },
+    {
+      "id": "eng-019",
+      "type": "true_false",
+      "prompt": "Helium is the second most abundant element in the observable universe.",
+      "correct": [0],
+      "explanation": "After hydrogen. Yet it was first detected in the Sun's spectrum (1868), years before it was found on Earth.",
+      "category": "Space",
+      "difficulty": "medium"
+    },
+    {
+      "id": "eng-020",
+      "type": "free_text",
+      "prompt": "Euler's identity: e^(iπ) + 1 = ?",
+      "accepted": ["0", "zero", "0.0"],
+      "explanation": "It links five fundamental constants: e, i, π, 1 and 0.",
+      "category": "Math",
+      "difficulty": "medium"
+    },
+    {
+      "id": "eng-021",
+      "type": "free_text",
+      "prompt": "What is the chemical symbol for tungsten?",
+      "accepted": ["W"],
+      "explanation": "W is for 'wolfram', its other name. Tungsten has the highest melting point of any metal, about 3,422 °C.",
+      "category": "Chemistry",
+      "difficulty": "medium"
+    },
+    {
+      "id": "eng-022",
+      "type": "free_text",
+      "prompt": "Which programming language created by Guido van Rossum is named after a comedy group?",
+      "accepted": ["Python", "Python 3", "Python3"],
+      "explanation": "Named after Monty Python's Flying Circus, not the snake. Hence 'spam' and 'eggs' in many examples.",
+      "category": "Tech",
+      "difficulty": "easy"
+    },
+    {
+      "id": "eng-023",
+      "type": "free_text",
+      "prompt": "What is the SI unit of magnetic flux density?",
+      "accepted": ["Tesla", "T", "Teslas"],
+      "explanation": "1 tesla = 10,000 gauss. Clinical MRI scanners typically run at 1.5 or 3 T.",
+      "category": "Physics",
+      "difficulty": "medium"
+    },
+    {
+      "id": "eng-024",
+      "type": "numeric",
+      "prompt": "In what year did Linus Torvalds first announce Linux?",
+      "answer": 1991,
+      "tolerance": 1,
+      "unit": "",
+      "explanation": "He posted to comp.os.minix in August 1991 that it was 'just a hobby, won't be big and professional'.",
+      "category": "Tech",
+      "difficulty": "medium",
+      "timeLimit": 25
+    },
+    {
+      "id": "eng-025",
+      "type": "numeric",
+      "prompt": "At what temperature does liquid water reach its maximum density?",
+      "answer": 4,
+      "tolerance": 0.5,
+      "unit": "°C",
+      "explanation": "About 3.98 °C. That's why lakes freeze from the top down and fish survive the winter below.",
+      "category": "Physics",
+      "difficulty": "medium",
+      "timeLimit": 25
+    }
+  ]
+}

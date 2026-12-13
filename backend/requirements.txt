@@ -1,0 +1,5 @@
+better-profanity==0.7.0
+fastapi==0.168.0
+httpx==0.29.0
+uvicorn[standard]==0.56.0
+websockets==17.4

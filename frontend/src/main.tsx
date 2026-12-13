@@ -1,0 +1,33 @@
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { BrowserRouter, Route, Routes, Navigate, useParams } from "react-router-dom";
+import "@fontsource-variable/montserrat";
+import "./styles/global.css";
+import { Home } from "./pages/Home";
+import { Play } from "./pages/Play";
+import { HostSetup } from "./pages/HostSetup";
+import { HostControl } from "./pages/HostControl";
+import { Display } from "./pages/Display";
+import { Designer } from "./pages/Designer";
+
+function CodeRoute() {
+  const { code = "" } = useParams();
+  return /^[A-Za-z]{4}$/.test(code) ? <Play code={code.toUpperCase()} /> : <Navigate to="/" replace />;
+}
+
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/host" element={<HostSetup />} />
+        <Route path="/host/:code" element={<HostControl />} />
+        <Route path="/display/:code" element={<Display />} />
+        <Route path="/designer" element={<Designer />} />
+        <Route path="/designer/:setId" element={<Designer />} />
+        <Route path="/:code" element={<CodeRoute />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </BrowserRouter>
+  </StrictMode>,
+);
