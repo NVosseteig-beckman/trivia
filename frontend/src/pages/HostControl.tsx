@@ -8,7 +8,8 @@ import {
   PlayRegular, SettingsRegular, StopRegular, SubtractRegular, TimerRegular, TrophyRegular, WifiOffRegular, WindowNewRegular,
   ArrowRightFilled, CheckmarkRegular, ChevronRightRegular, ChevronLeftRegular, SlideTextRegular, QrCodeRegular,
 } from "@fluentui/react-icons";
-import { useGameSocket, useRemaining } from "../lib/socket";
+import { useAdvanceRemaining, useGameSocket, useRemaining } from "../lib/socket";
+import { ReviewModal } from "../components/ReviewModal";
 import { store } from "../lib/storage";
 import { choiceColor, fmtNumber, joinUrl, LETTERS, prettyHost, TYPE_INFO } from "../lib/meta";
 import type { GameState, PlayerSummary } from "../lib/types";
@@ -54,6 +55,8 @@ export function HostControl() {
   const setPresenter = (v: boolean) => { setPresenterState(v); store.setPresenter(v); };
   // The player list starts open; the host can collapse it to make room.
   const [collapsed, setCollapsed] = useState(false);
+  // Looking back at a question that's already been played (doesn't affect the game).
+  const [reviewing, setReviewing] = useState<number | null>(null);
   const nav = useNavigate();
 
   useEffect(() => {
@@ -75,6 +78,7 @@ export function HostControl() {
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement;
       if (t.closest("input, textarea, select, [contenteditable]") || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (reviewing !== null) return;
       if (e.key === " " || e.key === "ArrowRight") {
         e.preventDefault();
         if (keyAdvances) doPrimary();
@@ -82,7 +86,7 @@ export function HostControl() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [doPrimary, keyAdvances]);
+  }, [doPrimary, keyAdvances, reviewing]);
 
   if (status === "denied" || (!token && status !== "gone"))
     return (
@@ -158,7 +162,7 @@ export function HostControl() {
           <AnimatePresence mode="wait">
             <motion.div key={`${state.phase === "locked" || state.phase === "reveal" ? "question" : state.phase}-${state.qIndex}`}
               initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.22 }}>
-              <Stage state={state} game={{ ...game, send }} presenter={presenter} />
+              <Stage state={state} game={{ ...game, send }} presenter={presenter} onReview={setReviewing} />
             </motion.div>
           </AnimatePresence>
         </main>
@@ -184,7 +188,8 @@ export function HostControl() {
       </div>
 
       <footer className="host-foot">
-        <Progress state={state} />
+        <Progress state={state} onReview={setReviewing} />
+        <AutoAdvance state={state} offset={game.offset} send={send} />
         <span className="spacer" />
         {state.phase === "final" ? (
           <>
@@ -215,8 +220,35 @@ export function HostControl() {
           </>
         )}
       </footer>
+      {reviewing !== null && token && (
+        <ReviewModal code={code} token={token} index={reviewing} played={playedIndexes(state)}
+          onClose={() => setReviewing(null)} onGo={setReviewing} />
+      )}
       <ConnectionBanner status={status} />
       {toast.node}
+    </div>
+  );
+}
+
+/** Questions that can be looked back at: everything already played, except one still being answered. */
+function playedIndexes(s: GameState): number[] {
+  const live = s.phase === "question" ? s.qIndex : -1;
+  return (s.questions ?? []).filter((q) => q.status !== "todo" && q.index !== live).map((q) => q.index);
+}
+
+/** Board format: the countdown back to the board after a reveal, with a pause. */
+function AutoAdvance({ state, offset, send }: { state: GameState; offset: number; send: (m: Record<string, unknown>) => boolean }) {
+  const adv = state.autoAdvance;
+  const left = useAdvanceRemaining(state, offset);
+  if (!adv) return null;
+  const where = state.phase === "reveal" && state.leaderboardDue ? "Leaderboard" : "Back to the board";
+  return (
+    <div className={`auto-adv ${adv.paused ? "paused" : ""}`}>
+      <div className="auto-adv-bar"><div style={{ transform: `scaleX(${adv.total ? left / adv.total : 0})` }} /></div>
+      <span>{adv.paused ? <>{where}: <b>paused</b></> : <>{where} in <b>{Math.ceil(left / 1000)}s</b></>}</span>
+      <button className="btn btn-ghost btn-sm" onClick={() => send({ type: "advance", paused: !adv.paused })}>
+        {adv.paused ? <><PlayRegular /> Resume</> : <><PauseRegular /> Pause</>}
+      </button>
     </div>
   );
 }
@@ -256,7 +288,9 @@ function primaryAction(s: GameState): { type: string; label: string; disabled?: 
   }
 }
 
-function Stage({ state, game, presenter }: { state: GameState; game: ReturnType<typeof useGameSocket>; presenter: boolean }) {
+function Stage({ state, game, presenter, onReview }: {
+  state: GameState; game: ReturnType<typeof useGameSocket>; presenter: boolean; onReview: (index: number) => void;
+}) {
   const send = game.send;
   const remaining = useRemaining(state, game.offset);
   switch (state.phase) {
@@ -283,7 +317,9 @@ function Stage({ state, game, presenter }: { state: GameState; game: ReturnType<
             {state.picker ? <>{state.picker.avatar} {state.picker.name} is picking</> : "Pick the next tile"}
           </h1>
           {state.picker && <p className="muted">They answered fastest. You can also pick for them.</p>}
-          <BoardGrid board={state.board ?? []} size="md" onPick={(index) => send({ type: "pick", index })} />
+          <BoardGrid board={state.board ?? []} size="md" onPick={(index) => send({ type: "pick", index })}
+            onHover={(index) => send({ type: "hover", index })} onReview={onReview} />
+          <p className="muted small">Pointing at a tile highlights it on the big screen. Click a played tile to look back at it.</p>
         </div>
       );
     case "question":
@@ -544,7 +580,7 @@ function PlayerList({ state, onKick, send, hideAnswers, onCollapse }: {
   );
 }
 
-function Progress({ state }: { state: GameState }) {
+function Progress({ state, onReview }: { state: GameState; onReview: (index: number) => void }) {
   if (state.format === "board") {
     const tiles = (state.board ?? []).flatMap((c) => c.tiles);
     const done = tiles.filter((t) => t.state !== "open").length;
@@ -553,10 +589,16 @@ function Progress({ state }: { state: GameState }) {
   const qs = state.questions ?? [];
   return (
     <div className="q-pills" aria-label="Question progress">
-      {qs.map((q) => (
-        <span key={q.index} className={`q-pill ${q.status} ${q.index === state.qIndex ? "current" : ""}`}
-          title={`Q${q.index + 1}: ${q.prompt}`}>{q.index + 1}</span>
-      ))}
+      {qs.map((q) => {
+        const canReview = q.status !== "todo" && !(state.phase === "question" && q.index === state.qIndex);
+        return canReview ? (
+          <button key={q.index} className={`q-pill ${q.status} ${q.index === state.qIndex ? "current" : ""} reviewable`}
+            title={`Look back at Q${q.index + 1}: ${q.prompt}`} onClick={() => onReview(q.index)}>{q.index + 1}</button>
+        ) : (
+          <span key={q.index} className={`q-pill ${q.status} ${q.index === state.qIndex ? "current" : ""}`}
+            title={`Q${q.index + 1}: ${q.prompt}`}>{q.index + 1}</span>
+        );
+      })}
     </div>
   );
 }

@@ -219,7 +219,7 @@ function BoardScene({ state }: { state: GameState }) {
           <span className="d-picker"><span>{state.picker.avatar}</span> <b>{state.picker.name}</b> picks next</span>
         ) : <span className="d-picker">Choosing the next tile…</span>}
       </div>
-      <BoardGrid board={state.board ?? []} size="lg" />
+      <BoardGrid board={state.board ?? []} size="lg" spotlight={state.hover ?? null} />
       {top.length > 0 && (
         <div className="d-mini-scores">
           {top.map((r) => (

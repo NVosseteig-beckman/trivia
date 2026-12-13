@@ -170,3 +170,21 @@ export function useRemaining(state: GameState | null, offset: number): number {
   }, [calc, timer, state?.phase]);
   return remaining;
 }
+
+/** Milliseconds left on the board auto-advance countdown (frozen while the host has it paused). */
+export function useAdvanceRemaining(state: GameState | null, offset: number): number {
+  const adv = state?.autoAdvance;
+  const calc = useCallback(() => {
+    if (!adv) return 0;
+    if (adv.paused || adv.deadline == null) return adv.remaining;
+    return Math.max(0, adv.deadline - (Date.now() + offset));
+  }, [adv, offset]);
+  const [left, setLeft] = useState(calc);
+  useEffect(() => {
+    setLeft(calc());
+    if (!adv || adv.paused) return;
+    const id = window.setInterval(() => setLeft(calc()), 100);
+    return () => window.clearInterval(id);
+  }, [calc, adv]);
+  return left;
+}

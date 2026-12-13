@@ -26,13 +26,26 @@ from .questions import (
     QUESTION_OVERRIDES,
     TYPES,
     build_board,
+    deal_board,
     format_number,
     free_text_matches,
     normalize_text,
     parse_answer,
 )
 
-profanity.load_censor_words()
+# Only block the genuinely nasty stuff: strong swear words and slurs. The library's default list (~1,000 words) flags
+# harmless names and answers like "organ", "test3", "hell" or "Dick", which is no fun at a trivia night. Common
+# look-alike spellings (sh1t, $hit, ...) are still caught because the library expands each word into variants.
+BLOCKED_WORDS = [
+    "fuck", "fucker", "fuckers", "fucking", "fucked", "fuckface", "motherfucker", "motherfucking", "fuk", "fck", "stfu",
+    "shit", "shitty", "shithead", "bullshit", "horseshit", "dipshit",
+    "cunt", "cunts", "twat", "wanker", "wank", "bellend", "knobhead",
+    "bitch", "bitches", "asshole", "arsehole", "dickhead", "cocksucker", "jackass",
+    "slut", "whore", "porn", "porno", "rape", "rapist", "pedo", "paedo", "pedophile", "nazi",
+    "nigger", "nigga", "niggers", "faggot", "fag", "fags", "retard", "retarded", "kike", "spic", "chink", "tranny",
+    "wetback", "gook", "raghead", "towelhead",
+]
+profanity.load_censor_words(custom_words=BLOCKED_WORDS)
 
 CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ"
 AVATARS = [
@@ -63,6 +76,7 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "maxPlayers": 250,
     "boardPicker": "host",         # board format: who picks the next tile ("host" or "player" = fastest correct)
     "wrongPenalty": False,         # wrong answers lose the question's points
+    "autoAdvanceSeconds": 7,       # board format: back to the board this long after the reveal (0 = off)
 }
 
 _CHOICE_RULES: dict[str, tuple] = {
@@ -75,6 +89,7 @@ _SETTING_RULES: dict[str, tuple] = {
     "allAnsweredSeconds": (int, -1, 120),
     "leaderboardEvery": (int, 0, 100),
     "maxPlayers": (int, 1, 1000),
+    "autoAdvanceSeconds": (int, 0, 120),
 }
 
 
@@ -184,6 +199,9 @@ class Room:
         self.host_token = secrets.token_urlsafe(18)
         self.created = now_ms()
         self.last_activity = self.created
+        # A pool board deals a fresh random board from its pool every game (and again on "play again").
+        self.pool_source: dict | None = qset if qset.get("pool") else None
+        qset = deal_board(qset)
         self.title = qset["title"]
         self.set_id = qset.get("id", "custom")
         self.questions: list[dict] = qset["questions"]
@@ -204,6 +222,13 @@ class Room:
         self._wake = asyncio.Event()
         self._flush_handle: asyncio.TimerHandle | None = None
         self.on_change = None  # set by the Lobby to save state to disk
+        # Board format: after the reveal (and leaderboard) the game heads back to the board on its own.
+        self.advance_at: int | None = None     # wall-clock deadline while counting down
+        self.advance_left: int | None = None   # ms left while the host has it paused
+        self.advance_total = 0
+        self._advance_key: tuple | None = None  # (phase, qi) the countdown belongs to
+        self._adv_gen = 0
+        self.hover: int | None = None  # board tile the host is pointing at (shown on the big screen)
 
     # ------------------------------------------------------------ save / restore (survives server restarts)
 
@@ -220,6 +245,9 @@ class Room:
         self.on_change = None
         self.settings = clean_settings(self.settings)  # picks up settings added since the save
         self.__dict__.setdefault("adjustments", {})
+        for key, value in (("advance_at", None), ("advance_left", None), ("advance_total", 0), ("_advance_key", None),
+                           ("_adv_gen", 0), ("hover", None), ("pool_source", None)):
+            self.__dict__.setdefault(key, value)
         for p in self.players.values():
             p.conns = 0
 
@@ -236,6 +264,9 @@ class Room:
             picker = self.players.get(self.picker_id or "")
             if self.settings["boardPicker"] == "player" and picker and picker.bot:
                 loop.create_task(self._bot_pick(self._timer_gen))
+        if self.advance_at is not None and self._advance_live():
+            self._adv_gen += 1
+            loop.create_task(self._run_advance(self._adv_gen))
 
     # ------------------------------------------------------------ plumbing
 
@@ -483,7 +514,74 @@ class Room:
         else:
             self._start_question(0)
 
+    # ------------------------------------------------------------ auto-advance (board format)
+
+    def _advance_live(self) -> bool:
+        return self._advance_key == (self.phase, self.qi)
+
+    def _cancel_advance(self) -> None:
+        self._adv_gen += 1
+        self.advance_at = self.advance_left = None
+        self._advance_key = None
+
+    def _schedule_advance(self) -> None:
+        """Count down to the next step after a reveal/leaderboard on the board, unless it's switched off."""
+        self._cancel_advance()
+        seconds = self.settings["autoAdvanceSeconds"]
+        if self.format != "board" or seconds <= 0 or self.phase not in ("reveal", "leaderboard") or not self._has_more():
+            return
+        self.advance_total = seconds * 1000
+        self._advance_key = (self.phase, self.qi)
+        self._start_advance(self.advance_total)
+
+    def _start_advance(self, ms: int) -> None:
+        self._adv_gen += 1
+        self.advance_left = None
+        self.advance_at = now_ms() + ms
+        asyncio.get_running_loop().create_task(self._run_advance(self._adv_gen))
+
+    async def _run_advance(self, gen: int) -> None:
+        while self._adv_gen == gen and self.advance_at is not None:
+            wait = self.advance_at - now_ms()
+            if wait <= 0:
+                break
+            await asyncio.sleep(wait / 1000)
+        if self._adv_gen != gen or self.advance_at is None or not self._advance_live():
+            return
+        self._cancel_advance()
+        try:
+            self.next()
+        except GameError:
+            pass
+
+    def pause_advance(self, paused: Any) -> None:
+        if not self._advance_live():
+            return
+        if paused and self.advance_at is not None:
+            self._adv_gen += 1
+            self.advance_left = max(0, self.advance_at - now_ms())
+            self.advance_at = None
+        elif not paused and self.advance_left is not None:
+            self._start_advance(max(1500, self.advance_left))
+        self.broadcast_now()
+
+    def _advance_view(self) -> dict | None:
+        if not self._advance_live() or (self.advance_at is None and self.advance_left is None):
+            return None
+        return {"deadline": self.advance_at, "paused": self.advance_at is None,
+                "remaining": self.advance_left if self.advance_at is None else max(0, self.advance_at - now_ms()),
+                "total": self.advance_total}
+
+    def set_hover(self, index: Any) -> None:
+        """The host pointing at a board tile; the big screen highlights it for the room."""
+        value = index if isinstance(index, int) and self.phase == "board" and index in self._remaining_tiles() else None
+        if value != self.hover:
+            self.hover = value
+            self.broadcast()
+
     def _to_board(self) -> None:
+        self._cancel_advance()
+        self.hover = None
         self.phase = "board"
         self._timer_gen += 1
         picker = self.players.get(self.picker_id or "")
@@ -506,6 +604,8 @@ class Room:
         self._start_question(index)
 
     def _start_question(self, index: int) -> None:
+        self._cancel_advance()
+        self.hover = None
         q = dict(self.questions[index])
         eff = self.question_settings(q)
         if eff["shuffleChoices"] and q["type"] in ("multiple_choice", "poll"):
@@ -571,6 +671,8 @@ class Room:
         self.deadline = now_ms()
         self._grade(rnd)
         self.phase = "reveal" if rnd.settings["autoReveal"] else "locked"
+        if self.phase == "reveal":
+            self._schedule_advance()
         self.touch()
         self.broadcast_now()
 
@@ -579,6 +681,7 @@ class Room:
             self.close_question()
         if self.phase == "locked":
             self.phase = "reveal"
+            self._schedule_advance()
             self.broadcast_now()
 
     def _has_more(self) -> bool:
@@ -592,6 +695,7 @@ class Room:
 
     def next(self) -> None:
         """The host's one big button: advance to whatever comes next."""
+        self._cancel_advance()
         if self.phase == "lobby":
             self.start()
         elif self.phase == "question":
@@ -617,6 +721,7 @@ class Room:
     def show_leaderboard(self) -> None:
         if self.phase in ("reveal", "locked"):
             self.phase = "leaderboard"
+            self._schedule_advance()
             self.broadcast_now()
 
     def skip(self) -> None:
@@ -636,6 +741,7 @@ class Room:
             self._start_question(self.qi + 1)
 
     def finish(self) -> None:
+        self._cancel_advance()
         self._timer_gen += 1
         self._wake.set()
         if self.phase == "question" and self.current:
@@ -645,8 +751,12 @@ class Room:
         self.broadcast_now()
 
     def play_again(self) -> None:
+        self._cancel_advance()
         self._timer_gen += 1
         self._wake.set()
+        if self.pool_source:
+            self.questions = deal_board(self.pool_source)["questions"]
+            self.board = build_board(self.questions)
         self.rounds.clear()
         self.prev_ranks = {}
         self.adjustments = {}
@@ -930,12 +1040,17 @@ class Room:
         }
         if in_question:
             base["timer"] = self._timer_view()
+        advance = self._advance_view()
+        if advance:
+            base["autoAdvance"] = advance
         if self.format == "board":
             base["format"] = "board"
             base["board"] = self._board_view()
             picker = self.players.get(self.picker_id or "")
             base["picker"] = ({"id": picker.id, "name": picker.name, "avatar": picker.avatar}
                               if picker and self.settings["boardPicker"] == "player" else None)
+            if self.phase == "board" and self.hover is not None:
+                base["hover"] = self.hover
         revealed = self.phase == "reveal"
 
         if conn.role == "player":
@@ -1012,6 +1127,25 @@ class Room:
         base["leaderboardDue"] = self.phase == "reveal" and self._leaderboard_due() and nxt < len(self.questions)
         base["leaderboard"] = self._leaderboard()
         return base
+
+    def review(self, index: int) -> dict | None:
+        """A finished question as the host saw it: answer, breakdown and what each player picked (read-only)."""
+        rnd = self.rounds.get(index)
+        if rnd is None or (index == self.qi and self.phase == "question"):
+            return None
+        rows = []
+        for p in self.players.values():
+            ans = rnd.answers.get(p.id)
+            row: dict[str, Any] = {"id": p.id, "name": p.name, "avatar": p.avatar, "bot": p.bot}
+            if ans is not None:
+                row["answer"] = ans.value
+                row["answeredIn"] = max(0, rnd.total - ans.remaining)
+            if rnd.graded and p.id in rnd.results:
+                row["result"] = rnd.results[p.id]
+            rows.append(row)
+        rows.sort(key=lambda r: (-(r.get("result") or {}).get("points", 0), "answer" not in r, r["name"].lower()))
+        return {"question": self._question_view(rnd, with_answer=True), "breakdown": self._breakdown(rnd, censor=False),
+                "graded": rnd.graded, "players": rows, "answeredCount": len(rnd.answers)}
 
     # ------------------------------------------------------------ export
 

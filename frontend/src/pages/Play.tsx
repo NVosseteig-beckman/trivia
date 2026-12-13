@@ -4,12 +4,12 @@ import { motion, AnimatePresence } from "motion/react";
 import confetti from "canvas-confetti";
 import {
   ArrowRightFilled, CheckmarkCircleFilled, CheckmarkFilled, DismissCircleFilled, EditRegular, HourglassHalfRegular,
-  PeopleRegular, SendFilled,
+  PeopleRegular, SendFilled, DismissRegular, TrophyRegular,
 } from "@fluentui/react-icons";
 import { useGameSocket, useRemaining } from "../lib/socket";
 import { store } from "../lib/storage";
 import { choiceColor, fmtNumber, LETTERS, ordinal } from "../lib/meta";
-import type { GameState, LiveQuestion } from "../lib/types";
+import type { GameState, LeaderRow, LiveQuestion } from "../lib/types";
 import { Wordmark } from "../components/Brand";
 import { TimerRing } from "../components/Timer";
 import { BoardGrid } from "../components/Board";
@@ -149,10 +149,13 @@ function PlayerGame({ game }: { game: ReturnType<typeof useGameSocket> }) {
   const state = game.state!;
   const me = state.me!;
   const remaining = useRemaining(state, game.offset);
+  const [standings, setStandings] = useState(false);
   const header = (
     <header className="phone-header">
       <span className="me-chip"><span className="me-avatar">{me.avatar}</span><span className="me-name">{me.name}</span></span>
-      <span className="score-pill"><Num value={me.score} duration={900} /> <small>pts</small></span>
+      <button className="score-pill" onClick={() => setStandings(true)} aria-label="Show the leaderboard" title="Show the leaderboard">
+        <TrophyRegular className="score-pill-icon" /><Num value={me.score} duration={900} /> <small>pts</small>
+      </button>
     </header>
   );
 
@@ -191,9 +194,48 @@ function PlayerGame({ game }: { game: ReturnType<typeof useGameSocket> }) {
           {body}
         </motion.div>
       </AnimatePresence>
+      <AnimatePresence>
+        {standings && <StandingsSheet state={state} onClose={() => setStandings(false)} />}
+      </AnimatePresence>
       <ConnectionBanner status={game.status} />
       <Toast message={game.error?.message ?? null} onDone={game.clearError} />
     </PhoneShell>
+  );
+}
+
+/** The full leaderboard, pulled up by tapping your score. Refreshes as the game moves on. */
+function StandingsSheet({ state, onClose }: { state: GameState; onClose: () => void }) {
+  const [rows, setRows] = useState<LeaderRow[] | null>(null);
+  const meRef = useRef<HTMLLIElement | null>(null);
+  const myId = state.me?.id;
+  useEffect(() => {
+    let live = true;
+    fetch(`/api/rooms/${state.code}/leaderboard`).then((r) => r.json()).then((d) => live && setRows(d.rows)).catch(() => {});
+    return () => { live = false; };
+  }, [state.code, state.phase, state.qIndex, state.me?.score]);
+  useEffect(() => { meRef.current?.scrollIntoView({ block: "center" }); }, [rows === null]);
+  return (
+    <motion.div className="sheet-backdrop" onClick={onClose} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+      <motion.div className="sheet" onClick={(e) => e.stopPropagation()} role="dialog" aria-label="Leaderboard"
+        initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "100%" }} transition={{ type: "spring", stiffness: 380, damping: 36 }}>
+        <div className="sheet-head">
+          <h2><TrophyRegular /> Leaderboard</h2>
+          <button className="btn btn-ghost btn-icon" onClick={onClose} aria-label="Close"><DismissRegular /></button>
+        </div>
+        {!rows ? <div className="spinner" /> : (
+          <ol className="sheet-list">
+            {rows.map((r) => (
+              <motion.li key={r.id} layout ref={r.id === myId ? meRef : undefined} className={r.id === myId ? "me" : ""}>
+                <span className="sl-rank">{r.rank}</span>
+                <span className="sl-avatar">{r.avatar}</span>
+                <span className="sl-name">{r.name}{r.id === myId && <small> (you)</small>}</span>
+                <b className="sl-score"><Num value={r.score} /></b>
+              </motion.li>
+            ))}
+          </ol>
+        )}
+      </motion.div>
+    </motion.div>
   );
 }
 

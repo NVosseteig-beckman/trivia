@@ -107,6 +107,27 @@ async def room_info(code: str):
     return {"exists": True, "code": room.code, "title": room.title, "phase": room.phase, "joinable": joinable}
 
 
+@app.get("/api/rooms/{code}/review/{index}")
+async def review_question(code: str, index: int, token: str = ""):
+    """Host only: look back at a question that's already been played."""
+    room = lobby.get(code)
+    if not room or not secrets.compare_digest(room.host_token, token):
+        raise HTTPException(404, "No such game")
+    view = room.review(index)
+    if view is None:
+        raise HTTPException(404, "That question hasn't been played yet")
+    return view
+
+
+@app.get("/api/rooms/{code}/leaderboard")
+async def room_leaderboard(code: str):
+    """The standings players can pull up from their phone (the same list the big screen shows)."""
+    room = lobby.get(code)
+    if not room:
+        raise HTTPException(404, "No such game")
+    return {"rows": room._leaderboard(200), "playerCount": len(room.players)}
+
+
 @app.get("/api/rooms/{code}/results.csv")
 async def results_csv(code: str, token: str = ""):
     room = lobby.get(code)
@@ -265,6 +286,10 @@ def _handle(room: Room, conn: Conn, msg: dict) -> None:
         room.kick(str(msg.get("playerId")))
     elif kind == "settings":
         room.update_settings(msg.get("settings"))
+    elif kind == "advance":
+        room.pause_advance(msg.get("paused"))
+    elif kind == "hover":
+        room.set_hover(msg.get("index"))
 
 
 @app.websocket("/ws/{code}")

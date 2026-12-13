@@ -7,7 +7,9 @@ to grade them. To add a question format, add an entry to ``TYPES`` (and the matc
 
 from __future__ import annotations
 
+import copy
 import math
+import random
 import re
 import unicodedata
 from typing import Any
@@ -171,6 +173,12 @@ def normalize_set(raw: Any) -> dict:
     }
     if isinstance(raw.get("settings"), dict):
         out["settings"] = raw["settings"]
+    pool = raw.get("pool")
+    if fmt == "board" and isinstance(pool, dict):
+        try:
+            out["pool"] = {"categories": max(1, min(10, int(pool.get("categories", 6))))}
+        except (TypeError, ValueError):
+            raise SetError("pool.categories must be a number") from None
     seen: set[str] = set()
     for i, q in enumerate(out["questions"]):
         if q["id"] in seen:
@@ -178,12 +186,35 @@ def normalize_set(raw: Any) -> dict:
         seen.add(q["id"])
     if fmt == "board":
         build_board(out["questions"])
-        if len(out["questions"]) > MAX_BOARD:
+        if "pool" not in out and len(out["questions"]) > MAX_BOARD:
             raise SetError(f"A board can have at most {MAX_BOARD} tiles")
     return out
 
 
 FORMATS = ("sequence", "board")
+
+
+def deal_board(qset: dict, rng: random.Random | None = None) -> dict:
+    """A pool board holds several questions per category and point value. Deal a fresh board for one game: a random
+    pick of categories, then one random question for each point value in each of them."""
+    pool = qset.get("pool")
+    if qset.get("format") != "board" or not pool:
+        return qset
+    rng = rng or random.Random()
+    by_cat: dict[str, dict[int, list[dict]]] = {}
+    for q in qset["questions"]:
+        points = (q.get("settings") or {}).get("points", 100)
+        by_cat.setdefault(q.get("category") or "Misc", {}).setdefault(points, []).append(q)
+    names = list(by_cat)
+    rng.shuffle(names)
+    picked = []
+    for name in names[: pool["categories"]]:
+        for points in sorted(by_cat[name]):
+            picked.append(copy.deepcopy(rng.choice(by_cat[name][points])))
+    dealt = {k: v for k, v in qset.items() if k != "pool"}
+    dealt["questions"] = picked
+    build_board(picked)
+    return dealt
 MAX_BOARD = 64
 
 

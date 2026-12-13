@@ -139,6 +139,11 @@ export const SETTINGS: SettingDef[] = [
     options: [[1, "After every question"], [2, "Every 2 questions"], [3, "Every 3 questions"], [5, "Every 5 questions"], [10, "Every 10 questions"], [0, "Only at the end"]],
   },
   {
+    key: "autoAdvanceSeconds", label: "Back to the board automatically", kind: "select", group: "Board", formats: ["board"],
+    help: "After the answer (and leaderboard). You can pause it each time",
+    options: [[7, "After 7 seconds"], [5, "After 5 seconds"], [10, "After 10 seconds"], [15, "After 15 seconds"], [0, "Off: wait for me"]],
+  },
+  {
     key: "boardPicker", label: "Who picks the next tile", kind: "select", group: "Board", formats: ["board"],
     options: [["host", "The host"], ["player", "Fastest correct player (on their phone)"]],
   },
@@ -160,6 +165,7 @@ export const DEFAULT_SETTINGS: Settings = {
   showJoinOnDisplay: false,
   maxPlayers: 250,
   boardPicker: "host",
+  autoAdvanceSeconds: 7,
   wrongPenalty: false,
 };
 

@@ -53,6 +53,7 @@ export interface Settings {
   allowLateJoin: boolean;
   maxPlayers: number;
   boardPicker: "host" | "player";
+  autoAdvanceSeconds: number;
   wrongPenalty: boolean;
 }
 
@@ -155,6 +156,10 @@ export interface GameState {
   showQuestionOnPhones: boolean;
   showJoin?: boolean;
   timer?: TimerView;
+  /** Board format: countdown back to the board after a reveal/leaderboard. */
+  autoAdvance?: { deadline: number | null; paused: boolean; remaining: number; total: number };
+  /** Board format: the open tile the host is pointing at. */
+  hover?: number;
   question?: LiveQuestion;
   format?: SetFormat;
   board?: BoardColumn[];

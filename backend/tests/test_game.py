@@ -339,3 +339,79 @@ def test_host_gives_points_and_changes_correct_answer():
         room.play_again()
         assert bob.score == 0
     run(body())
+
+
+def test_board_auto_advance_and_pause():
+    async def body():
+        room = Lobby().create(normalize_set(json.loads(json.dumps(BOARD))),
+                              {"autoAdvanceSeconds": 1, "leaderboardEvery": 0})
+        host = conn_for(room, "host")
+        room.join("Ada", None)
+        room.start()
+        room.pick(0, None)
+        room.close_question()
+        assert room.phase == "reveal" and room.snapshot(host)["autoAdvance"]["total"] == 1000
+        await asyncio.sleep(1.2)
+        assert room.phase == "board"  # went back on its own
+        room.pick(1, None)
+        room.close_question()
+        room.pause_advance(True)
+        assert room.snapshot(host)["autoAdvance"]["paused"]
+        await asyncio.sleep(1.2)
+        assert room.phase == "reveal"  # held while paused
+        room.pause_advance(False)  # resumes with at least 1.5 s left
+        await asyncio.sleep(1.8)
+        assert room.phase == "board"
+        room.pick(2, None)
+        room.next()
+        room.next()  # host moves on manually: the countdown is cancelled, nothing fires twice
+        assert room.phase == "board" and room.snapshot(host).get("autoAdvance") is None
+    run(body())
+
+
+def test_pool_board_deals_a_fresh_board():
+    pool = {"title": "Pool", "format": "board", "pool": {"categories": 2}, "questions": [
+        {"id": f"{c}{p}{k}", "type": "true_false", "prompt": f"{c} {p} {k}", "correct": [0], "category": c, "points": p}
+        for c in ("Alpha", "Beta", "Gamma") for p in (100, 200) for k in range(3)
+    ]}
+    async def body():
+        lobby = Lobby()
+        seen = set()
+        for _ in range(12):
+            room = lobby.create(normalize_set(json.loads(json.dumps(pool))), {})
+            assert len(room.questions) == 4 and len(room.board) == 2
+            for col in room.board:
+                assert [room.questions[i]["settings"]["points"] for i in col["tiles"]] == [100, 200]
+            seen.add(tuple(q["id"] for q in room.questions))
+        assert len(seen) > 3  # different every game
+        room.join("Ada", None)
+        before = [q["id"] for q in room.questions]
+        for _ in range(5):
+            room.play_again()
+            if [q["id"] for q in room.questions] != before:
+                break
+        assert [q["id"] for q in room.questions] != before  # play again deals a new board too
+    run(body())
+
+
+def test_review_hover_and_relaxed_names():
+    async def body():
+        room = Lobby().create(normalize_set(json.loads(json.dumps(BOARD))), {"leaderboardEvery": 0})
+        display = conn_for(room, "display")
+        ada = room.join("test3", None)  # used to be rejected by the profanity filter
+        room.join("Organ Donor", None)
+        with pytest.raises(GameError):
+            room.join("sh1thead", None)
+        room.start()
+        room.set_hover(2)
+        assert room.snapshot(display)["hover"] == 2
+        room.set_hover(99)
+        assert "hover" not in room.snapshot(display)
+        room.pick(0, None)
+        assert room.review(0) is None  # not while it's being answered
+        room.answer(ada, 0, 0)
+        room.close_question()
+        view = room.review(0)
+        assert view["question"]["correct"] == [0] and view["breakdown"]["counts"] == [1, 0]
+        assert view["players"][0]["name"] == "test3" and view["players"][0]["result"]["correct"]
+    run(body())
