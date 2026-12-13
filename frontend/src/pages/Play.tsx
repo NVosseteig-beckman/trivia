@@ -169,7 +169,8 @@ function PlayerGame({ game }: { game: ReturnType<typeof useGameSocket> }) {
       body = q ? <Answering key={q.index} state={state} q={q} game={game} remaining={remaining} /> : null;
       break;
     case "locked":
-      body = <Waiting icon="⏱️" title="Time's up!" text="Waiting for the reveal…" answer={q && answerLabel(q, me.answer)} />;
+      body = <Waiting icon="⏱️" title="Time's up!" text="Waiting for the reveal…" answer={q && answerLabel(q, me.answer)}
+        recap={q && <QuestionRecap q={q} />} />;
       break;
     case "reveal":
       body = q ? <Result key={q.index} state={state} q={q} /> : null;
@@ -245,9 +246,22 @@ function BoardTurn({ state, game }: { state: GameState; game: ReturnType<typeof 
   );
 }
 
-function Waiting({ icon, title, text, answer }: { icon: string; title: string; text: string; answer?: string }) {
+/** The question the player just answered, kept on screen after time is up so the result has context. */
+function QuestionRecap({ q }: { q: LiveQuestion }) {
+  return (
+    <div className="q-recap">
+      <div className="q-recap-meta">Q{q.index + 1}{q.category ? ` · ${q.category}` : ""}</div>
+      <p>{q.prompt}</p>
+    </div>
+  );
+}
+
+function Waiting({ icon, title, text, answer, recap }: {
+  icon: string; title: string; text: string; answer?: string; recap?: React.ReactNode;
+}) {
   return (
     <div className="phone-center">
+      {recap}
       <div className="big-emoji bob">{icon}</div>
       <h1>{title}</h1>
       <p className="muted">{text}</p>
@@ -394,6 +408,7 @@ function Result({ state, q }: { state: GameState; q: LiveQuestion }) {
   }[kind];
   return (
     <div className={`result result-${kind}`}>
+      <QuestionRecap q={q} />
       <motion.div className="result-icon" initial={{ scale: 0.3, rotate: -20 }} animate={{ scale: 1, rotate: 0 }}
         transition={{ type: "spring", stiffness: 300, damping: 14 }}>
         {kind === "right" ? <CheckmarkCircleFilled /> : kind === "wrong" ? <DismissCircleFilled /> : <span>{title[1]}</span>}
@@ -401,7 +416,7 @@ function Result({ state, q }: { state: GameState; q: LiveQuestion }) {
       <h1>{title[0]}</h1>
       {res && res.points !== 0 && <div className={`result-points ${res.points < 0 ? "neg" : ""}`}>{res.points > 0 ? "+" : ""}{res.points.toLocaleString()}</div>}
       {kind === "right" && me.streak >= 2 && <div className="streak">🔥 {me.streak} in a row</div>}
-      {!poll && !q.skipped && kind !== "right" && correctText && (
+      {!poll && !q.skipped && correctText && (
         <p className="result-answer">Answer: <b>{correctText}</b></p>
       )}
       {me.answer !== undefined && kind === "wrong" && <p className="muted small">You said: {answerLabel(q, me.answer)}</p>}
