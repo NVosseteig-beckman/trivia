@@ -10,10 +10,11 @@ import { useGameSocket, useRemaining } from "../lib/socket";
 import { store } from "../lib/storage";
 import { choiceColor, fmtNumber, LETTERS, ordinal } from "../lib/meta";
 import type { GameState, LiveQuestion } from "../lib/types";
-import { SilverBar, Wordmark } from "../components/Brand";
+import { Wordmark } from "../components/Brand";
 import { TimerRing } from "../components/Timer";
 import { BoardGrid } from "../components/Board";
 import { ConnectionBanner, Toast } from "../components/Controls";
+import { Num } from "../components/AnimatedNumber";
 
 export function CodeInput({ value, onChange, id, autoFocus }: {
   value: string;
@@ -87,7 +88,6 @@ function PhoneShell({ children, header }: { children: React.ReactNode; header?: 
     <div className="page phone">
       {header ?? <header className="phone-header"><Wordmark size="sm" /></header>}
       <main className="phone-main">{children}</main>
-      <SilverBar />
     </div>
   );
 }
@@ -152,7 +152,7 @@ function PlayerGame({ game }: { game: ReturnType<typeof useGameSocket> }) {
   const header = (
     <header className="phone-header">
       <span className="me-chip"><span className="me-avatar">{me.avatar}</span><span className="me-name">{me.name}</span></span>
-      <span className="score-pill">{me.score.toLocaleString()} <small>pts</small></span>
+      <span className="score-pill"><Num value={me.score} duration={900} /> <small>pts</small></span>
     </header>
   );
 
@@ -330,8 +330,10 @@ function Answering({ state, q, game, remaining }: {
         <TextAnswer q={q} current={me.answer} pending={pending !== null} locked={locked} onSubmit={submit} />
       )}
 
-      <div className={`answer-status ${answered ? "done" : ""}`}>
-        {answered ? (
+      <div className={`answer-status ${answered ? "done" : ""} ${timer.allIn && answered ? "all-in" : ""}`}>
+        {timer.allIn && answered ? (
+          <span><CheckmarkFilled /> Everyone's in! Wrapping up…</span>
+        ) : answered ? (
           <span><CheckmarkFilled /> {locked || !q.allowAnswerChange ? "Answer locked in" : "Answer in! You can still change it"}</span>
         ) : pending !== null ? (
           <span>Sending…</span>
@@ -339,9 +341,8 @@ function Answering({ state, q, game, remaining }: {
           <span>{q.type === "free_text" ? "Type your answer" : q.type === "numeric" ? "Enter your best guess" : "Tap your answer"}</span>
         )}
       </div>
-      {timer.allIn && <div className="all-in">Everyone's in! Wrapping up…</div>}
       <div className="answer-progress">
-        <span><PeopleRegular /> <b>{state.answeredCount}</b> of {total} answered</span>
+        <span><PeopleRegular /> <b><Num value={state.answeredCount} /></b> of {total} answered</span>
         <span><HourglassHalfRegular /> {timer.paused ? "Paused" : `${Math.ceil(remaining / 1000)}s left`}</span>
       </div>
     </div>
@@ -414,7 +415,7 @@ function Result({ state, q }: { state: GameState; q: LiveQuestion }) {
         {kind === "right" ? <CheckmarkCircleFilled /> : kind === "wrong" ? <DismissCircleFilled /> : <span>{title[1]}</span>}
       </motion.div>
       <h1>{title[0]}</h1>
-      {res && res.points !== 0 && <div className={`result-points ${res.points < 0 ? "neg" : ""}`}>{res.points > 0 ? "+" : ""}{res.points.toLocaleString()}</div>}
+      {res && res.points !== 0 && <div className={`result-points ${res.points < 0 ? "neg" : ""}`}>{res.points > 0 ? "+" : ""}<Num value={res.points} fromZero duration={900} /></div>}
       {kind === "right" && me.streak >= 2 && <div className="streak">🔥 {me.streak} in a row</div>}
       {!poll && !q.skipped && correctText && (
         <p className="result-answer">Answer: <b>{correctText}</b></p>
@@ -443,7 +444,7 @@ function Standing({ state }: { state: GameState }) {
     <div className="phone-center standing">
       <span className="muted">Current standing</span>
       <div className="standing-rank">{me.rank ? ordinal(me.rank) : "–"}</div>
-      <div className="standing-score">{me.score.toLocaleString()} pts</div>
+      <div className="standing-score"><Num value={me.score} duration={900} /> pts</div>
       {me.ahead ? <p className="lead">{me.ahead.gap.toLocaleString()} points behind <b>{me.ahead.name}</b>. You've got this!</p>
         : <p className="lead">You're in the lead! 👑</p>}
     </div>

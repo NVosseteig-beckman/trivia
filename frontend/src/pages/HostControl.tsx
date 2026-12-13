@@ -1,22 +1,24 @@
 import { Fragment, useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
+import { AnimatePresence, motion } from "motion/react";
 import { QRCodeSVG } from "qrcode.react";
 import {
   AddRegular, ArrowDownloadRegular, ArrowRepeatAllRegular, CheckmarkCircleFilled, CircleRegular, CopyRegular,
   DismissCircleFilled, DismissRegular, EyeOffRegular, EyeRegular, LinkRegular, NextRegular, PauseRegular, PeopleRegular,
   PlayRegular, SettingsRegular, StopRegular, SubtractRegular, TimerRegular, TrophyRegular, WifiOffRegular, WindowNewRegular,
-  ArrowRightFilled, CheckmarkRegular,
+  ArrowRightFilled, CheckmarkRegular, ChevronRightRegular, ChevronLeftRegular, SlideTextRegular, QrCodeRegular,
 } from "@fluentui/react-icons";
 import { useGameSocket, useRemaining } from "../lib/socket";
 import { store } from "../lib/storage";
-import { fmtNumber, joinUrl, LETTERS, prettyHost, TYPE_INFO } from "../lib/meta";
+import { choiceColor, fmtNumber, joinUrl, LETTERS, prettyHost, TYPE_INFO } from "../lib/meta";
 import type { GameState, PlayerSummary } from "../lib/types";
-import { SilverBar, Wordmark } from "../components/Brand";
+import { Wordmark } from "../components/Brand";
 import { fmtClock, TimerRing } from "../components/Timer";
 import { ResponsesView } from "../components/Results";
 import { Leaderboard, Podium } from "../components/Leaderboard";
 import { BoardGrid } from "../components/Board";
 import { ConnectionBanner, SettingsForm, Toggle, useToast } from "../components/Controls";
+import { Num } from "../components/AnimatedNumber";
 
 function useHostToken(code: string) {
   return useMemo(() => {
@@ -47,6 +49,11 @@ export function HostControl() {
   }, [game.send, game.state]);
   const toast = useToast();
   const [showSettings, setShowSettings] = useState(false);
+  // Presenter mode: the host screen is safe to show to the room (answers and players' picks hidden until the reveal).
+  const [presenter, setPresenterState] = useState(store.presenter);
+  const setPresenter = (v: boolean) => { setPresenterState(v); store.setPresenter(v); };
+  // The player list starts open; the host can collapse it to make room.
+  const [collapsed, setCollapsed] = useState(false);
   const nav = useNavigate();
 
   useEffect(() => {
@@ -61,19 +68,21 @@ export function HostControl() {
     if (primary && !primary.disabled) send({ type: primary.type });
   }, [primary, send]);
 
-  // Space or → advances, unless the host is typing somewhere.
+  // Space or → advances, unless the host is typing somewhere. It never cuts a question short while players are still
+  // answering (too easy to hit by accident); "End question now" is a deliberate click.
+  const keyAdvances = !!state && state.phase !== "question";
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement;
       if (t.closest("input, textarea, select, [contenteditable]") || e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.key === " " || e.key === "ArrowRight") {
         e.preventDefault();
-        doPrimary();
+        if (keyAdvances) doPrimary();
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [doPrimary]);
+  }, [doPrimary, keyAdvances]);
 
   if (status === "denied" || (!token && status !== "gone"))
     return (
@@ -118,13 +127,23 @@ export function HostControl() {
         <span className="code-chip" title="Game code">{state.code}</span>
         <span className="muted small hide-narrow">{prettyHost()}/{state.code}</span>
         <span className="spacer" />
-        <button className="btn btn-ghost" onClick={() => openDisplay(code)}><WindowNewRegular /> Big screen</button>
-        <button className="btn btn-ghost" onClick={() => copy(joinUrl(code), "Join link")}><CopyRegular /> Join link</button>
-        <button className="btn btn-ghost hide-narrow" title="Run the game from another device (e.g. your phone)"
+        <button className="btn btn-ghost" aria-label="Big screen" title="Open the big-screen display" onClick={() => openDisplay(code)}><WindowNewRegular /> <span className="tb-label">Big screen</span></button>
+        <button className="btn btn-ghost" aria-label="Join link" title="Copy the join link" onClick={() => copy(joinUrl(code), "Join link")}><CopyRegular /> <span className="tb-label">Join link</span></button>
+        <button className="btn btn-ghost" aria-label="Remote" title="Run the game from another device (e.g. your phone)"
           onClick={() => copy(`${location.origin}/host/${code}#t=${token}`, "Remote-control link")}>
-          <LinkRegular /> Remote
+          <LinkRegular /> <span className="tb-label">Remote</span>
         </button>
-        <button className={`btn btn-ghost ${showSettings ? "active" : ""}`} onClick={() => setShowSettings(!showSettings)}>
+        <button className={`btn btn-ghost ${state.showJoin ? "active" : ""}`} aria-pressed={!!state.showJoin}
+          aria-label="QR on screen" title="Show the join QR code and game code on the big screen during the game (for late joiners)"
+          onClick={() => send({ type: "settings", settings: { ...state.settings, showJoinOnDisplay: !state.showJoin } })}>
+          <QrCodeRegular /> <span className="tb-label">QR on screen</span>
+        </button>
+        <button className={`btn btn-ghost ${presenter ? "active" : ""}`} onClick={() => setPresenter(!presenter)}
+          title="Presenter mode: safe to show to the room. Hides the answer until the reveal and hides what each player picked."
+          aria-pressed={presenter}>
+          <SlideTextRegular /> {presenter ? "Presenting" : "Presenter mode"}
+        </button>
+        <button className={`btn btn-ghost ${showSettings ? "active" : ""}`} onClick={() => { setShowSettings(!showSettings); if (!showSettings) setCollapsed(false); }}>
           <SettingsRegular /> Options
         </button>
         {state.phase !== "final" && state.phase !== "lobby" && (
@@ -132,9 +151,16 @@ export function HostControl() {
         )}
       </header>
 
-      <div className="host-body">
+      {presenter && <div className="presenter-banner">Presenter mode: answers stay hidden until you reveal them.
+        <button className="btn btn-ghost btn-sm" onClick={() => setPresenter(false)}>Turn off</button></div>}
+      <div className={`host-body ${collapsed && !showSettings ? "side-collapsed" : ""}`}>
         <main className="host-stage">
-          <Stage state={state} game={{ ...game, send }} />
+          <AnimatePresence mode="wait">
+            <motion.div key={`${state.phase === "locked" || state.phase === "reveal" ? "question" : state.phase}-${state.qIndex}`}
+              initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.22 }}>
+              <Stage state={state} game={{ ...game, send }} presenter={presenter} />
+            </motion.div>
+          </AnimatePresence>
         </main>
         <aside className="host-side">
           {showSettings ? (
@@ -147,8 +173,10 @@ export function HostControl() {
               <SettingsForm value={state.settings!} format={state.format ?? "sequence"} compact
                 onChange={(s) => send({ type: "settings", settings: s })} />
             </div>
+          ) : collapsed ? (
+            <CollapsedPlayers state={state} onOpen={() => setCollapsed(false)} />
           ) : (
-            <PlayerList state={state} send={send} onKick={(p) => {
+            <PlayerList state={state} send={send} hideAnswers={presenter} onCollapse={() => setCollapsed(true)} onKick={(p) => {
               if (confirm(`Remove ${p.name} from the game?`)) send({ type: "kick", playerId: p.id });
             }} />
           )}
@@ -181,13 +209,12 @@ export function HostControl() {
             {primary && (
               <button className="btn btn-primary btn-lg host-next" disabled={primary.disabled} onClick={doPrimary}>
                 {primary.label} <ArrowRightFilled />
-                <kbd>Space</kbd>
+                {state.phase !== "question" && <kbd>Space</kbd>}
               </button>
             )}
           </>
         )}
       </footer>
-      <SilverBar />
       <ConnectionBanner status={status} />
       {toast.node}
     </div>
@@ -199,7 +226,6 @@ function Centered({ children }: { children: React.ReactNode }) {
     <div className="page phone">
       <header className="phone-header"><Wordmark size="sm" /></header>
       <main className="phone-main"><div className="phone-center">{children}</div></main>
-      <SilverBar />
     </div>
   );
 }
@@ -230,7 +256,7 @@ function primaryAction(s: GameState): { type: string; label: string; disabled?: 
   }
 }
 
-function Stage({ state, game }: { state: GameState; game: ReturnType<typeof useGameSocket> }) {
+function Stage({ state, game, presenter }: { state: GameState; game: ReturnType<typeof useGameSocket>; presenter: boolean }) {
   const send = game.send;
   const remaining = useRemaining(state, game.offset);
   switch (state.phase) {
@@ -263,7 +289,7 @@ function Stage({ state, game }: { state: GameState; game: ReturnType<typeof useG
     case "question":
     case "locked":
     case "reveal":
-      return <QuestionStage state={state} send={send} remaining={remaining} />;
+      return <QuestionStage state={state} send={send} remaining={remaining} presenter={presenter} />;
     case "leaderboard":
       return (
         <div>
@@ -282,11 +308,14 @@ function Stage({ state, game }: { state: GameState; game: ReturnType<typeof useG
   }
 }
 
-function QuestionStage({ state, send, remaining }: { state: GameState; send: (m: Record<string, unknown>) => boolean; remaining: number }) {
+function QuestionStage({ state, send, remaining, presenter }: {
+  state: GameState; send: (m: Record<string, unknown>) => boolean; remaining: number; presenter: boolean;
+}) {
   const q = state.question!;
   const timer = state.timer!;
   const open = state.phase === "question";
   const revealed = state.phase === "reveal";
+  const hideAnswer = presenter && !revealed;
   const total = Math.max(state.activeCount, state.answeredCount);
   const answerText = q.answerText
     ?? (q.correct ?? []).map((i) => `${q.type === "true_false" ? "" : LETTERS[i] + ". "}${q.choices?.[i]}`).join(" / ");
@@ -300,7 +329,10 @@ function QuestionStage({ state, send, remaining }: { state: GameState; send: (m:
         <span className={`phase-pill ${state.phase}`}>{open ? (timer.paused ? "Paused" : "Answering") : revealed ? "Revealed" : "Time's up"}</span>
       </div>
       <h1 className="sq-prompt">{q.prompt}</h1>
-      {q.type !== "poll" && (
+      {q.type !== "poll" && hideAnswer && (
+        <p className="sq-answer hidden-answer"><EyeOffRegular /> Answer hidden until the reveal</p>
+      )}
+      {q.type !== "poll" && !hideAnswer && (
         <p className="sq-answer"><CheckmarkCircleFilled /> Answer: <b>{answerText}</b>
           {q.correctChanged && <span className="chip chip-soft">changed by you</span>}
           {q.type === "free_text" && (q.accepted?.length ?? 0) > 1 && <span className="muted small"> (also accepts {q.accepted!.slice(1).join(", ")})</span>}
@@ -311,13 +343,13 @@ function QuestionStage({ state, send, remaining }: { state: GameState; send: (m:
       <div className="sq-grid">
         <div className="sq-responses card">
           <div className="side-head">
-            <h3>Responses <span className="muted">{state.answeredCount} / {total}</span></h3>
+            <h3>Responses <span className="muted"><Num value={state.answeredCount} /> / {total}</span></h3>
             <Toggle checked={!!state.showResponses || revealed} disabled={revealed}
               onChange={(v) => send({ type: "show_display", show: v })}
               label={<>{state.showResponses || revealed ? <EyeRegular /> : <EyeOffRegular />} On big screen</>} />
           </div>
           <div className="progress"><div style={{ transform: `scaleX(${total ? state.answeredCount / total : 0})` }} /></div>
-          <ResponsesView q={q} breakdown={state.breakdown} revealed={state.graded ?? false} size="md" mark
+          <ResponsesView q={q} breakdown={state.breakdown} revealed={state.graded ?? false} size="md" mark={!hideAnswer}
             onToggle={state.graded ? (key, correct) => send({ type: "override", key, correct }) : undefined} />
           {(q.type === "multiple_choice" || q.type === "true_false") && state.graded && (
             <CorrectEditor q={q} onSet={(indexes) => send({ type: "set_correct", indexes })} />
@@ -355,7 +387,7 @@ function QuestionStage({ state, send, remaining }: { state: GameState; send: (m:
               {!revealed && <button className="btn btn-primary" onClick={() => send({ type: "reveal" })}>Reveal answer</button>}
             </div>
           )}
-          {q.explanation && (
+          {q.explanation && !hideAnswer && (
             <div className="sq-explain">
               <span className="muted small">Shown at reveal</span>
               <p>{q.explanation}</p>
@@ -367,10 +399,36 @@ function QuestionStage({ state, send, remaining }: { state: GameState; send: (m:
   );
 }
 
-function PlayerList({ state, onKick, send }: {
+function CollapsedPlayers({ state, onOpen }: { state: GameState; onOpen: () => void }) {
+  const players = state.players ?? [];
+  const inQ = ["question", "locked", "reveal"].includes(state.phase);
+  return (
+    <button className="card side-collapsed-card" onClick={onOpen} title="Show players">
+      <ChevronLeftRegular />
+      <PeopleRegular className="scc-icon" />
+      <b>{players.length}</b>
+      <span className="muted small">players</span>
+      {inQ && <><b className="scc-answered"><Num value={state.answeredCount} /></b><span className="muted small">answered</span></>}
+    </button>
+  );
+}
+
+/** Small colored letter (or T/F) badge for a choice answer, matching the answer colors used everywhere else. */
+function AnswerBadge({ q, value }: { q: NonNullable<GameState["question"]>; value: number }) {
+  const c = choiceColor(q.type, value);
+  return (
+    <span className="ans-badge" style={{ background: c.bg, color: c.fg }}>
+      {q.type === "true_false" ? (value === 0 ? "T" : "F") : LETTERS[value]}
+    </span>
+  );
+}
+
+function PlayerList({ state, onKick, send, hideAnswers, onCollapse }: {
   state: GameState;
   onKick: (p: PlayerSummary) => void;
   send: (m: Record<string, unknown>) => boolean;
+  hideAnswers: boolean;
+  onCollapse: () => void;
 }) {
   const players = state.players ?? [];
   const bots = players.filter((p) => p.bot).length;
@@ -393,6 +451,7 @@ function PlayerList({ state, onKick, send }: {
     <div className="card side-card players-card">
       <div className="side-head">
         <h3><PeopleRegular /> Players <span className="muted">{players.length}</span></h3>
+        <span className="spacer" />
         {inQ && (
           <div className="seg">
             <button className={filter === "all" ? "on" : ""} onClick={() => setFilter("all")}>All</button>
@@ -401,16 +460,20 @@ function PlayerList({ state, onKick, send }: {
             </button>
           </div>
         )}
+        <button className="btn btn-ghost btn-icon btn-sm" onClick={onCollapse} title="Collapse players" aria-label="Collapse players">
+          <ChevronRightRegular />
+        </button>
       </div>
       {!players.length && <p className="muted center">No one yet. Share the code!</p>}
       <ul className="player-list">
         {shown.map((p) => (
           <Fragment key={p.id}>
-          <li className={`player-row ${p.connected ? "" : "offline"} ${adjusting === p.id ? "adjusting" : ""}`}>
+          <motion.li layout="position" transition={{ type: "spring", stiffness: 500, damping: 40 }}
+            className={`player-row ${p.connected ? "" : "offline"} ${adjusting === p.id ? "adjusting" : ""}`}>
             <span className="pl-avatar">{p.avatar}</span>
             <span className="pl-main">
               <span className="pl-name"><span className="pl-name-text">{p.name}</span>{p.bot && <span className="bot-tag">bot</span>}</span>
-              {inQ && p.answered && <span className="pl-answer" title={describe(p)}>{describe(p)}</span>}
+              {inQ && p.answered && !hideAnswers && <span className="pl-answer" title={describe(p)}>{describe(p)}</span>}
               {!p.connected && <span className="pl-answer"><WifiOffRegular /> offline</span>}
               {!!p.adjust && (
                 <span className={`pl-adjust ${p.adjust < 0 ? "neg" : ""}`}>{p.adjust > 0 ? "+" : ""}{p.adjust.toLocaleString()} from you</span>
@@ -419,11 +482,17 @@ function PlayerList({ state, onKick, send }: {
             {inQ && (
               <span className="pl-status">
                 {graded && p.result ? (
-                  p.result.correct ? <span className="pl-pts right"><CheckmarkCircleFilled /> +{p.result.points}</span>
+                  <span className="pl-answered">
+                  {!hideAnswers && typeof p.answer === "number" && q?.choices && <AnswerBadge q={q} value={p.answer} />}
+                  {p.result.correct ? <span className="pl-pts right"><CheckmarkCircleFilled /> +{p.result.points}</span>
                     : q?.type === "poll" ? <CheckmarkRegular className="pl-ok" />
-                    : <span className="pl-pts wrong"><DismissCircleFilled />{p.result.points < 0 ? ` ${p.result.points}` : ""}</span>
+                    : <span className="pl-pts wrong"><DismissCircleFilled />{p.result.points < 0 ? ` ${p.result.points}` : ""}</span>}
+                  </span>
                 ) : p.answered ? (
-                  <CheckmarkCircleFilled className="pl-ok" title="Answered" />
+                  <span className="pl-answered">
+                    {!hideAnswers && typeof p.answer === "number" && q?.choices && <AnswerBadge q={q} value={p.answer} />}
+                    <CheckmarkCircleFilled className="pl-ok" title="Answered" />
+                  </span>
                 ) : graded ? (
                   <span className="muted small">–</span>
                 ) : (
@@ -433,12 +502,12 @@ function PlayerList({ state, onKick, send }: {
             )}
             <button className="pl-score" title={`Give or take points: ${p.name}`}
               onClick={() => { setAdjusting(adjusting === p.id ? null : p.id); setCustom(""); }}>
-              {(p.score ?? 0).toLocaleString()}
+              <Num value={p.score ?? 0} />
             </button>
             <button className="pl-kick" onClick={() => onKick(p)} title={`Remove ${p.name}`} aria-label={`Remove ${p.name}`}>
               <DismissRegular />
             </button>
-          </li>
+          </motion.li>
           {adjusting === p.id && (
             <li className="adjust-row">
               <span className="muted small">Points for {p.name}</span>

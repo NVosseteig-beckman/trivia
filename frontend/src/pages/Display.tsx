@@ -16,6 +16,7 @@ import { TimerRing } from "../components/Timer";
 import { ResponsesView, ResultsChart } from "../components/Results";
 import { Leaderboard, Podium } from "../components/Leaderboard";
 import { BoardGrid } from "../components/Board";
+import { Num } from "../components/AnimatedNumber";
 
 const W = 1920;
 const H = 1080;
@@ -82,10 +83,22 @@ export function Display() {
       <div className="display-stage" style={{ width: W, height: H, transform: `translate(-50%, -50%) scale(${scale})` }}>
         <AnimatePresence mode="wait">
           <motion.div key={state ? `${state.phase}-${state.phase === "board" ? "" : state.qIndex}` : status}
-            className="display-scene" initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }}
+            className={`display-scene ${state?.showJoin && state.phase !== "lobby" ? "with-join" : ""}`} initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
             {body}
           </motion.div>
+        </AnimatePresence>
+        <AnimatePresence>
+          {state && state.showJoin && state.phase !== "lobby" && (
+            <motion.div className="d-join-card" initial={{ opacity: 0, scale: 0.8, y: 20 }} animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.8, y: 20 }} transition={{ type: "spring", stiffness: 300, damping: 24 }}>
+              <QRCodeSVG value={joinUrl(state.code)} size={230} marginSize={1} />
+              <div className="d-join-text">
+                <span>Join at <b>{prettyHost()}</b></span>
+                <span className="d-join-code">{state.code}</span>
+              </div>
+            </motion.div>
+          )}
         </AnimatePresence>
         <SilverBar>
           <Wordmark size="sm" />
@@ -295,7 +308,7 @@ function QuestionScene({ state, remaining }: { state: GameState; remaining: numb
           <span />
         )}
         <div className="d-answered">
-          <div className="d-answered-num"><b>{state.answeredCount}</b><span>/{total}</span></div>
+          <div className="d-answered-num"><b><Num value={state.answeredCount} /></b><span>/{total}</span></div>
           <span>answered</span>
         </div>
       </div>

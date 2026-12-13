@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { AddRegular, ArrowLeftRegular, BoardRegular, EditRegular, ListRegular, PlayFilled, HistoryRegular } from "@fluentui/react-icons";
-import { SilverBar, Wordmark } from "../components/Brand";
+import { Wordmark } from "../components/Brand";
 import { SettingsForm, Toggle } from "../components/Controls";
 import { cleanSetForPlay, DEFAULT_SETTINGS, setProblems, TYPE_INFO } from "../lib/meta";
 import { store } from "../lib/storage";
@@ -144,7 +144,6 @@ export function HostSetup() {
           </button>
         </aside>
       </main>
-      <SilverBar />
     </div>
   );
 }

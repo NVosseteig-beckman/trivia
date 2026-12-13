@@ -89,7 +89,7 @@ with sync_playwright() as pw:
             host.get_by_text("On big screen").click()
             display.wait_for_timeout(700)
             shot(display, "09-display-live-responses")
-        host.keyboard.press("Space")  # end now
+        host.get_by_role("button", name=re.compile("End question now")).click()  # Space no longer ends a question
         phones[0].locator(".result").wait_for()
         display.wait_for_timeout(1200)
         if r == 0:
@@ -98,7 +98,7 @@ with sync_playwright() as pw:
             shot(phones[1], "11-phone-result-b")
             shot(host, "12-host-reveal")
         host.keyboard.press("Space")
-        host.wait_for_timeout(500)
+        host.wait_for_timeout(1000)  # let the host stage transition finish
         if host.locator(".lb-row").count() and not board:
             shot(display, f"13-display-leaderboard-{r}")
             shot(phones[0], "14-phone-standing")

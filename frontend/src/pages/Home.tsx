@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowRightFilled, DesktopRegular, EditRegular } from "@fluentui/react-icons";
-import { SilverBar, Wordmark } from "../components/Brand";
+import { Wordmark } from "../components/Brand";
 import { CodeInput } from "./Play";
 
 export function Home() {
@@ -43,7 +43,6 @@ export function Home() {
           <Link to="/designer" className="btn btn-ghost"><EditRegular /> Question designer</Link>
         </nav>
       </main>
-      <SilverBar />
     </div>
   );
 }

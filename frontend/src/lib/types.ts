@@ -49,6 +49,7 @@ export interface Settings {
   allAnsweredSeconds: number;
   leaderboardEvery: number;
   showQuestionOnPhones: boolean;
+  showJoinOnDisplay: boolean;
   allowLateJoin: boolean;
   maxPlayers: number;
   boardPicker: "host" | "player";
@@ -152,6 +153,7 @@ export interface GameState {
   activeCount: number;
   answeredCount: number;
   showQuestionOnPhones: boolean;
+  showJoin?: boolean;
   timer?: TimerView;
   question?: LiveQuestion;
   format?: SetFormat;

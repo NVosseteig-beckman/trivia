@@ -6,7 +6,7 @@ import {
   CheckmarkCircleFilled, CircleRegular, WarningRegular, LibraryRegular, GlobeRegular, SearchRegular, CheckboxCheckedRegular,
   CheckboxUncheckedRegular,
 } from "@fluentui/react-icons";
-import { SilverBar, Wordmark } from "../components/Brand";
+import { Wordmark } from "../components/Brand";
 import { NumberInput, OverridesForm, SettingsForm, useToast } from "../components/Controls";
 import { BoardGrid } from "../components/Board";
 import {
@@ -140,7 +140,6 @@ export function Designer() {
           </section>
         </main>
       )}
-      <SilverBar />
       {toast.node}
     </div>
   );

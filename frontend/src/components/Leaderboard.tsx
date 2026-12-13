@@ -2,6 +2,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { ArrowUpFilled, ArrowDownFilled } from "@fluentui/react-icons";
 import type { LeaderRow } from "../lib/types";
 import { ordinal } from "../lib/meta";
+import { Num } from "./AnimatedNumber";
 
 export function Leaderboard({ rows, limit = 10, showDelta = true, highlight }: {
   rows: LeaderRow[];
@@ -34,7 +35,7 @@ export function Leaderboard({ rows, limit = 10, showDelta = true, highlight }: {
               {showDelta && r.delta !== 0 && <span className={`lb-delta ${r.delta < 0 ? "neg" : ""}`}>{r.delta > 0 ? "+" : ""}{r.delta}</span>}
               <span className="lb-score">
                 <span className="lb-scorebar" style={{ transform: `scaleX(${Math.max(0, r.score) / best})` }} />
-                <b>{r.score.toLocaleString()}</b>
+                <b><Num value={r.score} duration={900} /></b>
               </span>
             </motion.li>
           );
@@ -57,7 +58,7 @@ export function Podium({ rows }: { rows: LeaderRow[] }) {
             transition={{ type: "spring", stiffness: 120, damping: 14, delay: [1.2, 2.2, 0.4][i] }}>
             <div className="podium-avatar">{r.avatar}</div>
             <div className="podium-name">{r.name}</div>
-            <div className="podium-score">{r.score.toLocaleString()}</div>
+            <div className="podium-score"><Num value={r.score} fromZero duration={1400} /></div>
             <div className="podium-block"><span>{ordinal(r.rank)}</span></div>
           </motion.div>
         );

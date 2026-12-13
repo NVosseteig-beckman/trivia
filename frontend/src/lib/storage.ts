@@ -33,6 +33,8 @@ export const store = {
   setLastGame: (code: string) => set("lastHostGame", { code, at: Date.now() }),
   hostPrefs: () => get<Record<string, unknown>>("hostPrefs", {}),
   setHostPrefs: (p: Record<string, unknown>) => set("hostPrefs", p),
+  presenter: () => get<boolean>("presenter", false),
+  setPresenter: (v: boolean) => set("presenter", v),
   muted: () => get<boolean>("muted", false),
   setMuted: (m: boolean) => set("muted", m),
 

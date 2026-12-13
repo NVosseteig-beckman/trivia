@@ -54,6 +54,7 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "shuffleChoices": False,       # shuffle multiple choice options
     "closestWins": False,          # numeric: the closest guess also counts as correct (even outside the tolerance)
     "showResponsesOnDisplay": False,  # live response breakdown on the projector during questions
+    "showJoinOnDisplay": False,    # keep the join QR code and game code on the projector during the game
     "autoReveal": True,            # reveal the answer as soon as time is up
     "allAnsweredSeconds": 10,      # when everyone has answered, cut the timer to this (-1 off, 0 end now)
     "leaderboardEvery": 1,         # leaderboard after every N questions (0 = only at the end)
@@ -925,6 +926,7 @@ class Room:
             "activeCount": len(self.active_players()),
             "answeredCount": answered,
             "showQuestionOnPhones": self.settings["showQuestionOnPhones"],
+            "showJoin": self.settings["showJoinOnDisplay"],
         }
         if in_question:
             base["timer"] = self._timer_view()

@@ -1,6 +1,7 @@
 import { CheckmarkCircleFilled, DismissCircleFilled, CheckmarkFilled, DismissFilled } from "@fluentui/react-icons";
 import { choiceColor, fmtNumber, LETTERS } from "../lib/meta";
 import type { Breakdown, LiveQuestion } from "../lib/types";
+import { Num } from "./AnimatedNumber";
 
 function pct(n: number, total: number) {
   return total > 0 ? Math.round((n / total) * 100) : 0;
@@ -36,8 +37,8 @@ export function ChoiceGrid({ q, breakdown, revealed, size = "lg", mark }: {
             <span className="choice-text">{text}</span>
             {counts && (
               <span className="choice-count">
-                <b>{share}%</b>
-                <small>{counts[i]}</small>
+                <b><Num value={share} format={(n) => `${n}%`} /></b>
+                <small><Num value={counts[i]} /></small>
               </span>
             )}
             {(showCorrect || (mark && q.type !== "poll")) && isRight && <CheckmarkCircleFilled className="choice-check" />}
@@ -71,8 +72,8 @@ export function ResultsChart({ q, breakdown }: { q: LiveQuestion; breakdown?: Br
             <div key={i} className={`rc-col ${right ? "right" : ""} ${!poll && !right ? "dim" : ""}`}
               title={`${LETTERS[i]}. ${text}: ${counts[i]} of ${total} (${pct(counts[i], total)}%)`}>
               <div className="rc-value">
-                <b>{pct(counts[i], total)}%</b>
-                <small>{counts[i]} {counts[i] === 1 ? "vote" : "votes"}</small>
+                <b><Num value={pct(counts[i], total)} fromZero duration={1100} format={(n) => `${n}%`} /></b>
+                <small><Num value={counts[i]} fromZero duration={1100} /> {counts[i] === 1 ? "vote" : "votes"}</small>
               </div>
               <div className="rc-bar" style={{ ["--c" as string]: color.bg, ["--h" as string]: counts[i] / max, ["--d" as string]: `${i * 90}ms` }} />
             </div>
@@ -113,7 +114,7 @@ export function FreeTextGroups({ breakdown, revealed, onToggle, limit = 24 }: {
         <div key={g.key} className={`ft-group ${revealed ? (g.correct ? "right" : "wrong") : ""}`}
           style={{ ["--w" as string]: `${(g.count / max) * 100}%` }}>
           <span className="ft-text">{g.text}</span>
-          <span className="ft-count">{g.count}</span>
+          <span className="ft-count"><Num value={g.count} /></span>
           {revealed && !onToggle && (g.correct ? <CheckmarkCircleFilled className="ft-mark" /> : <DismissCircleFilled className="ft-mark" />)}
           {onToggle && revealed && (
             <span className="ft-toggle" role="group" aria-label="Mark answer">

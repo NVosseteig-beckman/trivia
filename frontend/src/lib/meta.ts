@@ -132,6 +132,7 @@ export const SETTINGS: SettingDef[] = [
   { key: "shuffleChoices", label: "Shuffle answer choices", kind: "bool", group: "Players", perQuestion: true },
   { key: "showQuestionOnPhones", label: "Show the question on phones", kind: "bool", group: "Players" },
   { key: "allowLateJoin", label: "Allow joining mid-game", kind: "bool", group: "Players" },
+  { key: "showJoinOnDisplay", label: "Keep the join QR code on the big screen", help: "For late joiners; also a quick toggle on the host screen", kind: "bool", group: "Big screen" },
   { key: "showResponsesOnDisplay", label: "Always show live responses on the big screen", help: "Off: you can still show them per question", kind: "bool", group: "Big screen" },
   {
     key: "leaderboardEvery", label: "Show the leaderboard", kind: "select", group: "Big screen",
@@ -156,6 +157,7 @@ export const DEFAULT_SETTINGS: Settings = {
   leaderboardEvery: 1,
   showQuestionOnPhones: true,
   allowLateJoin: true,
+  showJoinOnDisplay: false,
   maxPlayers: 250,
   boardPicker: "host",
   wrongPenalty: false,
