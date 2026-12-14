@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { AddRegular, ArrowLeftRegular, BoardRegular, EditRegular, ListRegular, PlayFilled, HistoryRegular, TrophyRegular, SettingsRegular } from "@fluentui/react-icons";
+import { AddRegular, ArrowLeftRegular, BoardRegular, DocumentTextRegular, EditRegular, ListRegular, PlayFilled, HistoryRegular, TrophyRegular, SettingsRegular } from "@fluentui/react-icons";
 import { Wordmark } from "../components/Brand";
+import { AnswerKey } from "../components/AnswerKey";
 import { SettingsForm, Toggle } from "../components/Controls";
 import { cleanSetForPlay, DEFAULT_SETTINGS, setProblems, TYPE_INFO } from "../lib/meta";
 import { store } from "../lib/storage";
@@ -60,6 +61,7 @@ export function HostSetup() {
   const mine = useMemo(() => store.sets(), []);
   const all = useMemo(() => [...mine, ...(builtin ?? [])], [mine, builtin]);
   const [selectedId, setSelectedId] = useState<string | null>(params.get("set"));
+  const [showKey, setShowKey] = useState(false);
   const selected = all.find((s) => s.id === selectedId) ?? (builtin ? builtin[0] : undefined);
   const [settings, setSettings] = useState<Settings>({ ...DEFAULT_SETTINGS, ...rememberedPrefs() });
   // A phone can't drive the projector in a second window: it gets instructions in the game instead.
@@ -141,8 +143,10 @@ export function HostSetup() {
             <p className="muted small">
               <b>{selected.title}</b> · {selected.questions.length} questions ·{" "}
               {selected.format === "board" ? "category board: tiles are picked one at a time" : "played in order"}
+              {" · "}<button type="button" className="link-btn" onClick={() => setShowKey(true)}><DocumentTextRegular /> Answer key</button>
             </p>
           )}
+          {showKey && selected && <AnswerKey set={selected} onClose={() => setShowKey(false)} />}
           <SettingsForm value={settings} onChange={setSettings} format={selected?.format ?? "sequence"} />
           {handheld ? (
             <p className="muted small">You're on a phone, so it'll be your remote control. Once the lobby is open we'll show

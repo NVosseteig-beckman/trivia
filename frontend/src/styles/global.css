@@ -97,7 +97,6 @@ svg { flex-shrink: 0; }
 .wordmark-lg { font-size: 2.2rem; }
 .wordmark-xl { font-size: 3.2rem; }
 .wordmark-red { color: var(--bc-red); }
-.atom-mark { color: var(--ink); }
 
 
 /* The silver accent bar along the bottom of the projector display (as on BCLS instruments). */
@@ -227,7 +226,6 @@ select { cursor: pointer; }
 /* ------------------------------------------------------------------ home */
 .home { background: radial-gradient(1200px 600px at 50% -10%, #fff 0%, var(--bg) 60%); }
 .home-main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 32px 18px; }
-.home-tag { color: var(--ink-2); font-weight: 600; margin-top: -8px; }
 .join-card { width: min(420px, 100%); padding: 26px; display: flex; flex-direction: column; gap: 16px; }
 .home-links { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 
@@ -1131,7 +1129,7 @@ button.q-pill { border: none; font: inherit; cursor: pointer; }
   .topbar .tb-label, .host .topbar .opt-label { display: none; }
   .topbar > .btn { padding: 0 10px; flex-shrink: 0; }
   .host .topbar .code-chip { font-size: 1rem; padding: 3px 8px; }
-  .host .topbar .wordmark > span { display: none; }
+  .host .topbar .wordmark { display: none; }
   /* setup */
   .setup-main { padding: 12px 12px 96px; gap: 16px; }
   .set-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
@@ -1294,3 +1292,7 @@ button.q-pill { border: none; font: inherit; cursor: pointer; }
 @media (max-width: 1100px) {
   .host-foot > .btn { flex: 1 1 auto; }
 }
+/* host setup: the plain-text answer key */
+.link-btn { border: none; background: none; padding: 0; font: inherit; color: var(--hi700); font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 3px; vertical-align: bottom; }
+.link-btn:hover { text-decoration: underline; }
+.answer-key-text { margin: 0; display: block; white-space: pre-wrap; overflow-wrap: anywhere; font-family: inherit; font-size: .9rem; line-height: 1.55; color: var(--ink); }

@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowRightFilled, DesktopRegular, EditRegular } from "@fluentui/react-icons";
-import { Wordmark } from "../components/Brand";
 import { CodeInput } from "./Play";
 
 export function Home() {
@@ -28,8 +27,6 @@ export function Home() {
   return (
     <div className="page home">
       <main className="home-main">
-        <Wordmark size="xl" />
-        <p className="home-tag">Live trivia for curious minds</p>
         <form className="card join-card" onSubmit={(e) => { e.preventDefault(); void go(); }}>
           <label className="field-label center" htmlFor="code">Game code</label>
           <CodeInput id="code" value={code} onChange={(c) => { setCode(c); setError(""); if (c.length === 4) void go(c); }} autoFocus />
