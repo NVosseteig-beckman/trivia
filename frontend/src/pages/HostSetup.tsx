@@ -6,6 +6,7 @@ import { SettingsForm, Toggle } from "../components/Controls";
 import { cleanSetForPlay, DEFAULT_SETTINGS, setProblems, TYPE_INFO } from "../lib/meta";
 import { store } from "../lib/storage";
 import { isHandheld } from "../lib/device";
+import { setLook } from "../lib/theme";
 import type { QuestionSet, Settings } from "../lib/types";
 
 export function useBuiltinSets() {
@@ -78,6 +79,9 @@ export function HostSetup() {
     if (selected) setSettings({ ...DEFAULT_SETTINGS, ...rememberedPrefs(), ...(selected.settings ?? {}) });
   }, [selected?.id]);
 
+  // The holiday switches preview right here, before the game exists.
+  useEffect(() => setLook({ holiday: settings.holidayTheme, snow: settings.snowfall }), [settings.holidayTheme, settings.snowfall]);
+
   const problems = selected ? setProblems(selected) : [];
 
   const create = async () => {
@@ -131,6 +135,7 @@ export function HostSetup() {
           </div>
         </section>
         <aside className="setup-side card" id="game-options">
+          <div className="setup-side-scroll">
           <h2>2. Game options</h2>
           {selected && (
             <p className="muted small">
@@ -148,12 +153,13 @@ export function HostSetup() {
           )}
           {problems.length > 0 && <p className="form-error">This set needs fixing first: {problems[0]}</p>}
           {err && <p className="form-error">{err}</p>}
-          <button className="btn btn-primary btn-xl" disabled={!selected || busy || problems.length > 0} onClick={create}>
+          </div>
+          <button className="btn btn-primary btn-xl setup-side-go" disabled={!selected || busy || problems.length > 0} onClick={create}>
             <PlayFilled /> Open the lobby
           </button>
         </aside>
       </main>
-      <div className="setup-go narrow-only">
+      <div className="setup-go">
         <div className="setup-go-text">
           <span className="muted small">Ready to play</span>
           <b>{selected?.title ?? "Pick a set"}</b>
@@ -163,7 +169,7 @@ export function HostSetup() {
           <SettingsRegular />
         </a>
         <button className="btn btn-primary btn-lg" disabled={!selected || busy || problems.length > 0} onClick={create}>
-          <PlayFilled /> Open lobby
+          <PlayFilled /> <span className="setup-go-label">Open lobby</span>
         </button>
       </div>
     </div>
@@ -171,7 +177,7 @@ export function HostSetup() {
 }
 
 /** Remember the host's room-level preferences, but not scoring/timing values, which sets may define themselves. */
-const REMEMBERED: (keyof Settings)[] = ["showResponsesOnDisplay", "showQuestionOnPhones", "allowLateJoin", "autoReveal"];
+const REMEMBERED: (keyof Settings)[] = ["showResponsesOnDisplay", "showQuestionOnPhones", "allowLateJoin", "autoReveal", "holidayTheme", "snowfall"];
 /** Saved host preferences, limited to the ones we still remember (older saves may hold options whose default changed). */
 const rememberedPrefs = () => Object.fromEntries(Object.entries(store.hostPrefs()).filter(([k]) => (REMEMBERED as string[]).includes(k))) as Partial<Settings>;
 function splitPrefs(s: Settings) {

@@ -2,11 +2,11 @@ import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } fr
 import { useParams } from "react-router-dom";
 import { QRCodeSVG } from "qrcode.react";
 import { motion, AnimatePresence } from "motion/react";
-import confetti from "canvas-confetti";
 import {
   FullScreenMaximizeRegular, KeyboardRegular, NumberSymbolRegular, PeopleRegular, Speaker2Regular, SpeakerMuteRegular,
   LightbulbFilamentRegular, CheckmarkCircleFilled, PauseFilled,
 } from "@fluentui/react-icons";
+import { setLook } from "../lib/theme";
 import { useGameSocket, useRemaining } from "../lib/socket";
 import { fmtNumber, joinUrl, LETTERS, prettyHost } from "../lib/meta";
 import { sfx } from "../lib/sound";
@@ -15,6 +15,8 @@ import { SilverBar, Wordmark } from "../components/Brand";
 import { TimerRing } from "../components/Timer";
 import { ResponsesView, ResultsChart } from "../components/Results";
 import { Leaderboard, Podium } from "../components/Leaderboard";
+import { celebrate, WinterScene } from "../components/WinterScene";
+import { ScoreChart } from "../components/ScoreChart";
 import { BoardGrid } from "../components/Board";
 import { Num } from "../components/AnimatedNumber";
 
@@ -43,6 +45,8 @@ export function Display() {
   const code = raw.toUpperCase();
   const game = useGameSocket(code, "display");
   const { state, status } = game;
+  // Each game's host decides whether its screens get the holiday look and the falling snow.
+  useEffect(() => setLook(state?.look), [state?.look?.holiday, state?.look?.snow]);
   const scale = useStageScale();
   const remaining = useRemaining(state, game.offset);
   const muted = useSyncExternalStore(sfx.subscribe, sfx.isMuted);
@@ -321,6 +325,11 @@ function QuestionScene({ state, remaining }: { state: GameState; remaining: numb
             </div>
           )
         )}
+        {revealed && state.fastest && (
+          <motion.p className="d-fastest" initial={{ y: 16, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.9 }}>
+            <span>{state.fastest.avatar}</span> <b>{state.fastest.name}</b> was fastest and picks the next tile
+          </motion.p>
+        )}
         {revealed && q.type === "numeric" && q.closest && (
           <p className="d-closest">Closest guess: <b>{q.closest.names.join(", ")}</b>{q.closest.count > q.closest.names.length ? ` +${q.closest.count - q.closest.names.length}` : ""} with {fmtNumber(q.closest.value)}</p>
         )}
@@ -355,17 +364,24 @@ function QuestionScene({ state, remaining }: { state: GameState; remaining: numb
 function FinalScene({ state }: { state: GameState }) {
   const rows = state.leaderboard ?? [];
   useEffect(() => {
-    const colors = ["#BC7CF1", "#4E86F1", "#0ED9F1", "#12F170", "#EBF15C", "#F76D4C"]; // the BCLS "rainbow"
     const end = Date.now() + 4500;
     const t0 = window.setTimeout(function frame() {
-      confetti({ particleCount: 6, angle: 60, spread: 70, origin: { x: 0, y: 0.7 }, colors });
-      confetti({ particleCount: 6, angle: 120, spread: 70, origin: { x: 1, y: 0.7 }, colors });
+      celebrate({ particleCount: 6, angle: 60, spread: 70, origin: { x: 0, y: 0.7 } });
+      celebrate({ particleCount: 6, angle: 120, spread: 70, origin: { x: 1, y: 0.7 } });
       if (Date.now() < end) window.setTimeout(frame, 40);
     }, 2400);
     return () => window.clearTimeout(t0);
   }, []);
+  if (state.scoreChart && state.scoreHistory?.labels.length)
+    return (
+      <motion.div className="d-final d-final-chart" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+        <h1 className="d-title">How the game unfolded</h1>
+        <ScoreChart history={state.scoreHistory} size="lg" interactive={false} />
+      </motion.div>
+    );
   return (
     <div className="d-final">
+      <WinterScene />
       <h1 className="d-title rainbow-text">And the winners are…</h1>
       <Podium rows={rows} />
       {rows.length > 3 && (

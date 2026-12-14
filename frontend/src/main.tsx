@@ -3,6 +3,9 @@ import { createRoot } from "react-dom/client";
 import { BrowserRouter, Route, Routes, Navigate, useParams } from "react-router-dom";
 import "@fontsource-variable/montserrat";
 import "./styles/global.css";
+import "./styles/seasonal.css";
+import { initTheme } from "./lib/theme";
+import { store } from "./lib/storage";
 import { Home } from "./pages/Home";
 import { Play } from "./pages/Play";
 import { HostSetup } from "./pages/HostSetup";
@@ -16,6 +19,7 @@ function CodeRoute() {
   return /^[A-Za-z]{4}$/.test(code) ? <Play code={code.toUpperCase()} /> : <Navigate to="/" replace />;
 }
 
+initTheme((() => { const p = store.hostPrefs() as { holidayTheme?: boolean; snowfall?: boolean }; return { holiday: p.holidayTheme ?? true, snow: p.snowfall ?? true }; })());
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <BrowserRouter>

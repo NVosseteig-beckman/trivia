@@ -5,6 +5,7 @@ import {
   DismissRegular, ListRegular, PlayFilled, ReOrderDotsVerticalRegular, ArrowUpRegular, ArrowDownRegular,
   CheckmarkCircleFilled, CircleRegular, WarningRegular, LibraryRegular, GlobeRegular, SearchRegular, CheckboxCheckedRegular,
   CheckboxUncheckedRegular,
+  LightbulbRegular,
 } from "@fluentui/react-icons";
 import { Wordmark } from "../components/Brand";
 import { NumberInput, OverridesForm, SettingsForm, useToast } from "../components/Controls";
@@ -186,7 +187,7 @@ function QuestionPreview({ q }: { q: Question }) {
       {q.type === "true_false" && <p className="qp-answer">{q.correct?.[0] === 0 ? "True" : "False"}</p>}
       {q.type === "free_text" && <p className="qp-answer">{q.accepted?.join(" · ")}</p>}
       {q.type === "numeric" && <p className="qp-answer">{q.answer}{q.unit ? ` ${q.unit}` : ""}{q.tolerance ? ` (± ${q.tolerance})` : ""}</p>}
-      {q.explanation && <p className="muted small">💡 {q.explanation}</p>}
+      {q.explanation && <p className="muted small designer-explain"><LightbulbRegular /> {q.explanation}</p>}
     </div>
   );
 }

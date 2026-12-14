@@ -106,7 +106,9 @@ export interface SettingDef {
   max?: number;
   step?: number;
   unit?: string;
-  group: "Timing" | "Scoring" | "Big screen" | "Players" | "Board";
+  group: "Timing" | "Scoring" | "Big screen" | "Players" | "Board" | "Holiday look";
+  /** Only shown while the seasonal (winter) theme is available. */
+  seasonal?: boolean;
   /** Can be overridden per question in the designer. */
   perQuestion?: boolean;
   formats?: ("sequence" | "board")[];
@@ -147,6 +149,8 @@ export const SETTINGS: SettingDef[] = [
     key: "boardPicker", label: "Who picks the next tile", kind: "select", group: "Board", formats: ["board"],
     options: [["host", "The host"], ["player", "Fastest correct player (on their phone)"]],
   },
+  { key: "holidayTheme", label: "Holiday theme", help: "Winter colors and decorations on every screen", kind: "bool", group: "Holiday look", seasonal: true },
+  { key: "snowfall", label: "Falling snowflakes", help: "Turn off to keep the theme without the animation", kind: "bool", group: "Holiday look", seasonal: true },
 ];
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -167,6 +171,8 @@ export const DEFAULT_SETTINGS: Settings = {
   boardPicker: "host",
   autoAdvanceSeconds: 7,
   wrongPenalty: false,
+  holidayTheme: true,
+  snowfall: true,
 };
 
 export function ordinal(n: number) {

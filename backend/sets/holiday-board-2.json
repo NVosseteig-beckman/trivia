@@ -1,7 +1,7 @@
 {
   "id": "holiday-board-2",
   "title": "Holiday Category Board II",
-  "description": "Round two! Six new categories, five questions each, harder and worth more down each column.",
+  "description": "Round two! Same six categories, all-new questions, five each, harder and worth more down each column.",
   "format": "board",
   "order": 1.2,
   "settings": {
@@ -12,283 +12,6 @@
   "questions": [
     {
       "id": "hb2-001",
-      "type": "multiple_choice",
-      "prompt": "In 'It's a Wonderful Life' (1946), what happens every time a bell rings?",
-      "choices": [
-        "An angel gets his wings",
-        "A wish comes true",
-        "Santa takes off",
-        "Someone falls in love"
-      ],
-      "correct": [
-        0
-      ],
-      "explanation": "Clarence, Angel Second Class, finally earns his wings at the end of the film.",
-      "category": "Holiday Movies",
-      "difficulty": "easy",
-      "points": 100
-    },
-    {
-      "id": "hb2-002",
-      "type": "multiple_choice",
-      "prompt": "In 'A Christmas Story' (1983), what does Ralphie want for Christmas?",
-      "choices": [
-        "A toy train set",
-        "A Red Ryder BB gun",
-        "A sled",
-        "A cowboy hat"
-      ],
-      "correct": [
-        1
-      ],
-      "explanation": "Every adult he asks gives him the same warning: 'You'll shoot your eye out!'",
-      "category": "Holiday Movies",
-      "difficulty": "easy",
-      "points": 200
-    },
-    {
-      "id": "hb2-003",
-      "type": "multiple_choice",
-      "prompt": "In 'Die Hard' (1988), the Christmas Eve party takes place in which Los Angeles skyscraper?",
-      "choices": [
-        "Gruber Tower",
-        "Takagi Center",
-        "Klaxon Building",
-        "Nakatomi Plaza"
-      ],
-      "correct": [
-        3
-      ],
-      "explanation": "The exterior shots used Fox Plaza in Century City, then the new headquarters of 20th Century Fox.",
-      "category": "Holiday Movies",
-      "difficulty": "medium",
-      "points": 300
-    },
-    {
-      "id": "hb2-004",
-      "type": "multiple_choice",
-      "prompt": "Who plays Ebenezer Scrooge opposite the Muppets in 'The Muppet Christmas Carol' (1992)?",
-      "choices": [
-        "Patrick Stewart",
-        "Bill Murray",
-        "Michael Caine",
-        "Jim Carrey"
-      ],
-      "correct": [
-        2
-      ],
-      "explanation": "Gonzo narrates as Charles Dickens, with Rizzo the Rat as his sidekick.",
-      "category": "Holiday Movies",
-      "difficulty": "medium",
-      "points": 400
-    },
-    {
-      "id": "hb2-005",
-      "type": "multiple_choice",
-      "prompt": "Who wrote and illustrated 'The Polar Express', the picture book behind the 2004 film?",
-      "choices": [
-        "Chris Van Allsburg",
-        "Maurice Sendak",
-        "Raymond Briggs",
-        "Dr. Seuss"
-      ],
-      "correct": [
-        0
-      ],
-      "explanation": "The book won the 1986 Caldecott Medal. Van Allsburg also wrote 'Jumanji'.",
-      "category": "Holiday Movies",
-      "difficulty": "hard",
-      "points": 500
-    },
-    {
-      "id": "hb2-006",
-      "type": "multiple_choice",
-      "prompt": "Why does spreading salt on icy roads help melt the ice?",
-      "choices": [
-        "It warms up the road surface",
-        "It absorbs sunlight",
-        "It lowers the freezing point of water",
-        "It makes ice slide off"
-      ],
-      "correct": [
-        2
-      ],
-      "explanation": "Dissolved ions get in the way of water molecules locking into ice. Rock salt loses most of its punch in very cold weather.",
-      "category": "Winter Science",
-      "difficulty": "easy",
-      "points": 100
-    },
-    {
-      "id": "hb2-007",
-      "type": "true_false",
-      "prompt": "Ice is denser than liquid water.",
-      "correct": [
-        1
-      ],
-      "explanation": "Ice floats because it's less dense. Liquid water is densest at about 4 °C, which is why lakes freeze from the top down.",
-      "category": "Winter Science",
-      "difficulty": "easy",
-      "points": 200
-    },
-    {
-      "id": "hb2-008",
-      "type": "multiple_choice",
-      "prompt": "What is the main cause of Earth's seasons?",
-      "choices": [
-        "The tilt of Earth's axis",
-        "Earth's changing distance from the Sun",
-        "The Moon's orbit",
-        "Ocean currents"
-      ],
-      "correct": [
-        0
-      ],
-      "explanation": "The axis is tilted about 23.4°. Northern winter actually happens when Earth is near its closest point to the Sun, in early January.",
-      "category": "Winter Science",
-      "difficulty": "medium",
-      "points": 300
-    },
-    {
-      "id": "hb2-009",
-      "type": "multiple_choice",
-      "prompt": "Researchers found that the reflective layer at the back of reindeer eyes changes colour with the seasons. What colour does it turn in winter?",
-      "choices": [
-        "Red",
-        "Green",
-        "Silver",
-        "Blue"
-      ],
-      "correct": [
-        3
-      ],
-      "explanation": "It's golden in summer. The winter blue scatters more light, helping reindeer see in the long Arctic twilight.",
-      "category": "Winter Science",
-      "difficulty": "medium",
-      "points": 400
-    },
-    {
-      "id": "hb2-010",
-      "type": "multiple_choice",
-      "prompt": "Which compound is commonly used to seed clouds because its crystal structure closely resembles ice?",
-      "choices": [
-        "Calcium carbonate",
-        "Silver iodide",
-        "Copper sulfate",
-        "Sodium bicarbonate"
-      ],
-      "correct": [
-        1
-      ],
-      "explanation": "Its particles act as templates for ice crystals to form on. Dry ice is also used, by chilling the air directly.",
-      "category": "Winter Science",
-      "difficulty": "hard",
-      "points": 500
-    },
-    {
-      "id": "hb2-011",
-      "type": "multiple_choice",
-      "prompt": "Classic red-and-white candy canes are traditionally flavoured with what?",
-      "choices": [
-        "Peppermint",
-        "Cinnamon",
-        "Cherry",
-        "Spearmint"
-      ],
-      "correct": [
-        0
-      ],
-      "explanation": "Peppermint's cool feeling comes from menthol, which triggers the same nerve receptor (TRPM8) that senses cold.",
-      "category": "Festive Food & Drink",
-      "difficulty": "easy",
-      "points": 100
-    },
-    {
-      "id": "hb2-012",
-      "type": "multiple_choice",
-      "prompt": "Latkes, a favourite Hanukkah food, are fried pancakes usually made from what?",
-      "choices": [
-        "Rice",
-        "Apples",
-        "Potatoes",
-        "Corn"
-      ],
-      "correct": [
-        2
-      ],
-      "explanation": "Foods fried in oil, like latkes and jelly doughnuts (sufganiyot), recall the oil in the Hanukkah story.",
-      "category": "Festive Food & Drink",
-      "difficulty": "easy",
-      "points": 200
-    },
-    {
-      "id": "hb2-013",
-      "type": "multiple_choice",
-      "prompt": "Stollen, a fruit bread dusted with powdered sugar, comes from which country?",
-      "choices": [
-        "Germany",
-        "Italy",
-        "France",
-        "Denmark"
-      ],
-      "correct": [
-        0
-      ],
-      "explanation": "Dresden is especially famous for it: its Christmas market, the Striezelmarkt, is named after the loaf.",
-      "category": "Festive Food & Drink",
-      "difficulty": "medium",
-      "points": 300
-    },
-    {
-      "id": "hb2-014",
-      "type": "free_text",
-      "prompt": "Which tall, domed Italian sweet bread with candied fruit is a Christmas staple from Milan?",
-      "accepted": [
-        "Panettone",
-        "Panetone",
-        "Panatone",
-        "Panettoni"
-      ],
-      "explanation": "It's leavened with a natural starter and cooled hanging upside down so the dome doesn't collapse.",
-      "category": "Festive Food & Drink",
-      "difficulty": "medium",
-      "points": 400
-    },
-    {
-      "id": "hb2-015",
-      "type": "multiple_choice",
-      "prompt": "Which compound gives cinnamon its characteristic flavour and smell?",
-      "choices": [
-        "Vanillin",
-        "Eugenol",
-        "Capsaicin",
-        "Cinnamaldehyde"
-      ],
-      "correct": [
-        3
-      ],
-      "explanation": "Eugenol is the main aroma of cloves, vanillin of vanilla and capsaicin is the heat in chili peppers.",
-      "category": "Festive Food & Drink",
-      "difficulty": "hard",
-      "points": 500
-    },
-    {
-      "id": "hb2-016",
-      "type": "free_text",
-      "prompt": "What is the name of the four-sided spinning top played with at Hanukkah?",
-      "accepted": [
-        "Dreidel",
-        "Dreidl",
-        "Draydel",
-        "Dreydel",
-        "Sevivon"
-      ],
-      "explanation": "Its four Hebrew letters stand for 'A great miracle happened there'. In Israel the last letter changes to mean 'here'.",
-      "category": "Traditions Around the World",
-      "difficulty": "easy",
-      "points": 100
-    },
-    {
-      "id": "hb2-017",
       "type": "multiple_choice",
       "prompt": "Diwali, celebrated by Hindus, Sikhs and Jains, is widely known as the festival of what?",
       "choices": [
@@ -301,24 +24,40 @@
         3
       ],
       "explanation": "Homes glow with small oil lamps called diyas. Holi is the festival of colours.",
-      "category": "Traditions Around the World",
+      "category": "Holiday Traditions",
+      "difficulty": "easy",
+      "points": 100
+    },
+    {
+      "id": "hb2-002",
+      "type": "free_text",
+      "prompt": "What is the name of the four-sided spinning top played with at Hanukkah?",
+      "accepted": [
+        "Dreidel",
+        "Dreidl",
+        "Draydel",
+        "Dreydel",
+        "Sevivon"
+      ],
+      "explanation": "Its four Hebrew letters stand for 'A great miracle happened there'. In Israel the last letter changes to mean 'here'.",
+      "category": "Holiday Traditions",
       "difficulty": "easy",
       "points": 200
     },
     {
-      "id": "hb2-018",
+      "id": "hb2-003",
       "type": "true_false",
       "prompt": "In the Netherlands, Sinterklaas traditionally arrives each November by steamboat from Spain.",
       "correct": [
         0
       ],
       "explanation": "His arrival is broadcast on TV, and gifts are exchanged on 5 December, St Nicholas' Eve.",
-      "category": "Traditions Around the World",
+      "category": "Holiday Traditions",
       "difficulty": "medium",
       "points": 300
     },
     {
-      "id": "hb2-019",
+      "id": "hb2-004",
       "type": "multiple_choice",
       "prompt": "On St Lucia's Day (13 December) in Sweden, what does the girl portraying Lucia wear on her head?",
       "choices": [
@@ -331,12 +70,12 @@
         1
       ],
       "explanation": "The procession sings and serves saffron buns called lussekatter.",
-      "category": "Traditions Around the World",
+      "category": "Holiday Traditions",
       "difficulty": "medium",
       "points": 400
     },
     {
-      "id": "hb2-020",
+      "id": "hb2-005",
       "type": "multiple_choice",
       "prompt": "At Buddhist temples in Japan, how many times is the bell traditionally struck around midnight on New Year's Eve?",
       "choices": [
@@ -349,7 +88,262 @@
         2
       ],
       "explanation": "The ritual, joya no kane, rings out the 108 earthly desires of Buddhist belief, one strike each.",
-      "category": "Traditions Around the World",
+      "category": "Holiday Traditions",
+      "difficulty": "hard",
+      "points": 500
+    },
+    {
+      "id": "hb2-006",
+      "type": "multiple_choice",
+      "prompt": "In 'It's a Wonderful Life' (1946), what happens every time a bell rings?",
+      "choices": [
+        "An angel gets his wings",
+        "A wish comes true",
+        "Santa takes off",
+        "Someone falls in love"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Clarence, Angel Second Class, finally earns his wings at the end of the film.",
+      "category": "Pop Culture",
+      "difficulty": "easy",
+      "points": 100
+    },
+    {
+      "id": "hb2-007",
+      "type": "multiple_choice",
+      "prompt": "In 'A Christmas Story' (1983), what does Ralphie want for Christmas?",
+      "choices": [
+        "A toy train set",
+        "A Red Ryder BB gun",
+        "A sled",
+        "A cowboy hat"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Every adult he asks gives him the same warning: 'You'll shoot your eye out!'",
+      "category": "Pop Culture",
+      "difficulty": "easy",
+      "points": 200
+    },
+    {
+      "id": "hb2-008",
+      "type": "multiple_choice",
+      "prompt": "In 'Die Hard' (1988), the Christmas Eve party takes place in which Los Angeles skyscraper?",
+      "choices": [
+        "Gruber Tower",
+        "Takagi Center",
+        "Klaxon Building",
+        "Nakatomi Plaza"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The exterior shots used Fox Plaza in Century City, then the new headquarters of 20th Century Fox.",
+      "category": "Pop Culture",
+      "difficulty": "medium",
+      "points": 300
+    },
+    {
+      "id": "hb2-009",
+      "type": "multiple_choice",
+      "prompt": "Who plays Ebenezer Scrooge opposite the Muppets in 'The Muppet Christmas Carol' (1992)?",
+      "choices": [
+        "Patrick Stewart",
+        "Bill Murray",
+        "Michael Caine",
+        "Jim Carrey"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Gonzo narrates as Charles Dickens, with Rizzo the Rat as his sidekick.",
+      "category": "Pop Culture",
+      "difficulty": "medium",
+      "points": 400
+    },
+    {
+      "id": "hb2-010",
+      "type": "multiple_choice",
+      "prompt": "Who wrote and illustrated 'The Polar Express', the picture book behind the 2004 film?",
+      "choices": [
+        "Chris Van Allsburg",
+        "Maurice Sendak",
+        "Raymond Briggs",
+        "Dr. Seuss"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The book won the 1986 Caldecott Medal. Van Allsburg also wrote 'Jumanji'.",
+      "category": "Pop Culture",
+      "difficulty": "hard",
+      "points": 500
+    },
+    {
+      "id": "hb2-011",
+      "type": "multiple_choice",
+      "prompt": "Why does spreading salt on icy roads help melt the ice?",
+      "choices": [
+        "It warms up the road surface",
+        "It absorbs sunlight",
+        "It lowers the freezing point of water",
+        "It makes ice slide off"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Dissolved ions get in the way of water molecules locking into ice. Rock salt loses most of its punch in very cold weather.",
+      "category": "Science",
+      "difficulty": "easy",
+      "points": 100
+    },
+    {
+      "id": "hb2-012",
+      "type": "true_false",
+      "prompt": "Ice is denser than liquid water.",
+      "correct": [
+        1
+      ],
+      "explanation": "Ice floats because it's less dense. Liquid water is densest at about 4 °C, which is why lakes freeze from the top down.",
+      "category": "Science",
+      "difficulty": "easy",
+      "points": 200
+    },
+    {
+      "id": "hb2-013",
+      "type": "multiple_choice",
+      "prompt": "In 1885, which Vermont farmer became the first person known to photograph a single snowflake?",
+      "choices": [
+        "Ukichiro Nakaya",
+        "Wilson Bentley",
+        "Robert Hooke",
+        "Louis Daguerre"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "'Snowflake' Bentley rigged a microscope to a bellows camera and photographed more than 5,000 snow crystals in his lifetime.",
+      "category": "Science",
+      "difficulty": "medium",
+      "points": 300
+    },
+    {
+      "id": "hb2-014",
+      "type": "multiple_choice",
+      "prompt": "Researchers found that the reflective layer at the back of reindeer eyes changes colour with the seasons. What colour does it turn in winter?",
+      "choices": [
+        "Red",
+        "Green",
+        "Silver",
+        "Blue"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "It's golden in summer. The winter blue scatters more light, helping reindeer see in the long Arctic twilight.",
+      "category": "Science",
+      "difficulty": "medium",
+      "points": 400
+    },
+    {
+      "id": "hb2-015",
+      "type": "multiple_choice",
+      "prompt": "Which compound is commonly used to seed clouds because its crystal structure closely resembles ice?",
+      "choices": [
+        "Calcium carbonate",
+        "Silver iodide",
+        "Copper sulfate",
+        "Sodium bicarbonate"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Its particles act as templates for ice crystals to form on. Dry ice is also used, by chilling the air directly.",
+      "category": "Science",
+      "difficulty": "hard",
+      "points": 500
+    },
+    {
+      "id": "hb2-016",
+      "type": "multiple_choice",
+      "prompt": "LEGO bricks come from which country?",
+      "choices": [
+        "Sweden",
+        "Germany",
+        "Netherlands",
+        "Denmark"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Carpenter Ole Kirk Christiansen founded the company in Billund in 1932; the plastic bricks followed in 1949.",
+      "category": "General Knowledge",
+      "difficulty": "easy",
+      "points": 100
+    },
+    {
+      "id": "hb2-017",
+      "type": "multiple_choice",
+      "prompt": "Classic red-and-white candy canes are traditionally flavoured with what?",
+      "choices": [
+        "Peppermint",
+        "Cinnamon",
+        "Cherry",
+        "Spearmint"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Peppermint's cool feeling comes from menthol, which triggers the same nerve receptor (TRPM8) that senses cold.",
+      "category": "General Knowledge",
+      "difficulty": "easy",
+      "points": 200
+    },
+    {
+      "id": "hb2-018",
+      "type": "true_false",
+      "prompt": "Every scrambled Rubik's Cube can be solved in 20 moves or fewer, counting any turn of a face as one move.",
+      "correct": [
+        0
+      ],
+      "explanation": "Proved in 2010 with about 35 CPU-years of computing donated by Google. The cube has about 43 quintillion positions.",
+      "category": "General Knowledge",
+      "difficulty": "medium",
+      "points": 300
+    },
+    {
+      "id": "hb2-019",
+      "type": "multiple_choice",
+      "prompt": "Which classic toy started out as a wallpaper cleaner?",
+      "choices": [
+        "Silly Putty",
+        "Play-Doh",
+        "Slinky",
+        "Etch A Sketch"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Silly Putty, meanwhile, came out of wartime research into synthetic rubber.",
+      "category": "General Knowledge",
+      "difficulty": "medium",
+      "points": 400
+    },
+    {
+      "id": "hb2-020",
+      "type": "free_text",
+      "prompt": "Which tall, domed Italian sweet bread with candied fruit is a Christmas staple from Milan?",
+      "accepted": [
+        "Panettone",
+        "Panetone",
+        "Panatone",
+        "Panettoni"
+      ],
+      "explanation": "It's leavened with a natural starter and cooled hanging upside down so the dome doesn't collapse.",
+      "category": "General Knowledge",
       "difficulty": "hard",
       "points": 500
     },
@@ -367,7 +361,7 @@
         1
       ],
       "explanation": "Rudolph was created in 1939 by Robert L. May for a Montgomery Ward booklet. May's brother-in-law Johnny Marks wrote the song.",
-      "category": "Holiday Songs",
+      "category": "Winter Holiday Music",
       "difficulty": "easy",
       "points": 100
     },
@@ -385,7 +379,7 @@
         3
       ],
       "explanation": "Count every gift in every verse and you get 364, nearly one for each day of the year.",
-      "category": "Holiday Songs",
+      "category": "Winter Holiday Music",
       "difficulty": "easy",
       "points": 200
     },
@@ -403,7 +397,7 @@
         2
       ],
       "explanation": "Gene Autry recorded it in 1950, a year after his hit with 'Rudolph the Red-Nosed Reindeer'.",
-      "category": "Holiday Songs",
+      "category": "Winter Holiday Music",
       "difficulty": "medium",
       "points": 300
     },
@@ -421,7 +415,7 @@
         0
       ],
       "explanation": "Joseph Mohr wrote the words and Franz Xaver Gruber the tune; it was first sung with guitar in Oberndorf, near Salzburg.",
-      "category": "Holiday Songs",
+      "category": "Winter Holiday Music",
       "difficulty": "medium",
       "points": 400
     },
@@ -436,91 +430,97 @@
         "Chestnuts Roasting"
       ],
       "explanation": "Nat King Cole's recordings made it a standard. Its subtitle is 'Merry Christmas to You'.",
-      "category": "Holiday Songs",
+      "category": "Winter Holiday Music",
       "difficulty": "hard",
       "points": 500
     },
     {
       "id": "hb2-026",
       "type": "multiple_choice",
-      "prompt": "LEGO bricks come from which country?",
+      "prompt": "The dry ice that keeps samples cold in shipping boxes is the solid form of what?",
       "choices": [
-        "Sweden",
-        "Germany",
-        "Netherlands",
-        "Denmark"
+        "Nitrogen",
+        "Carbon dioxide",
+        "Water",
+        "Methane"
       ],
       "correct": [
-        3
+        1
       ],
-      "explanation": "The name comes from the Danish 'leg godt', meaning 'play well'.",
-      "category": "Geek Gifts & Gadgets",
+      "explanation": "It sublimes straight to gas at about −78.5 °C, so it never leaves a puddle in the box.",
+      "category": "Lab Life",
       "difficulty": "easy",
       "points": 100
     },
     {
       "id": "hb2-027",
       "type": "multiple_choice",
-      "prompt": "Which game came bundled with the original Game Boy in North America in 1989?",
+      "prompt": "Which scientist came back from a 1928 summer holiday to find mould killing the bacteria on a forgotten culture plate?",
       "choices": [
-        "Super Mario Land",
-        "Tetris",
-        "The Legend of Zelda",
-        "Pokémon Red"
+        "Louis Pasteur",
+        "Robert Koch",
+        "Joseph Lister",
+        "Alexander Fleming"
       ],
       "correct": [
-        1
+        3
       ],
-      "explanation": "Alexey Pajitnov created Tetris in 1984 at the Soviet Academy of Sciences in Moscow.",
-      "category": "Geek Gifts & Gadgets",
+      "explanation": "The mould was Penicillium, and penicillin earned Fleming, Florey and Chain the 1945 Nobel Prize. A good argument for not cleaning up before vacation.",
+      "category": "Lab Life",
       "difficulty": "easy",
       "points": 200
     },
     {
       "id": "hb2-028",
-      "type": "true_false",
-      "prompt": "Every scrambled Rubik's Cube can be solved in 20 moves or fewer, counting any turn of a face as one move.",
-      "correct": [
-        0
+      "type": "multiple_choice",
+      "prompt": "Ultra-low lab freezers used for long-term sample storage typically run at about what temperature?",
+      "choices": [
+        "−20 °C",
+        "−40 °C",
+        "−196 °C",
+        "−80 °C"
       ],
-      "explanation": "Proved in 2010 with about 35 CPU-years of computing donated by Google. The cube has about 43 quintillion positions.",
-      "category": "Geek Gifts & Gadgets",
+      "correct": [
+        3
+      ],
+      "explanation": "Colder than almost any winter day on Earth; only the high Antarctic plateau has been measured colder.",
+      "category": "Lab Life",
       "difficulty": "medium",
       "points": 300
     },
     {
       "id": "hb2-029",
       "type": "multiple_choice",
-      "prompt": "Which classic toy started out as a wallpaper cleaner?",
+      "prompt": "Before cells are frozen for storage, a cryoprotectant such as DMSO or glycerol is added. What is it mainly there to prevent?",
       "choices": [
-        "Silly Putty",
-        "Play-Doh",
-        "Slinky",
-        "Etch A Sketch"
+        "Bacterial contamination",
+        "Ice crystals damaging the cells",
+        "The medium changing colour",
+        "Cells sticking to the vial"
       ],
       "correct": [
         1
       ],
-      "explanation": "Silly Putty, meanwhile, came out of wartime research into synthetic rubber.",
-      "category": "Geek Gifts & Gadgets",
+      "explanation": "Ice crystals can puncture membranes. Cells are usually cooled slowly, about 1 °C per minute, then moved to liquid nitrogen.",
+      "category": "Lab Life",
       "difficulty": "medium",
       "points": 400
     },
     {
       "id": "hb2-030",
       "type": "multiple_choice",
-      "prompt": "What coats the inside of an Etch A Sketch screen, so the stylus can draw by scraping it away?",
+      "prompt": "'Christmas disease', named after the young patient Stephen Christmas, is another name for which condition?",
       "choices": [
-        "Iron filings",
-        "Graphite dust",
-        "Aluminium powder",
-        "Magnetic ink"
+        "Hemophilia A",
+        "Von Willebrand disease",
+        "Hemophilia B",
+        "Sickle cell disease"
       ],
       "correct": [
         2
       ],
-      "explanation": "Tiny plastic beads mixed in help it flow. Shaking the toy recoats the screen and erases the drawing.",
-      "category": "Geek Gifts & Gadgets",
+      "explanation": "It was described in the British Medical Journal's Christmas issue of 1952. The missing clotting factor IX is still nicknamed Christmas factor.",
+      "category": "Lab Life",
       "difficulty": "hard",
       "points": 500
     }

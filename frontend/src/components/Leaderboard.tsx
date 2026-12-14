@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from "motion/react";
-import { ArrowUpFilled, ArrowDownFilled } from "@fluentui/react-icons";
+import { ArrowUpFilled, ArrowDownFilled, FireFilled } from "@fluentui/react-icons";
 import type { LeaderRow } from "../lib/types";
 import { ordinal } from "../lib/meta";
 import { Num } from "./AnimatedNumber";
@@ -25,7 +25,7 @@ export function Leaderboard({ rows, limit = 10, showDelta = true, highlight }: {
               <span className="lb-avatar">{r.avatar}</span>
               <span className="lb-name">
                 {r.name}
-                {r.streak >= 3 && <span className="lb-streak" title={`${r.streak} in a row`}>🔥{r.streak}</span>}
+                {r.streak >= 3 && <span className="lb-streak" title={`${r.streak} in a row`}><FireFilled />{r.streak}</span>}
               </span>
               {moved !== 0 && (
                 <span className={`lb-move ${moved > 0 ? "up" : "down"}`}>

@@ -74,7 +74,7 @@ async def health():
 
 @app.get("/api/config")
 async def config():
-    return {"defaults": DEFAULT_SETTINGS, "avatars": AVATARS}
+    return {"defaults": DEFAULT_SETTINGS, "avatars": AVATARS, "theme": os.environ.get("TRIVIA_THEME", "auto")}
 
 
 @app.get("/api/sets")
@@ -299,6 +299,8 @@ def _handle(room: Room, conn: Conn, msg: dict) -> None:
         room.pause_advance(msg.get("paused"))
     elif kind == "recap":
         room.set_recap(msg.get("index"))
+    elif kind == "score_chart":
+        room.set_score_chart(msg.get("show"))
     elif kind == "hover":
         room.set_hover(msg.get("index"))
 

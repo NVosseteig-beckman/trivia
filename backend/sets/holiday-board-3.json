@@ -1,7 +1,7 @@
 {
   "id": "holiday-board-3",
   "title": "Holiday Category Board III",
-  "description": "Pick a tile! Six fresh categories, five questions each, harder and worth more down each column.",
+  "description": "Round three! Same six categories, all-new questions, five each, harder and worth more down each column.",
   "format": "board",
   "order": 1.3,
   "settings": {
@@ -12,266 +12,6 @@
   "questions": [
     {
       "id": "hb3-001",
-      "type": "multiple_choice",
-      "prompt": "Roughly how much of a floating iceberg's volume sits below the waterline?",
-      "choices": [
-        "About 50%",
-        "About 70%",
-        "About 90%",
-        "About 99%"
-      ],
-      "correct": [
-        2
-      ],
-      "explanation": "Ice is only about 10% less dense than seawater, so roughly a tenth shows. Hence 'the tip of the iceberg'.",
-      "category": "Snow & Ice",
-      "difficulty": "easy",
-      "points": 100
-    },
-    {
-      "id": "hb3-002",
-      "type": "multiple_choice",
-      "prompt": "The original ICEHOTEL, rebuilt from river ice every winter, is in which country?",
-      "choices": [
-        "Sweden",
-        "Norway",
-        "Canada",
-        "Russia"
-      ],
-      "correct": [
-        0
-      ],
-      "explanation": "It is in Jukkasjärvi, in Swedish Lapland. The ice is harvested from the Torne River, and the suites are redesigned by artists each year.",
-      "category": "Snow & Ice",
-      "difficulty": "easy",
-      "points": 200
-    },
-    {
-      "id": "hb3-003",
-      "type": "true_false",
-      "prompt": "Freshly fallen snow is mostly air.",
-      "correct": [
-        0
-      ],
-      "explanation": "New powder is often more than 90% air, which is why it insulates so well and makes a snowy street sound so quiet.",
-      "category": "Snow & Ice",
-      "difficulty": "medium",
-      "points": 300
-    },
-    {
-      "id": "hb3-004",
-      "type": "multiple_choice",
-      "prompt": "In 1885, which Vermont farmer became the first person known to photograph a single snowflake?",
-      "choices": [
-        "Ukichiro Nakaya",
-        "Wilson Bentley",
-        "Robert Hooke",
-        "Louis Daguerre"
-      ],
-      "correct": [
-        1
-      ],
-      "explanation": "'Snowflake' Bentley rigged a microscope to a bellows camera and photographed more than 5,000 snow crystals in his lifetime.",
-      "category": "Snow & Ice",
-      "difficulty": "medium",
-      "points": 400
-    },
-    {
-      "id": "hb3-005",
-      "type": "multiple_choice",
-      "prompt": "Ordinary ice, the kind in your freezer, is which crystalline phase of water?",
-      "choices": [
-        "Ice VII",
-        "Ice Ic",
-        "Ice X",
-        "Ice Ih"
-      ],
-      "correct": [
-        3
-      ],
-      "explanation": "The 'h' stands for hexagonal. Nearly twenty other ice phases are known, most of them only at extreme pressures.",
-      "category": "Snow & Ice",
-      "difficulty": "hard",
-      "points": 500
-    },
-    {
-      "id": "hb3-006",
-      "type": "multiple_choice",
-      "prompt": "The dry ice that keeps samples cold in shipping boxes is the solid form of what?",
-      "choices": [
-        "Nitrogen",
-        "Carbon dioxide",
-        "Water",
-        "Methane"
-      ],
-      "correct": [
-        1
-      ],
-      "explanation": "It sublimes straight to gas at about −78.5 °C, so it never leaves a puddle in the box.",
-      "category": "Holiday Lab Life",
-      "difficulty": "easy",
-      "points": 100
-    },
-    {
-      "id": "hb3-007",
-      "type": "multiple_choice",
-      "prompt": "Which scientist came back from a 1928 summer holiday to find mould killing the bacteria on a forgotten culture plate?",
-      "choices": [
-        "Louis Pasteur",
-        "Robert Koch",
-        "Joseph Lister",
-        "Alexander Fleming"
-      ],
-      "correct": [
-        3
-      ],
-      "explanation": "The mould was Penicillium, and penicillin earned Fleming, Florey and Chain the 1945 Nobel Prize. A good argument for not cleaning up before vacation.",
-      "category": "Holiday Lab Life",
-      "difficulty": "easy",
-      "points": 200
-    },
-    {
-      "id": "hb3-008",
-      "type": "multiple_choice",
-      "prompt": "Days before Christmas 1895, Wilhelm Röntgen made the first famous X-ray image of a human body part. Whose hand was it?",
-      "choices": [
-        "His wife's",
-        "His own",
-        "His lab assistant's",
-        "His doctor's"
-      ],
-      "correct": [
-        0
-      ],
-      "explanation": "Anna Bertha Röntgen's hand, wedding ring and all, was imaged on 22 December 1895. Röntgen later won the very first Nobel Prize in Physics.",
-      "category": "Holiday Lab Life",
-      "difficulty": "medium",
-      "points": 300
-    },
-    {
-      "id": "hb3-009",
-      "type": "multiple_choice",
-      "prompt": "'Christmas disease', named after the young patient Stephen Christmas, is another name for which condition?",
-      "choices": [
-        "Hemophilia A",
-        "Von Willebrand disease",
-        "Hemophilia B",
-        "Sickle cell disease"
-      ],
-      "correct": [
-        2
-      ],
-      "explanation": "It was described in the British Medical Journal's Christmas issue of 1952. The missing clotting factor IX is still nicknamed Christmas factor.",
-      "category": "Holiday Lab Life",
-      "difficulty": "medium",
-      "points": 400
-    },
-    {
-      "id": "hb3-010",
-      "type": "multiple_choice",
-      "prompt": "When liquid nitrogen boils off at room temperature, its volume expands by roughly how much?",
-      "choices": [
-        "About 7 times",
-        "About 70 times",
-        "About 700 times",
-        "About 7,000 times"
-      ],
-      "correct": [
-        2
-      ],
-      "explanation": "About 694 times. That's why liquid nitrogen must never be sealed in a closed container, and why cryo rooms have oxygen monitors.",
-      "category": "Holiday Lab Life",
-      "difficulty": "hard",
-      "points": 500
-    },
-    {
-      "id": "hb3-011",
-      "type": "multiple_choice",
-      "prompt": "In 'A Charlie Brown Christmas' (1965), how much does Lucy charge for psychiatric help?",
-      "choices": [
-        "1 cent",
-        "5 cents",
-        "10 cents",
-        "25 cents"
-      ],
-      "correct": [
-        1
-      ],
-      "explanation": "Five cents at her 'The Doctor Is In' booth. The special's jazz soundtrack is by the Vince Guaraldi Trio.",
-      "category": "Classic Holiday TV & Specials",
-      "difficulty": "easy",
-      "points": 100
-    },
-    {
-      "id": "hb3-012",
-      "type": "multiple_choice",
-      "prompt": "In the 1964 stop-motion special 'Rudolph the Red-Nosed Reindeer', what does Hermey the elf want to be instead of a toymaker?",
-      "choices": [
-        "A dentist",
-        "A pilot",
-        "A chef",
-        "An inventor"
-      ],
-      "correct": [
-        0
-      ],
-      "explanation": "Hermey and Rudolph team up as fellow misfits. The story is narrated by Sam the Snowman, voiced by Burl Ives.",
-      "category": "Classic Holiday TV & Specials",
-      "difficulty": "easy",
-      "points": 200
-    },
-    {
-      "id": "hb3-013",
-      "type": "free_text",
-      "prompt": "In the very first full episode of 'The Simpsons', a 1989 Christmas special, the family adopts a greyhound. What is his name?",
-      "accepted": [
-        "Santa's Little Helper",
-        "Santas Little Helper",
-        "Santa's Helper"
-      ],
-      "explanation": "Homer and Bart find him at the dog track after he finishes last. The episode, 'Simpsons Roasting on an Open Fire', aired on 17 December 1989.",
-      "category": "Classic Holiday TV & Specials",
-      "difficulty": "medium",
-      "points": 300
-    },
-    {
-      "id": "hb3-014",
-      "type": "multiple_choice",
-      "prompt": "On 'Seinfeld', what unadorned centerpiece is used to celebrate Festivus, 'a Festivus for the rest of us'?",
-      "choices": [
-        "A rubber chicken",
-        "A plastic flamingo",
-        "An aluminum pole",
-        "A tinsel wreath"
-      ],
-      "correct": [
-        2
-      ],
-      "explanation": "The 1997 episode 'The Strike' also introduced the Airing of Grievances and the Feats of Strength. Writer Dan O'Keefe's father invented the real family holiday.",
-      "category": "Classic Holiday TV & Specials",
-      "difficulty": "medium",
-      "points": 400
-    },
-    {
-      "id": "hb3-015",
-      "type": "multiple_choice",
-      "prompt": "Thurl Ravenscroft sang 'You're a Mean One, Mr. Grinch' in the 1966 special. Which advertising mascot did he also voice for decades?",
-      "choices": [
-        "The Jolly Green Giant",
-        "Toucan Sam",
-        "The Pillsbury Doughboy",
-        "Tony the Tiger"
-      ],
-      "correct": [
-        3
-      ],
-      "explanation": "He was the 'They're gr-r-reat!' voice for more than 50 years. Ravenscroft went uncredited in the Grinch special, which was narrated by Boris Karloff.",
-      "category": "Classic Holiday TV & Specials",
-      "difficulty": "hard",
-      "points": 500
-    },
-    {
-      "id": "hb3-016",
       "type": "multiple_choice",
       "prompt": "What descends a flagpole in New York's Times Square to count down the final seconds of the year?",
       "choices": [
@@ -284,12 +24,12 @@
         1
       ],
       "explanation": "The first ball drop was on New Year's Eve 1907. Today's ball is covered in thousands of Waterford crystal triangles.",
-      "category": "New Year's Around the World",
+      "category": "Holiday Traditions",
       "difficulty": "easy",
       "points": 100
     },
     {
-      "id": "hb3-017",
+      "id": "hb3-002",
       "type": "multiple_choice",
       "prompt": "In Spain, many people eat twelve of what at midnight on New Year's Eve, one for each chime of the clock?",
       "choices": [
@@ -302,24 +42,24 @@
         3
       ],
       "explanation": "Las doce uvas de la suerte, the twelve lucky grapes. Many follow the chimes from the clock at Madrid's Puerta del Sol on TV.",
-      "category": "New Year's Around the World",
+      "category": "Holiday Traditions",
       "difficulty": "easy",
       "points": 200
     },
     {
-      "id": "hb3-018",
+      "id": "hb3-003",
       "type": "true_false",
       "prompt": "Kiritimati, one of the first inhabited places on Earth to see in the New Year, is also known as Christmas Island.",
       "correct": [
         0
       ],
       "explanation": "Captain James Cook named it after landing on Christmas Eve 1777. Kiribati's Line Islands run on UTC+14, the earliest time zone.",
-      "category": "New Year's Around the World",
+      "category": "Holiday Traditions",
       "difficulty": "medium",
       "points": 300
     },
     {
-      "id": "hb3-019",
+      "id": "hb3-004",
       "type": "multiple_choice",
       "prompt": "In the Scottish Hogmanay custom of 'first-footing', who is traditionally the luckiest first visitor to cross your threshold after midnight?",
       "choices": [
@@ -332,12 +72,12 @@
         0
       ],
       "explanation": "Ideally bearing gifts such as coal, shortbread or whisky. Folklore says a fair-haired stranger was unwelcome because of Viking raiders.",
-      "category": "New Year's Around the World",
+      "category": "Holiday Traditions",
       "difficulty": "medium",
       "points": 400
     },
     {
-      "id": "hb3-020",
+      "id": "hb3-005",
       "type": "multiple_choice",
       "prompt": "In Denmark, many people greet the New Year at the stroke of midnight by doing what?",
       "choices": [
@@ -350,93 +90,272 @@
         2
       ],
       "explanation": "They literally leap into January for good luck. Danes also save old plates to smash on friends' doorsteps on New Year's Eve.",
-      "category": "New Year's Around the World",
+      "category": "Holiday Traditions",
+      "difficulty": "hard",
+      "points": 500
+    },
+    {
+      "id": "hb3-006",
+      "type": "multiple_choice",
+      "prompt": "In 'A Charlie Brown Christmas' (1965), how much does Lucy charge for psychiatric help?",
+      "choices": [
+        "1 cent",
+        "5 cents",
+        "10 cents",
+        "25 cents"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Five cents at her 'The Doctor Is In' booth. The special's jazz soundtrack is by the Vince Guaraldi Trio.",
+      "category": "Pop Culture",
+      "difficulty": "easy",
+      "points": 100
+    },
+    {
+      "id": "hb3-007",
+      "type": "multiple_choice",
+      "prompt": "In the 1964 stop-motion special 'Rudolph the Red-Nosed Reindeer', what does Hermey the elf want to be instead of a toymaker?",
+      "choices": [
+        "A dentist",
+        "A pilot",
+        "A chef",
+        "An inventor"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Hermey and Rudolph team up as fellow misfits. The story is narrated by Sam the Snowman, voiced by Burl Ives.",
+      "category": "Pop Culture",
+      "difficulty": "easy",
+      "points": 200
+    },
+    {
+      "id": "hb3-008",
+      "type": "free_text",
+      "prompt": "In the very first full episode of 'The Simpsons', a 1989 Christmas special, the family adopts a greyhound. What is his name?",
+      "accepted": [
+        "Santa's Little Helper",
+        "Santas Little Helper",
+        "Santa's Helper"
+      ],
+      "explanation": "Homer and Bart find him at the dog track after he finishes last. The episode, 'Simpsons Roasting on an Open Fire', aired on 17 December 1989.",
+      "category": "Pop Culture",
+      "difficulty": "medium",
+      "points": 300
+    },
+    {
+      "id": "hb3-009",
+      "type": "multiple_choice",
+      "prompt": "On 'Seinfeld', what unadorned centerpiece is used to celebrate Festivus, 'a Festivus for the rest of us'?",
+      "choices": [
+        "A rubber chicken",
+        "A plastic flamingo",
+        "An aluminum pole",
+        "A tinsel wreath"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The 1997 episode 'The Strike' also introduced the Airing of Grievances and the Feats of Strength. Writer Dan O'Keefe's father invented the real family holiday.",
+      "category": "Pop Culture",
+      "difficulty": "medium",
+      "points": 400
+    },
+    {
+      "id": "hb3-010",
+      "type": "multiple_choice",
+      "prompt": "Thurl Ravenscroft sang 'You're a Mean One, Mr. Grinch' in the 1966 special. Which advertising mascot did he also voice for decades?",
+      "choices": [
+        "The Jolly Green Giant",
+        "Toucan Sam",
+        "The Pillsbury Doughboy",
+        "Tony the Tiger"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "He was the 'They're gr-r-reat!' voice for more than 50 years. Ravenscroft went uncredited in the Grinch special, which was narrated by Boris Karloff.",
+      "category": "Pop Culture",
+      "difficulty": "hard",
+      "points": 500
+    },
+    {
+      "id": "hb3-011",
+      "type": "multiple_choice",
+      "prompt": "Roughly how much of a floating iceberg's volume sits below the waterline?",
+      "choices": [
+        "About 50%",
+        "About 70%",
+        "About 90%",
+        "About 99%"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Ice is only about 10% less dense than seawater, so roughly a tenth shows. Hence 'the tip of the iceberg'.",
+      "category": "Science",
+      "difficulty": "easy",
+      "points": 100
+    },
+    {
+      "id": "hb3-012",
+      "type": "multiple_choice",
+      "prompt": "What is the name for 0 kelvin, the coldest temperature theoretically possible?",
+      "choices": [
+        "Absolute zero",
+        "The triple point",
+        "The critical point",
+        "Zero point"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "It is −273.15 °C. Scientists have cooled atoms to within a billionth of a degree of it, but never all the way.",
+      "category": "Science",
+      "difficulty": "easy",
+      "points": 200
+    },
+    {
+      "id": "hb3-013",
+      "type": "true_false",
+      "prompt": "Freshly fallen snow is mostly air.",
+      "correct": [
+        0
+      ],
+      "explanation": "New powder is often more than 90% air, which is why it insulates so well and makes a snowy street sound so quiet.",
+      "category": "Science",
+      "difficulty": "medium",
+      "points": 300
+    },
+    {
+      "id": "hb3-014",
+      "type": "multiple_choice",
+      "prompt": "Which compound gives cinnamon its characteristic flavour and smell?",
+      "choices": [
+        "Vanillin",
+        "Eugenol",
+        "Capsaicin",
+        "Cinnamaldehyde"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Eugenol is the main aroma of cloves, vanillin of vanilla and capsaicin is the heat in chili peppers.",
+      "category": "Science",
+      "difficulty": "medium",
+      "points": 400
+    },
+    {
+      "id": "hb3-015",
+      "type": "multiple_choice",
+      "prompt": "What is the name of the effect in which hot water can, under some conditions, freeze faster than cold water?",
+      "choices": [
+        "Leidenfrost effect",
+        "Peltier effect",
+        "Joule–Thomson effect",
+        "Mpemba effect"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Named after Erasto Mpemba, a Tanzanian student who noticed it while making ice cream in 1963. Physicists still debate when and why it happens.",
+      "category": "Science",
+      "difficulty": "hard",
+      "points": 500
+    },
+    {
+      "id": "hb3-016",
+      "type": "multiple_choice",
+      "prompt": "Latkes, a favourite Hanukkah food, are fried pancakes usually made from what?",
+      "choices": [
+        "Rice",
+        "Apples",
+        "Potatoes",
+        "Corn"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Foods fried in oil, like latkes and jelly doughnuts (sufganiyot), recall the oil in the Hanukkah story.",
+      "category": "General Knowledge",
+      "difficulty": "easy",
+      "points": 100
+    },
+    {
+      "id": "hb3-017",
+      "type": "multiple_choice",
+      "prompt": "The original ICEHOTEL, rebuilt from river ice every winter, is in which country?",
+      "choices": [
+        "Sweden",
+        "Norway",
+        "Canada",
+        "Russia"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "It is in Jukkasjärvi, in Swedish Lapland. The ice is harvested from the Torne River, and the suites are redesigned by artists each year.",
+      "category": "General Knowledge",
+      "difficulty": "easy",
+      "points": 200
+    },
+    {
+      "id": "hb3-018",
+      "type": "multiple_choice",
+      "prompt": "Which game came bundled with the original Game Boy in North America in 1989?",
+      "choices": [
+        "Super Mario Land",
+        "Tetris",
+        "The Legend of Zelda",
+        "Pokémon Red"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Alexey Pajitnov created Tetris in 1984 at the Soviet Academy of Sciences in Moscow.",
+      "category": "General Knowledge",
+      "difficulty": "medium",
+      "points": 300
+    },
+    {
+      "id": "hb3-019",
+      "type": "multiple_choice",
+      "prompt": "Stollen, a fruit bread dusted with powdered sugar, comes from which country?",
+      "choices": [
+        "Germany",
+        "Italy",
+        "France",
+        "Denmark"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Dresden is especially famous for it: its Christmas market, the Striezelmarkt, is named after the loaf.",
+      "category": "General Knowledge",
+      "difficulty": "medium",
+      "points": 400
+    },
+    {
+      "id": "hb3-020",
+      "type": "multiple_choice",
+      "prompt": "What coats the inside of an Etch A Sketch screen, so the stylus can draw by scraping it away?",
+      "choices": [
+        "Iron filings",
+        "Graphite dust",
+        "Aluminium powder",
+        "Magnetic ink"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Tiny plastic beads mixed in help it flow. Shaking the toy recoats the screen and erases the drawing.",
+      "category": "General Knowledge",
       "difficulty": "hard",
       "points": 500
     },
     {
       "id": "hb3-021",
-      "type": "multiple_choice",
-      "prompt": "How many players per team are on the ice in standard ice hockey play, including the goalie?",
-      "choices": [
-        "5",
-        "6",
-        "7",
-        "11"
-      ],
-      "correct": [
-        1
-      ],
-      "explanation": "Pucks are frozen before games so they bounce less.",
-      "category": "Winter Sports",
-      "difficulty": "easy",
-      "points": 100
-    },
-    {
-      "id": "hb3-022",
-      "type": "multiple_choice",
-      "prompt": "In curling, what is the target of concentric rings called?",
-      "choices": [
-        "The house",
-        "The nest",
-        "The pocket",
-        "The ring"
-      ],
-      "correct": [
-        0
-      ],
-      "explanation": "Its center is the button. Many Olympic stones are made from granite from Ailsa Craig, a small island off Scotland.",
-      "category": "Winter Sports",
-      "difficulty": "easy",
-      "points": 200
-    },
-    {
-      "id": "hb3-023",
-      "type": "multiple_choice",
-      "prompt": "The first Winter Olympic Games were held in 1924 in which town?",
-      "choices": [
-        "St. Moritz",
-        "Lake Placid",
-        "Oslo",
-        "Chamonix"
-      ],
-      "correct": [
-        3
-      ],
-      "explanation": "Chamonix, France. It was billed as 'International Winter Sports Week' and only later recognised as the first Winter Olympics.",
-      "category": "Winter Sports",
-      "difficulty": "medium",
-      "points": 300
-    },
-    {
-      "id": "hb3-024",
-      "type": "true_false",
-      "prompt": "In luge, athletes race down the track head-first and face-down.",
-      "correct": [
-        1
-      ],
-      "explanation": "That's skeleton. Luge sliders go feet-first, lying on their backs, and steer with their calves and shoulders.",
-      "category": "Winter Sports",
-      "difficulty": "medium",
-      "points": 400
-    },
-    {
-      "id": "hb3-025",
-      "type": "free_text",
-      "prompt": "Which figure skating jump, the only one with a forward take-off, is named after the Norwegian skater who first landed it in 1882?",
-      "accepted": [
-        "Axel",
-        "Axel jump",
-        "Axel Paulsen",
-        "Axle"
-      ],
-      "explanation": "Axel Paulsen first performed it in Vienna. The forward take-off adds an extra half turn, so a triple Axel is three and a half rotations.",
-      "category": "Winter Sports",
-      "difficulty": "hard",
-      "points": 500
-    },
-    {
-      "id": "hb3-026",
       "type": "multiple_choice",
       "prompt": "In which carol do the singers refuse to leave until they get some figgy pudding?",
       "choices": [
@@ -449,12 +368,12 @@
         2
       ],
       "explanation": "Figgy pudding is a steamed pudding much like Christmas pudding. The carol comes from the West Country of England.",
-      "category": "Name That Carol",
+      "category": "Winter Holiday Music",
       "difficulty": "easy",
       "points": 100
     },
     {
-      "id": "hb3-027",
+      "id": "hb3-022",
       "type": "multiple_choice",
       "prompt": "Which carol tells us ''Tis the season to be jolly', followed by plenty of 'fa la la'?",
       "choices": [
@@ -467,12 +386,30 @@
         0
       ],
       "explanation": "The melody comes from 'Nos Galan', a Welsh tune for New Year's Eve.",
-      "category": "Name That Carol",
+      "category": "Winter Holiday Music",
       "difficulty": "easy",
       "points": 200
     },
     {
-      "id": "hb3-028",
+      "id": "hb3-023",
+      "type": "multiple_choice",
+      "prompt": "Which former Beatle released the 1979 single 'Wonderful Christmastime'?",
+      "choices": [
+        "John Lennon",
+        "Paul McCartney",
+        "George Harrison",
+        "Ringo Starr"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "He played nearly every instrument on it himself, including the bubbling synthesizer part.",
+      "category": "Winter Holiday Music",
+      "difficulty": "medium",
+      "points": 300
+    },
+    {
+      "id": "hb3-024",
       "type": "multiple_choice",
       "prompt": "Philadelphia pastor Phillips Brooks wrote which carol after a Christmas visit to the Holy Land in 1865?",
       "choices": [
@@ -485,26 +422,12 @@
         3
       ],
       "explanation": "Church organist Lewis Redner wrote the tune for an 1868 Sunday school service and said it came to him in the middle of the night.",
-      "category": "Name That Carol",
-      "difficulty": "medium",
-      "points": 300
-    },
-    {
-      "id": "hb3-029",
-      "type": "free_text",
-      "prompt": "Which carol, with its famous repeating four-note figure, was adapted from the Ukrainian New Year's song 'Shchedryk'?",
-      "accepted": [
-        "Carol of the Bells",
-        "Carol of Bells",
-        "The Carol of the Bells"
-      ],
-      "explanation": "Mykola Leontovych arranged it in 1914; the Ukrainian lyrics are about a swallow promising a prosperous year. Peter Wilhousky wrote the English bell lyrics in 1936.",
-      "category": "Name That Carol",
+      "category": "Winter Holiday Music",
       "difficulty": "medium",
       "points": 400
     },
     {
-      "id": "hb3-030",
+      "id": "hb3-025",
       "type": "multiple_choice",
       "prompt": "The tune of which carol was adapted from a cantata Felix Mendelssohn wrote to honor Gutenberg and the printing press?",
       "choices": [
@@ -517,7 +440,97 @@
         1
       ],
       "explanation": "William Cummings matched Mendelssohn's 1840 tune to Charles Wesley's words in 1855, even though Mendelssohn thought it unsuited to sacred lyrics.",
-      "category": "Name That Carol",
+      "category": "Winter Holiday Music",
+      "difficulty": "hard",
+      "points": 500
+    },
+    {
+      "id": "hb3-026",
+      "type": "multiple_choice",
+      "prompt": "Lab coat, safety glasses and gloves are the classic examples of PPE. What does PPE stand for?",
+      "choices": [
+        "Primary protective equipment",
+        "Personal safety essentials",
+        "Personal protective equipment",
+        "Protective personnel equipment"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Like a good winter coat, it only works if you actually put it on before heading out.",
+      "category": "Lab Life",
+      "difficulty": "easy",
+      "points": 100
+    },
+    {
+      "id": "hb3-027",
+      "type": "multiple_choice",
+      "prompt": "A standard 96-well microplate has 8 rows of wells. How many columns does it have?",
+      "choices": [
+        "12",
+        "10",
+        "16",
+        "24"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Rows are lettered A to H and columns numbered 1 to 12, so the corner wells are A1 and H12.",
+      "category": "Lab Life",
+      "difficulty": "easy",
+      "points": 200
+    },
+    {
+      "id": "hb3-028",
+      "type": "multiple_choice",
+      "prompt": "Days before Christmas 1895, Wilhelm Röntgen made the first famous X-ray image of a human body part. Whose hand was it?",
+      "choices": [
+        "His wife's",
+        "His own",
+        "His lab assistant's",
+        "His doctor's"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Anna Bertha Röntgen's hand, wedding ring and all, was imaged on 22 December 1895. Röntgen later won the very first Nobel Prize in Physics.",
+      "category": "Lab Life",
+      "difficulty": "medium",
+      "points": 300
+    },
+    {
+      "id": "hb3-029",
+      "type": "multiple_choice",
+      "prompt": "When liquid nitrogen boils off at room temperature, its volume expands by roughly how much?",
+      "choices": [
+        "About 7 times",
+        "About 70 times",
+        "About 700 times",
+        "About 7,000 times"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "About 694 times. That's why liquid nitrogen must never be sealed in a closed container, and why cryo rooms have oxygen monitors.",
+      "category": "Lab Life",
+      "difficulty": "medium",
+      "points": 400
+    },
+    {
+      "id": "hb3-030",
+      "type": "multiple_choice",
+      "prompt": "Pipetting something thick and syrupy, like eggnog? Which technique aspirates with the plunger pushed to the second stop but dispenses only to the first stop?",
+      "choices": [
+        "Forward pipetting",
+        "Serial dilution",
+        "Reverse pipetting",
+        "Blowout pipetting"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The extra liquid left in the tip makes up for film clinging to the walls, so reverse pipetting is more accurate for viscous or foamy samples.",
+      "category": "Lab Life",
       "difficulty": "hard",
       "points": 500
     }

@@ -7,12 +7,13 @@ import {
   DismissCircleFilled, DismissRegular, EyeOffRegular, EyeRegular, LinkRegular, NextRegular, PauseRegular, PeopleRegular,
   PlayRegular, SettingsRegular, StopRegular, SubtractRegular, TimerRegular, TrophyRegular, WifiOffRegular, WindowNewRegular,
   ArrowRightFilled, CheckmarkRegular, ChevronRightRegular, ChevronLeftRegular, SlideTextRegular, QrCodeRegular, HistoryRegular,
-  MoreHorizontalRegular, ShareRegular,
+  MoreHorizontalRegular, ShareRegular, BotRegular, DataLineRegular,
 } from "@fluentui/react-icons";
 import { useAdvanceRemaining, useGameSocket, useRemaining } from "../lib/socket";
 import { ReviewModal } from "../components/ReviewModal";
 import { CorrectEditor } from "../components/CorrectEditor";
 import { store } from "../lib/storage";
+import { setLook } from "../lib/theme";
 import { choiceColor, fmtNumber, joinUrl, LETTERS, prettyHost, TYPE_INFO } from "../lib/meta";
 import type { GameState, PlayerSummary } from "../lib/types";
 import { Wordmark } from "../components/Brand";
@@ -23,6 +24,7 @@ import { BoardGrid } from "../components/Board";
 import { ConnectionBanner, SettingsForm, Toggle, useToast } from "../components/Controls";
 import { Num } from "../components/AnimatedNumber";
 import { BigScreenHelp } from "../components/BigScreenHelp";
+import { ScoreChart } from "../components/ScoreChart";
 import { isHandheld } from "../lib/device";
 
 function useHostToken(code: string) {
@@ -47,6 +49,8 @@ export function HostControl() {
   const token = useHostToken(code);
   const game = useGameSocket(code, "host", token);
   const { state, status } = game;
+  // Each game's host decides whether its screens get the holiday look and the falling snow.
+  useEffect(() => setLook(state?.look), [state?.look?.holiday, state?.look?.snow]);
   // Tag every host command with the phase and question it was meant for, so a double press can't skip a step.
   const send = useCallback((msg: Record<string, unknown>) => {
     const s = game.state;
@@ -413,14 +417,45 @@ function Stage({ state, game, presenter, onReview }: {
         </div>
       );
     case "final":
-      return (
-        <div className="stage-final">
-          <h1 className="stage-title">Final results</h1>
+      return <FinalStage state={state} send={send} />;
+  }
+}
+
+function FinalStage({ state, send }: { state: GameState; send: (m: Record<string, unknown>) => boolean }) {
+  const [view, setView] = useState<"results" | "chart">("results");
+  const hasChart = !!state.scoreHistory?.labels.length;
+  return (
+    <div className="stage-final">
+      <div className="final-head">
+        <h1 className="stage-title">Final results</h1>
+        {hasChart && (
+          <>
+            <div className="seg" role="tablist">
+              <button role="tab" aria-selected={view === "results"} className={view === "results" ? "on" : ""} onClick={() => setView("results")}>
+                <TrophyRegular /> Results
+              </button>
+              <button role="tab" aria-selected={view === "chart"} className={view === "chart" ? "on" : ""} onClick={() => setView("chart")}>
+                <DataLineRegular /> Score chart
+              </button>
+            </div>
+            <Toggle checked={!!state.scoreChart} onChange={(v) => { send({ type: "score_chart", show: v }); if (v) setView("chart"); }}
+              label={<>{state.scoreChart ? <EyeRegular /> : <EyeOffRegular />} Chart on big screen</>} />
+          </>
+        )}
+      </div>
+      {view === "chart" && hasChart ? (
+        <div className="card final-chart">
+          <p className="muted small">Everyone's score after each question. The top five are named; hover to see the scores at any point.</p>
+          <ScoreChart history={state.scoreHistory!} />
+        </div>
+      ) : (
+        <>
           <Podium rows={state.leaderboard ?? []} />
           <Leaderboard rows={state.leaderboard ?? []} limit={50} showDelta={false} />
-        </div>
-      );
-  }
+        </>
+      )}
+    </div>
+  );
 }
 
 function QuestionStage({ state, send, remaining, presenter }: {
@@ -499,6 +534,9 @@ function QuestionStage({ state, send, remaining, presenter }: {
             <div className="sq-closed">
               <TimerRegular className="sq-closed-icon" />
               <b>{revealed ? "Answer revealed" : "Time's up"}</b>
+              {revealed && state.fastest && (
+                <span className="sq-fastest">{state.fastest.avatar} <b>{state.fastest.name}</b> was fastest and picks next</span>
+              )}
               {!revealed && <button className="btn btn-primary" onClick={() => send({ type: "reveal" })}>Reveal answer</button>}
             </div>
           )}
@@ -647,7 +685,7 @@ function PlayerList({ state, onKick, send, hideAnswers, onCollapse }: {
         ))}
       </ul>
       <div className="bot-bar" title="Simulated players that join and answer at random, for testing">
-        <span className="muted small">🤖 Test bots</span>
+        <span className="muted small bot-label"><BotRegular /> Test bots</span>
         {[1, 5, 10].map((n) => (
           <button key={n} className="btn btn-ghost btn-sm" onClick={() => send({ type: "add_bots", count: n })}>+{n}</button>
         ))}

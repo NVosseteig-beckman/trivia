@@ -234,7 +234,10 @@ def test_board_flow():
         room.next()
         assert other.score == 300 and picker.score == -300
         assert room.picker_id == other.id
+        assert room.phase == "reveal"
+        assert room.snapshot(ca)["fastest"]["id"] == other.id  # the winner's phone can say "you pick next"
         room.next()
+        assert "fastest" not in room.snapshot(ca)  # on the board it's just "the picker"
         assert room.phase == "board"
         with pytest.raises(GameError):
             room.pick(1, None)  # already played
@@ -243,6 +246,14 @@ def test_board_flow():
             room.next()
             room.next()
         assert room.phase == "final"
+        hist = room.snapshot(conn_for(room, "display"))["scoreHistory"]
+        assert len(hist["labels"]) == 4 and hist["labels"][0] == "Beta 300"
+        by_id = {s["id"]: s for s in hist["series"]}
+        assert by_id[other.id]["points"][:2] == [0, 300] and by_id[picker.id]["points"][:2] == [0, -300]
+        assert all(s["points"][-1] == room.players[s["id"]].score for s in hist["series"])  # ends on the final scores
+        assert "scoreHistory" not in room.snapshot(ca)  # phones don't need it
+        room.set_score_chart(True)
+        assert room.snapshot(ca)["scoreChart"] is True
     run(body())
 
 

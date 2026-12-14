@@ -48,10 +48,23 @@ BLOCKED_WORDS = [
 profanity.load_censor_words(custom_words=BLOCKED_WORDS)
 
 CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ"
-AVATARS = [
-    "🧪", "🔬", "🧬", "🚀", "⚛️", "🤖", "🦉", "🧲", "🔭", "🧠", "💡", "⚙️", "🛰️", "🦠", "🌋", "🐙",
-    "🦊", "🐢", "🦄", "🐝", "🌵", "🍕", "🎲", "🎸", "🧩", "🪐", "🌈", "🔥", "❄️", "🐧", "🦖", "🍩",
+# Avatar groups, shown as tabs on the phone (the app puts Holiday first while the winter theme is on).
+AVATAR_GROUPS = [
+    {"id": "holiday", "label": "Holiday", "avatars": [
+        "🎄", "⛄", "🦌", "🎅", "🤶", "🎁", "🔔", "🕯️", "❄️", "🧣", "🧤", "🧦",
+        "🍪", "🍬", "🍭", "🍫", "☕", "🌟", "🛷", "⛸️", "🎿", "🏂", "🎀", "🥶",
+    ]},
+    {"id": "science", "label": "Science", "avatars": [
+        "🧪", "🔬", "🧬", "⚛️", "🧲", "🔭", "🧠", "💡", "⚙️", "🛰️", "🦠", "🚀", "🪐", "🤖", "🌋", "🔋",
+    ]},
+    {"id": "animals", "label": "Animals", "avatars": [
+        "🦉", "🐙", "🦊", "🐢", "🦄", "🐝", "🐧", "🦖", "🐼", "🐨", "🦁", "🐸", "🦋", "🐳", "🐬", "🦒",
+    ]},
+    {"id": "fun", "label": "Fun", "avatars": [
+        "🍕", "🎲", "🎸", "🧩", "🌈", "🔥", "🌵", "🍩", "🎨", "🎮", "⚽", "🎯", "🍦", "🌮", "🎳", "🎧",
+    ]},
 ]
+AVATARS = list(dict.fromkeys(a for g in AVATAR_GROUPS for a in g["avatars"]))
 NAME_MAX = 20
 BOT_NAMES = [
     "Marie Curiebot", "Isaac Newbot", "Ada Bytelace", "Nikola Teslabot", "Alan Turingbot", "Grace Hopbot",
@@ -77,6 +90,8 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "boardPicker": "host",         # board format: who picks the next tile ("host" or "player" = fastest correct)
     "wrongPenalty": False,         # wrong answers lose the question's points
     "autoAdvanceSeconds": 7,       # board format: back to the board this long after the reveal (0 = off)
+    "holidayTheme": True,          # seasonal look on every screen while the server's season is on (TRIVIA_THEME)
+    "snowfall": True,              # falling snowflakes as part of the seasonal look
 }
 
 _CHOICE_RULES: dict[str, tuple] = {
@@ -150,6 +165,7 @@ class Round:
     overrides: dict[str, bool] = field(default_factory=dict)  # free text: normalized answer -> correct
     correct_override: list[int] | None = None  # choice questions: host-chosen correct choices after closing
     graded: bool = False
+    fastest: str | None = None   # board games: the fastest correct player, who picks the next tile
     skipped: bool = False
     all_in: bool = False
     show_display: bool = False
@@ -232,6 +248,7 @@ class Room:
         self._adv_gen = 0
         self.hover: int | None = None  # board tile the host is pointing at (shown on the big screen)
         self.recap: int | None = None  # a past question the host is showing everyone again
+        self.score_chart = False       # final results: the host is showing the scores-over-time chart on the big screen
 
     # ------------------------------------------------------------ save / restore (survives server restarts)
 
@@ -250,7 +267,7 @@ class Room:
         self.__dict__.setdefault("adjustments", {})
         for key, value in (("advance_at", None), ("advance_left", None), ("advance_total", 0), ("_advance_key", None),
                            ("_adv_gen", 0), ("hover", None), ("pool_source", None),
-                           ("recap", None), ("started_at", None), ("game_no", 1)):
+                           ("recap", None), ("started_at", None), ("game_no", 1), ("score_chart", False)):
             self.__dict__.setdefault(key, value)
         for p in self.players.values():
             p.conns = 0
@@ -589,6 +606,30 @@ class Room:
             self.recap = index
         self.broadcast_now()
 
+    def set_score_chart(self, show: Any) -> None:
+        """Final results: swap the podium on the big screen for the scores-over-time chart (or back)."""
+        if self.phase != "final":
+            raise GameError("The score chart is shown once the game is over")
+        self.score_chart = bool(show)
+        self.broadcast_now()
+
+    def score_history(self) -> dict:
+        """Everyone's running total after each question, in the order played (host adjustments land on the last
+        point, so the chart ends on the final scores)."""
+        steps = [r for r in self.rounds.values() if r.graded]
+        labels = [(f"{r.question.get('category', '')} {r.settings['points']}".strip() if self.format == "board"
+                   else f"Q{r.index + 1}") for r in steps]
+        ranks = self.ranks()
+        series = []
+        for p in sorted(self.players.values(), key=lambda p: (ranks[p.id], p.joined)):
+            total, points = 0, [0]
+            for r in steps:
+                total += r.results.get(p.id, {}).get("points", 0)
+                points.append(total)
+            points[-1] += self.adjustments.get(p.id, 0)
+            series.append({"id": p.id, "name": p.name, "avatar": p.avatar, "bot": p.bot, "rank": ranks[p.id], "points": points})
+        return {"labels": labels, "series": series}
+
     def _recap_round(self) -> Round | None:
         rnd = self.rounds.get(self.recap) if self.recap is not None else None
         return rnd if rnd is not None and rnd.graded else None
@@ -776,6 +817,7 @@ class Room:
     def play_again(self) -> None:
         self._cancel_advance()
         self.recap = None
+        self.score_chart = False
         self._timer_gen += 1
         self._wake.set()
         if self.pool_source:
@@ -847,8 +889,9 @@ class Room:
         if self.format == "board" and scored and rnd.index == self.qi:  # regrading an old round doesn't move the turn
             winners = [(rnd.answers[pid].remaining, pid) for pid, r in results.items()
                        if r["correct"] and pid in self.players]
+            rnd.fastest = max(winners)[1] if winners else None
             if winners:
-                self.picker_id = max(winners)[1]
+                self.picker_id = rnd.fastest
         rnd.graded = True
         self._recompute_scores()
 
@@ -1069,7 +1112,12 @@ class Room:
             "answeredCount": answered,
             "showQuestionOnPhones": self.settings["showQuestionOnPhones"],
             "showJoin": self.settings["showJoinOnDisplay"],
+            "look": {"holiday": self.settings["holidayTheme"], "snow": self.settings["snowfall"]},
         }
+        if self.phase == "final":
+            base["scoreChart"] = self.score_chart
+            if conn.role in ("host", "display"):
+                base["scoreHistory"] = self.score_history()
         if in_question:
             base["timer"] = self._timer_view()
         advance = self._advance_view()
@@ -1081,6 +1129,11 @@ class Room:
             picker = self.players.get(self.picker_id or "")
             base["picker"] = ({"id": picker.id, "name": picker.name, "avatar": picker.avatar}
                               if picker and self.settings["boardPicker"] == "player" else None)
+            # Tell everyone, from the reveal on, who earned the next pick on this question.
+            fastest = self.players.get(rnd.fastest or "") if rnd and rnd.graded else None
+            if (fastest and self.settings["boardPicker"] == "player" and self.phase in ("reveal", "leaderboard")
+                    and rnd.index == self.qi and fastest.id == self.picker_id):
+                base["fastest"] = {"id": fastest.id, "name": fastest.name, "avatar": fastest.avatar}
             if self.phase == "board" and self.hover is not None:
                 base["hover"] = self.hover
         revealed = self.phase == "reveal"
@@ -1115,6 +1168,7 @@ class Room:
                         "result": past.results.get(p.id),
                     }
             base["avatars"] = AVATARS
+            base["avatarGroups"] = AVATAR_GROUPS
             return base
 
         if conn.role == "display":

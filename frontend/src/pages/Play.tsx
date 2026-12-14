@@ -1,13 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
-import confetti from "canvas-confetti";
+import { celebrate, WinterScene } from "../components/WinterScene";
 import {
   ArrowRightFilled, CheckmarkCircleFilled, CheckmarkFilled, DismissCircleFilled, EditRegular, HourglassHalfRegular,
   PeopleRegular, SendFilled, DismissRegular, TrophyRegular,
+  SearchRegular, HandWaveRegular, TimerRegular, TargetArrowRegular, ClockRegular, PollRegular, NextRegular, FireFilled,
+  CrownRegular,
 } from "@fluentui/react-icons";
 import { useAdvanceRemaining, useGameSocket, useRemaining } from "../lib/socket";
 import { store } from "../lib/storage";
+import { setLook } from "../lib/theme";
 import { choiceColor, fmtNumber, LETTERS, ordinal } from "../lib/meta";
 import type { GameState, LeaderRow, LiveQuestion } from "../lib/types";
 import { Wordmark } from "../components/Brand";
@@ -15,6 +18,7 @@ import { TimerRing } from "../components/Timer";
 import { BoardGrid } from "../components/Board";
 import { ConnectionBanner, Toast } from "../components/Controls";
 import { Num } from "../components/AnimatedNumber";
+import { AvatarPicker, defaultAvatar, orderedGroups } from "../components/AvatarPicker";
 
 export function CodeInput({ value, onChange, id, autoFocus }: {
   value: string;
@@ -50,12 +54,14 @@ export function Play({ code }: { code: string }) {
   const nav = useNavigate();
   const game = useGameSocket(code, "player");
   const { state, status } = game;
+  // Each game's host decides whether its screens get the holiday look and the falling snow.
+  useEffect(() => setLook(state?.look), [state?.look?.holiday, state?.look?.snow]);
 
   if (status === "gone")
     return (
       <PhoneShell>
         <div className="phone-center">
-          <div className="big-emoji">🔍</div>
+          <div className="big-icon"><SearchRegular /></div>
           <h1>Game not found</h1>
           <p className="muted">The code <b>{code}</b> doesn't match a running game. It may have ended.</p>
           <button className="btn btn-primary btn-lg" onClick={() => nav("/")}>Enter another code</button>
@@ -66,7 +72,7 @@ export function Play({ code }: { code: string }) {
     return (
       <PhoneShell>
         <div className="phone-center">
-          <div className="big-emoji">👋</div>
+          <div className="big-icon"><HandWaveRegular /></div>
           <h1>You've been removed</h1>
           <p className="muted">The host removed you from this game.</p>
           <button className="btn btn-primary btn-lg" onClick={() => location.reload()}>Join again</button>
@@ -93,11 +99,11 @@ function PhoneShell({ children, header }: { children: React.ReactNode; header?: 
 }
 
 function JoinForm({ game, code }: { game: ReturnType<typeof useGameSocket>; code: string }) {
-  const avatars = game.state?.avatars ?? [];
+  const groups = useMemo(() => orderedGroups(game.state?.avatarGroups, game.state?.avatars), [game.state?.avatarGroups, game.state?.avatars]);
   const [name, setName] = useState(store.lastName());
   const [avatar, setAvatar] = useState(() => {
     const last = store.lastAvatar();
-    return last && avatars.includes(last) ? last : avatars[Math.floor(Math.random() * avatars.length)] ?? "🧪";
+    return last && groups.some((g) => g.avatars.includes(last)) ? last : defaultAvatar(groups);
   });
   const [busy, setBusy] = useState(false);
   useEffect(() => {
@@ -129,11 +135,7 @@ function JoinForm({ game, code }: { game: ReturnType<typeof useGameSocket>; code
         </label>
         <div className="field">
           <span className="field-label">Pick an avatar</span>
-          <div className="avatar-grid">
-            {avatars.map((a) => (
-              <button type="button" key={a} className={`avatar-btn ${a === avatar ? "on" : ""}`} onClick={() => setAvatar(a)}>{a}</button>
-            ))}
-          </div>
+          <AvatarPicker groups={groups} value={avatar} onPick={setAvatar} />
         </div>
         {game.error && <p className="form-error">{game.error.message}</p>}
         <button className="btn btn-primary btn-xl" disabled={!name.trim() || busy || game.status !== "open"}>
@@ -175,7 +177,7 @@ function PlayerGame({ game }: { game: ReturnType<typeof useGameSocket> }) {
       body = q ? <Answering key={q.index} state={state} q={q} game={game} remaining={remaining} /> : null;
       break;
     case "locked":
-      body = <Waiting icon="⏱️" title="Time's up!" text="Waiting for the reveal…" answer={q && answerLabel(q, me.answer)}
+      body = <Waiting icon={<TimerRegular />} title="Time's up!" text="Waiting for the reveal…" answer={q && answerLabel(q, me.answer)}
         recap={q && <QuestionRecap q={q} />} />;
       break;
     case "reveal":
@@ -217,7 +219,10 @@ function ContinueBar({ state, offset }: { state: GameState; offset: number }) {
   if (!adv) return null;
   return (
     <div className={`continue-bar ${adv.paused ? "paused" : ""}`} role="status">
-      <span>{adv.paused ? "Paused by the host" : <>Continuing in <b>{Math.ceil(left / 1000)}</b></>}</span>
+      <span>{adv.paused ? "Paused by the host"
+        : state.fastest?.id === state.me?.id && state.phase === "reveal" && !state.leaderboardDue
+          ? <>Your pick in <b>{Math.ceil(left / 1000)}</b></>
+          : <>Continuing in <b>{Math.ceil(left / 1000)}</b></>}</span>
       <div className="continue-track"><div style={{ transform: `scaleX(${adv.total ? left / adv.total : 0})` }} /></div>
     </div>
   );
@@ -310,12 +315,8 @@ function Lobby({ state, game }: { state: GameState; game: ReturnType<typeof useG
         <span className="lobby-avatar-edit"><EditRegular /></span>
       </button>
       {picking && (
-        <div className="avatar-grid small">
-          {(state.avatars ?? []).map((a) => (
-            <button key={a} className={`avatar-btn ${a === me.avatar ? "on" : ""}`}
-              onClick={() => { game.send({ type: "profile", avatar: a }); store.setLastAvatar(a); setPicking(false); }}>{a}</button>
-          ))}
-        </div>
+        <AvatarPicker small groups={orderedGroups(state.avatarGroups, state.avatars)} value={me.avatar}
+          onPick={(a) => { game.send({ type: "profile", avatar: a }); store.setLastAvatar(a); setPicking(false); }} />
       )}
       <h1>You're in, {me.name}!</h1>
       <p className="lead">Eyes on the big screen. We'll start soon.</p>
@@ -330,13 +331,13 @@ function BoardTurn({ state, game }: { state: GameState; game: ReturnType<typeof 
   if (mine && state.board)
     return (
       <div className="board-turn">
-        <h1 className="center">Your pick! 🎯</h1>
+        <h1 className="center">Your pick!</h1>
         <p className="muted center">You answered fastest. Choose the next tile.</p>
         <BoardGrid board={state.board} size="sm" onPick={(index) => { vibrate(); game.send({ type: "pick", index }); }} />
       </div>
     );
   return (
-    <Waiting icon={state.picker ? state.picker.avatar : "🎯"}
+    <Waiting icon={state.picker ? state.picker.avatar : <TargetArrowRegular />}
       title={state.picker ? `${state.picker.name} is choosing…` : "Choosing the next category…"}
       text="Watch the board on the big screen" />
   );
@@ -353,12 +354,12 @@ function QuestionRecap({ q }: { q: LiveQuestion }) {
 }
 
 function Waiting({ icon, title, text, answer, recap }: {
-  icon: string; title: string; text: string; answer?: string; recap?: React.ReactNode;
+  icon: React.ReactNode; title: string; text: string; answer?: string; recap?: React.ReactNode;
 }) {
   return (
     <div className="phone-center">
       {recap}
-      <div className="big-emoji bob">{icon}</div>
+      {typeof icon === "string" ? <div className="big-emoji bob">{icon}</div> : <div className="big-icon bob">{icon}</div>}
       <h1>{title}</h1>
       <p className="muted">{text}</p>
       {answer && <p className="your-answer">Your answer: <b>{answer}</b></p>}
@@ -500,19 +501,20 @@ function Result({ state, q }: { state: GameState; q: LiveQuestion }) {
   const correctText = q.answerText
     ?? (q.correct ?? []).map((i) => `${q.type === "true_false" ? "" : LETTERS[i] + ". "}${q.choices?.[i]}`).join(" / ");
   const title = {
-    right: ["Correct!", "🎉"], wrong: ["Not quite", "😬"], missed: ["Missed that one", "💤"],
-    poll: ["Vote counted", "🗳️"], skip: ["Question skipped", "⏭️"],
-  }[kind];
+    right: ["Correct!", null], wrong: ["Not quite", null], missed: ["Missed that one", <ClockRegular />],
+    poll: ["Vote counted", <PollRegular />], skip: ["Question skipped", <NextRegular />],
+  }[kind] as [string, React.ReactNode];
   return (
     <div className={`result result-${kind}`}>
       <QuestionRecap q={q} />
       <motion.div className="result-icon" initial={{ scale: 0.3, rotate: -20 }} animate={{ scale: 1, rotate: 0 }}
         transition={{ type: "spring", stiffness: 300, damping: 14 }}>
-        {kind === "right" ? <CheckmarkCircleFilled /> : kind === "wrong" ? <DismissCircleFilled /> : <span>{title[1]}</span>}
+        {kind === "right" ? <CheckmarkCircleFilled /> : kind === "wrong" ? <DismissCircleFilled /> : <span className="big-icon">{title[1]}</span>}
       </motion.div>
       <h1>{title[0]}</h1>
+      <FastestNote state={state} />
       {res && res.points !== 0 && <div className={`result-points ${res.points < 0 ? "neg" : ""}`}>{res.points > 0 ? "+" : ""}<Num value={res.points} fromZero duration={900} /></div>}
-      {kind === "right" && me.streak >= 2 && <div className="streak">🔥 {me.streak} in a row</div>}
+      {kind === "right" && me.streak >= 2 && <div className="streak"><FireFilled /> {me.streak} in a row</div>}
       {!poll && !q.skipped && correctText && (
         <p className="result-answer">Answer: <b>{correctText}</b></p>
       )}
@@ -521,6 +523,21 @@ function Result({ state, q }: { state: GameState; q: LiveQuestion }) {
       {q.explanation && <p className="result-explain">{q.explanation}</p>}
     </div>
   );
+}
+
+/** Board games: the fastest correct answer earns the next pick. Make sure the winner knows it's coming. */
+function FastestNote({ state }: { state: GameState }) {
+  const f = state.fastest;
+  if (!f) return null;
+  if (f.id === state.me?.id)
+    return (
+      <motion.div className="fastest-banner" role="status" initial={{ scale: 0.85, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
+        transition={{ delay: 0.35, type: "spring", stiffness: 320, damping: 18 }}>
+        <TargetArrowRegular />
+        <span><b>You were fastest!</b> You choose the next tile, so get ready.</span>
+      </motion.div>
+    );
+  return <p className="fastest-other"><span>{f.avatar}</span> <b>{f.name}</b> was fastest and picks next</p>;
 }
 
 function RankLine({ state }: { state: GameState }) {
@@ -538,11 +555,12 @@ function Standing({ state }: { state: GameState }) {
   const me = state.me!;
   return (
     <div className="phone-center standing">
+      <FastestNote state={state} />
       <span className="muted">Current standing</span>
       <div className="standing-rank">{me.rank ? ordinal(me.rank) : "–"}</div>
       <div className="standing-score"><Num value={me.score} duration={900} /> pts</div>
       {me.ahead ? <p className="lead">{me.ahead.gap.toLocaleString()} points behind <b>{me.ahead.name}</b>. You've got this!</p>
-        : <p className="lead">You're in the lead! 👑</p>}
+        : <p className="lead lead-crown"><CrownRegular /> You're in the lead!</p>}
     </div>
   );
 }
@@ -554,15 +572,14 @@ function Final({ state }: { state: GameState }) {
   useEffect(() => {
     if (place <= 3 && !fired.current) {
       fired.current = true;
-      const colors = ["#BC7CF1", "#4E86F1", "#0ED9F1", "#12F170", "#EBF15C", "#F76D4C"];
-      confetti({ particleCount: 140, spread: 80, origin: { y: 0.7 }, colors });
-      setTimeout(() => confetti({ particleCount: 100, spread: 120, origin: { y: 0.6 }, colors }), 600);
+      celebrate({ particleCount: 140, spread: 80, origin: { y: 0.7 } });
+      setTimeout(() => celebrate({ particleCount: 100, spread: 120, origin: { y: 0.6 } }), 600);
     }
   }, [place]);
   const msg = useMemo(() => {
-    if (place === 1) return "Champion! 🏆";
-    if (place === 2) return "So close! 🥈";
-    if (place === 3) return "On the podium! 🥉";
+    if (place === 1) return "Champion!";
+    if (place === 2) return "So close!";
+    if (place === 3) return "On the podium!";
     return "Thanks for playing!";
   }, [place]);
   return (
@@ -572,6 +589,7 @@ function Final({ state }: { state: GameState }) {
       <div className="standing-rank">{ordinal(place)}</div>
       <div className="standing-score">{me.score.toLocaleString()} pts</div>
       <p className="muted">out of {state.playerCount} players</p>
+      <WinterScene variant="phone" />
     </div>
   );
 }

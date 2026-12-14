@@ -1,3 +1,4 @@
+import { seasonTheme } from "../lib/theme";
 import { useEffect, useState } from "react";
 import { DEFAULT_SETTINGS, SETTINGS, type SettingDef } from "../lib/meta";
 import type { SetFormat, Settings } from "../lib/types";
@@ -95,7 +96,7 @@ export function SettingsForm({ value, onChange, format = "sequence", compact }: 
   format?: SetFormat;
   compact?: boolean;
 }) {
-  const defs = SETTINGS.filter((d) => !d.formats || d.formats.includes(format));
+  const defs = SETTINGS.filter((d) => (!d.formats || d.formats.includes(format)) && (!d.seasonal || seasonTheme()));
   const groups = [...new Set(defs.map((d) => d.group))];
   return (
     <div className={`settings-form ${compact ? "compact" : ""}`}>

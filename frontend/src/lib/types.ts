@@ -55,6 +55,8 @@ export interface Settings {
   boardPicker: "host" | "player";
   autoAdvanceSeconds: number;
   wrongPenalty: boolean;
+  holidayTheme: boolean;
+  snowfall: boolean;
 }
 
 export interface TimerView {
@@ -202,6 +204,11 @@ export interface GameState {
   format?: SetFormat;
   board?: BoardColumn[];
   picker?: { id: string; name: string; avatar: string } | null;
+  /** Board games, from the reveal on: the fastest correct player, who picks the next tile. */
+  fastest?: { id: string; name: string; avatar: string };
+  /** Final results: the host is showing the score chart on the big screen. */
+  scoreChart?: boolean;
+  scoreHistory?: ScoreHistory;
   // player
   me?: {
     id: string;
@@ -215,6 +222,8 @@ export interface GameState {
     ahead?: { name: string; gap: number };
   };
   avatars?: string[];
+  avatarGroups?: AvatarGroup[];
+  look?: { holiday: boolean; snow: boolean };
   // display / host
   players?: PlayerSummary[];
   showResponses?: boolean;
@@ -227,4 +236,15 @@ export interface GameState {
   leaderboardDue?: boolean;
   graded?: boolean;
   overrides?: Record<string, boolean>;
+}
+
+export interface AvatarGroup {
+  id: string;
+  label: string;
+  avatars: string[];
+}
+
+export interface ScoreHistory {
+  labels: string[];
+  series: { id: string; name: string; avatar: string; bot: boolean; rank: number; points: number[] }[];
 }

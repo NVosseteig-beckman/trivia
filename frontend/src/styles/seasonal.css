@@ -1,0 +1,172 @@
+/*
+ * Seasonal themes. Each is a layer over the standard look, switched by <html data-theme="...">:
+ *   candy  - Candy Cane: crisp white, cherry red and holly green
+ *   frost  - Frost: icy blues and silver with soft snowfall
+ *   lodge  - Evergreen Lodge: warm cream, pine green, cranberry and gold
+ * Shared winter pieces: candy-cane stripes on anything completed (played tiles, finished questions),
+ * gentle snowfall, a striped ribbon under the top bar, and a garland in place of the display's silver bar.
+ * Answer colors are untouched: players rely on them (with letters) to match the big screen.
+ */
+
+html[data-theme] {
+  --stripe-a: #D62839;
+  --stripe-b: #FFFFFF;
+  /* one seamless tile of diagonal stripes: repeat it with background-size: var(--candy-size) */
+  --candy: linear-gradient(135deg, var(--stripe-a) 25%, var(--stripe-b) 25% 50%, var(--stripe-a) 50% 75%, var(--stripe-b) 75%);
+  --candy-soft: linear-gradient(135deg, color-mix(in srgb, var(--stripe-a) 22%, #fff) 25%, #fff 25% 50%,
+    color-mix(in srgb, var(--stripe-a) 22%, #fff) 50% 75%, #fff 75%);
+  --candy-size: 24px 24px;
+  --snow-opacity: .4;
+}
+
+/* ---------- palettes ---------- */
+html[data-theme="candy"] {
+  --bg: #FBF7F5;
+  --line: #EFE3E1;
+  --hi900: #0E4A2D; --hi700: #14613B; --hi600: #17734A; --hi500: #1B8653; --hi400: #23A064; --hi100: #9FDCBC; --hi050: #E5F5EC;
+  --n900: #B3121F;
+  --navy: #B3121F;
+  --stripe-a: #D62839;
+  --rainbow: linear-gradient(90deg, #D62839, #F2545B, #1B8653, #23A064, #D62839);
+  --snow-opacity: .28;
+  --snow-color: #C98C92;
+}
+html[data-theme="frost"] {
+  --bg: #EEF4FA;
+  --line: #DCE6F0;
+  --surface: #FFFFFF;
+  --hi900: #0B3A63; --hi700: #14518A; --hi600: #1C62A3; --hi500: #2777BF; --hi400: #4A93D6; --hi100: #A9D2F5; --hi050: #E3F1FD;
+  --n900: #10304F;
+  --navy: #14518A;
+  --stripe-a: #E04556;
+  --rainbow: linear-gradient(90deg, #7FB7E8, #2777BF, #8E7CE0, #BFE3FF, #2777BF);
+  --snow-opacity: .5;
+  --snow-color: #7FA9D1;
+}
+html[data-theme="lodge"] {
+  --bg: #F8F3EA;
+  --line: #E9DFCF;
+  --hi900: #123B2C; --hi700: #1A4D3A; --hi600: #1F5C45; --hi500: #256B51; --hi400: #2F8264; --hi100: #A8D3C0; --hi050: #E7F2EC;
+  --n900: #8E1F33;
+  --navy: #1F5C45;
+  --stripe-a: #A4243B;
+  --stripe-b: #FFF9F0;
+  --rainbow: linear-gradient(90deg, #A4243B, #C9A227, #256B51, #C9A227, #A4243B);
+  --snow-opacity: .3;
+  --snow-color: #B49A6A;
+}
+
+/* ---------- snowfall: two drifting layers of tinted flakes (still when reduced motion is preferred) ---------- */
+html[data-theme] body::before, html[data-theme] body::after {
+  content: ""; position: fixed; inset: -360px 0 0 0; pointer-events: none; z-index: 1; opacity: var(--snow-opacity);
+  background-color: var(--snow-color, #9DB7CF);
+  -webkit-mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'><g fill='none' stroke='%23000' stroke-linecap='round'><path d='M40.0 50.0L49.0 50.0M45.4 50.0L47.5 48.3M45.4 50.0L47.5 51.7M40.0 50.0L44.5 57.8M42.7 54.7L45.2 55.6M42.7 54.7L42.2 57.3M40.0 50.0L35.5 57.8M37.3 54.7L37.8 57.3M37.3 54.7L34.8 55.6M40.0 50.0L31.0 50.0M34.6 50.0L32.5 51.7M34.6 50.0L32.5 48.3M40.0 50.0L35.5 42.2M37.3 45.3L34.8 44.4M37.3 45.3L37.8 42.7M40.0 50.0L44.5 42.2M42.7 45.3L42.2 42.7M42.7 45.3L45.2 44.4' stroke-width='1.6'/><path d='M210.0 30.0L216.0 30.0M213.6 30.0L215.0 28.8M213.6 30.0L215.0 31.2M210.0 30.0L213.0 35.2M211.8 33.1L213.5 33.7M211.8 33.1L211.5 34.9M210.0 30.0L207.0 35.2M208.2 33.1L208.5 34.9M208.2 33.1L206.5 33.7M210.0 30.0L204.0 30.0M206.4 30.0L205.0 31.2M206.4 30.0L205.0 28.8M210.0 30.0L207.0 24.8M208.2 26.9L206.5 26.3M208.2 26.9L208.5 25.1M210.0 30.0L213.0 24.8M211.8 26.9L211.5 25.1M211.8 26.9L213.5 26.3' stroke-width='1.3'/><path d='M330.0 150.0L341.0 150.0M336.6 150.0L339.1 147.9M336.6 150.0L339.1 152.1M330.0 150.0L335.5 159.5M333.3 155.7L336.4 156.8M333.3 155.7L332.7 159.0M330.0 150.0L324.5 159.5M326.7 155.7L327.3 159.0M326.7 155.7L323.6 156.8M330.0 150.0L319.0 150.0M323.4 150.0L320.9 152.1M323.4 150.0L320.9 147.9M330.0 150.0L324.5 140.5M326.7 144.3L323.6 143.2M326.7 144.3L327.3 141.0M330.0 150.0L335.5 140.5M333.3 144.3L332.7 141.0M333.3 144.3L336.4 143.2' stroke-width='1.8'/><path d='M120.0 190.0L127.0 190.0M124.2 190.0L125.8 188.7M124.2 190.0L125.8 191.3M120.0 190.0L123.5 196.1M122.1 193.6L124.1 194.4M122.1 193.6L121.7 195.7M120.0 190.0L116.5 196.1M117.9 193.6L118.3 195.7M117.9 193.6L115.9 194.4M120.0 190.0L113.0 190.0M115.8 190.0L114.2 191.3M115.8 190.0L114.2 188.7M120.0 190.0L116.5 183.9M117.9 186.4L115.9 185.6M117.9 186.4L118.3 184.3M120.0 190.0L123.5 183.9M122.1 186.4L121.7 184.3M122.1 186.4L124.1 185.6' stroke-width='1.4'/><path d='M260.0 250.0L265.0 250.0M263.0 250.0L264.1 249.0M263.0 250.0L264.1 251.0M260.0 250.0L262.5 254.3M261.5 252.6L262.9 253.1M261.5 252.6L261.2 254.1M260.0 250.0L257.5 254.3M258.5 252.6L258.8 254.1M258.5 252.6L257.1 253.1M260.0 250.0L255.0 250.0M257.0 250.0L255.9 251.0M257.0 250.0L255.9 249.0M260.0 250.0L257.5 245.7M258.5 247.4L257.1 246.9M258.5 247.4L258.8 245.9M260.0 250.0L262.5 245.7M261.5 247.4L261.2 245.9M261.5 247.4L262.9 246.9' stroke-width='1.2'/></g></svg>"); mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'><g fill='none' stroke='%23000' stroke-linecap='round'><path d='M40.0 50.0L49.0 50.0M45.4 50.0L47.5 48.3M45.4 50.0L47.5 51.7M40.0 50.0L44.5 57.8M42.7 54.7L45.2 55.6M42.7 54.7L42.2 57.3M40.0 50.0L35.5 57.8M37.3 54.7L37.8 57.3M37.3 54.7L34.8 55.6M40.0 50.0L31.0 50.0M34.6 50.0L32.5 51.7M34.6 50.0L32.5 48.3M40.0 50.0L35.5 42.2M37.3 45.3L34.8 44.4M37.3 45.3L37.8 42.7M40.0 50.0L44.5 42.2M42.7 45.3L42.2 42.7M42.7 45.3L45.2 44.4' stroke-width='1.6'/><path d='M210.0 30.0L216.0 30.0M213.6 30.0L215.0 28.8M213.6 30.0L215.0 31.2M210.0 30.0L213.0 35.2M211.8 33.1L213.5 33.7M211.8 33.1L211.5 34.9M210.0 30.0L207.0 35.2M208.2 33.1L208.5 34.9M208.2 33.1L206.5 33.7M210.0 30.0L204.0 30.0M206.4 30.0L205.0 31.2M206.4 30.0L205.0 28.8M210.0 30.0L207.0 24.8M208.2 26.9L206.5 26.3M208.2 26.9L208.5 25.1M210.0 30.0L213.0 24.8M211.8 26.9L211.5 25.1M211.8 26.9L213.5 26.3' stroke-width='1.3'/><path d='M330.0 150.0L341.0 150.0M336.6 150.0L339.1 147.9M336.6 150.0L339.1 152.1M330.0 150.0L335.5 159.5M333.3 155.7L336.4 156.8M333.3 155.7L332.7 159.0M330.0 150.0L324.5 159.5M326.7 155.7L327.3 159.0M326.7 155.7L323.6 156.8M330.0 150.0L319.0 150.0M323.4 150.0L320.9 152.1M323.4 150.0L320.9 147.9M330.0 150.0L324.5 140.5M326.7 144.3L323.6 143.2M326.7 144.3L327.3 141.0M330.0 150.0L335.5 140.5M333.3 144.3L332.7 141.0M333.3 144.3L336.4 143.2' stroke-width='1.8'/><path d='M120.0 190.0L127.0 190.0M124.2 190.0L125.8 188.7M124.2 190.0L125.8 191.3M120.0 190.0L123.5 196.1M122.1 193.6L124.1 194.4M122.1 193.6L121.7 195.7M120.0 190.0L116.5 196.1M117.9 193.6L118.3 195.7M117.9 193.6L115.9 194.4M120.0 190.0L113.0 190.0M115.8 190.0L114.2 191.3M115.8 190.0L114.2 188.7M120.0 190.0L116.5 183.9M117.9 186.4L115.9 185.6M117.9 186.4L118.3 184.3M120.0 190.0L123.5 183.9M122.1 186.4L121.7 184.3M122.1 186.4L124.1 185.6' stroke-width='1.4'/><path d='M260.0 250.0L265.0 250.0M263.0 250.0L264.1 249.0M263.0 250.0L264.1 251.0M260.0 250.0L262.5 254.3M261.5 252.6L262.9 253.1M261.5 252.6L261.2 254.1M260.0 250.0L257.5 254.3M258.5 252.6L258.8 254.1M258.5 252.6L257.1 253.1M260.0 250.0L255.0 250.0M257.0 250.0L255.9 251.0M257.0 250.0L255.9 249.0M260.0 250.0L257.5 245.7M258.5 247.4L257.1 246.9M258.5 247.4L258.8 245.9M260.0 250.0L262.5 245.7M261.5 247.4L261.2 245.9M261.5 247.4L262.9 246.9' stroke-width='1.2'/></g></svg>");
+  -webkit-mask-size: 400px 300px; mask-size: 400px 300px;
+  animation: snow-fall 26s linear infinite;
+}
+html[data-theme] body::after {
+  -webkit-mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='480' height='360' viewBox='0 0 480 360'><g fill='none' stroke='%23000' stroke-linecap='round'><path d='M80.0 90.0L85.0 90.0M83.0 90.0L84.1 89.0M83.0 90.0L84.1 91.0M80.0 90.0L82.5 94.3M81.5 92.6L82.9 93.1M81.5 92.6L81.2 94.1M80.0 90.0L77.5 94.3M78.5 92.6L78.8 94.1M78.5 92.6L77.1 93.1M80.0 90.0L75.0 90.0M77.0 90.0L75.9 91.0M77.0 90.0L75.9 89.0M80.0 90.0L77.5 85.7M78.5 87.4L77.1 86.9M78.5 87.4L78.8 85.9M80.0 90.0L82.5 85.7M81.5 87.4L81.2 85.9M81.5 87.4L82.9 86.9' stroke-width='1.1'/><path d='M300.0 60.0L308.0 60.0M304.8 60.0L306.6 58.5M304.8 60.0L306.6 61.5M300.0 60.0L304.0 66.9M302.4 64.2L304.7 65.0M302.4 64.2L302.0 66.5M300.0 60.0L296.0 66.9M297.6 64.2L298.0 66.5M297.6 64.2L295.3 65.0M300.0 60.0L292.0 60.0M295.2 60.0L293.4 61.5M295.2 60.0L293.4 58.5M300.0 60.0L296.0 53.1M297.6 55.8L295.3 55.0M297.6 55.8L298.0 53.5M300.0 60.0L304.0 53.1M302.4 55.8L302.0 53.5M302.4 55.8L304.7 55.0' stroke-width='1.4'/><path d='M190.0 240.0L196.0 240.0M193.6 240.0L195.0 238.8M193.6 240.0L195.0 241.2M190.0 240.0L193.0 245.2M191.8 243.1L193.5 243.7M191.8 243.1L191.5 244.9M190.0 240.0L187.0 245.2M188.2 243.1L188.5 244.9M188.2 243.1L186.5 243.7M190.0 240.0L184.0 240.0M186.4 240.0L185.0 241.2M186.4 240.0L185.0 238.8M190.0 240.0L187.0 234.8M188.2 236.9L186.5 236.3M188.2 236.9L188.5 235.1M190.0 240.0L193.0 234.8M191.8 236.9L191.5 235.1M191.8 236.9L193.5 236.3' stroke-width='1.2'/><path d='M420.0 260.0L424.0 260.0M422.4 260.0L423.3 259.2M422.4 260.0L423.3 260.8M420.0 260.0L422.0 263.5M421.2 262.1L422.3 262.5M421.2 262.1L421.0 263.3M420.0 260.0L418.0 263.5M418.8 262.1L419.0 263.3M418.8 262.1L417.7 262.5M420.0 260.0L416.0 260.0M417.6 260.0L416.7 260.8M417.6 260.0L416.7 259.2M420.0 260.0L418.0 256.5M418.8 257.9L417.7 257.5M418.8 257.9L419.0 256.7M420.0 260.0L422.0 256.5M421.2 257.9L421.0 256.7M421.2 257.9L422.3 257.5' stroke-width='1'/><path d='M30.0 300.0L37.0 300.0M34.2 300.0L35.8 298.7M34.2 300.0L35.8 301.3M30.0 300.0L33.5 306.1M32.1 303.6L34.1 304.4M32.1 303.6L31.7 305.7M30.0 300.0L26.5 306.1M27.9 303.6L28.3 305.7M27.9 303.6L25.9 304.4M30.0 300.0L23.0 300.0M25.8 300.0L24.2 301.3M25.8 300.0L24.2 298.7M30.0 300.0L26.5 293.9M27.9 296.4L25.9 295.6M27.9 296.4L28.3 294.3M30.0 300.0L33.5 293.9M32.1 296.4L31.7 294.3M32.1 296.4L34.1 295.6' stroke-width='1.3'/></g></svg>"); mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='480' height='360' viewBox='0 0 480 360'><g fill='none' stroke='%23000' stroke-linecap='round'><path d='M80.0 90.0L85.0 90.0M83.0 90.0L84.1 89.0M83.0 90.0L84.1 91.0M80.0 90.0L82.5 94.3M81.5 92.6L82.9 93.1M81.5 92.6L81.2 94.1M80.0 90.0L77.5 94.3M78.5 92.6L78.8 94.1M78.5 92.6L77.1 93.1M80.0 90.0L75.0 90.0M77.0 90.0L75.9 91.0M77.0 90.0L75.9 89.0M80.0 90.0L77.5 85.7M78.5 87.4L77.1 86.9M78.5 87.4L78.8 85.9M80.0 90.0L82.5 85.7M81.5 87.4L81.2 85.9M81.5 87.4L82.9 86.9' stroke-width='1.1'/><path d='M300.0 60.0L308.0 60.0M304.8 60.0L306.6 58.5M304.8 60.0L306.6 61.5M300.0 60.0L304.0 66.9M302.4 64.2L304.7 65.0M302.4 64.2L302.0 66.5M300.0 60.0L296.0 66.9M297.6 64.2L298.0 66.5M297.6 64.2L295.3 65.0M300.0 60.0L292.0 60.0M295.2 60.0L293.4 61.5M295.2 60.0L293.4 58.5M300.0 60.0L296.0 53.1M297.6 55.8L295.3 55.0M297.6 55.8L298.0 53.5M300.0 60.0L304.0 53.1M302.4 55.8L302.0 53.5M302.4 55.8L304.7 55.0' stroke-width='1.4'/><path d='M190.0 240.0L196.0 240.0M193.6 240.0L195.0 238.8M193.6 240.0L195.0 241.2M190.0 240.0L193.0 245.2M191.8 243.1L193.5 243.7M191.8 243.1L191.5 244.9M190.0 240.0L187.0 245.2M188.2 243.1L188.5 244.9M188.2 243.1L186.5 243.7M190.0 240.0L184.0 240.0M186.4 240.0L185.0 241.2M186.4 240.0L185.0 238.8M190.0 240.0L187.0 234.8M188.2 236.9L186.5 236.3M188.2 236.9L188.5 235.1M190.0 240.0L193.0 234.8M191.8 236.9L191.5 235.1M191.8 236.9L193.5 236.3' stroke-width='1.2'/><path d='M420.0 260.0L424.0 260.0M422.4 260.0L423.3 259.2M422.4 260.0L423.3 260.8M420.0 260.0L422.0 263.5M421.2 262.1L422.3 262.5M421.2 262.1L421.0 263.3M420.0 260.0L418.0 263.5M418.8 262.1L419.0 263.3M418.8 262.1L417.7 262.5M420.0 260.0L416.0 260.0M417.6 260.0L416.7 260.8M417.6 260.0L416.7 259.2M420.0 260.0L418.0 256.5M418.8 257.9L417.7 257.5M418.8 257.9L419.0 256.7M420.0 260.0L422.0 256.5M421.2 257.9L421.0 256.7M421.2 257.9L422.3 257.5' stroke-width='1'/><path d='M30.0 300.0L37.0 300.0M34.2 300.0L35.8 298.7M34.2 300.0L35.8 301.3M30.0 300.0L33.5 306.1M32.1 303.6L34.1 304.4M32.1 303.6L31.7 305.7M30.0 300.0L26.5 306.1M27.9 303.6L28.3 305.7M27.9 303.6L25.9 304.4M30.0 300.0L23.0 300.0M25.8 300.0L24.2 301.3M25.8 300.0L24.2 298.7M30.0 300.0L26.5 293.9M27.9 296.4L25.9 295.6M27.9 296.4L28.3 294.3M30.0 300.0L33.5 293.9M32.1 296.4L31.7 294.3M32.1 296.4L34.1 295.6' stroke-width='1.3'/></g></svg>");
+  -webkit-mask-size: 480px 360px; mask-size: 480px 360px; opacity: calc(var(--snow-opacity) * .7); animation: snow-fall-b 40s linear infinite;
+}
+@keyframes snow-fall { from { transform: translate(0, 0); } to { transform: translate(40px, 300px); } }
+@keyframes snow-fall-b { from { transform: translate(0, 0); } to { transform: translate(-30px, 360px); } }
+@media (prefers-reduced-motion: reduce) { html[data-theme] body::before, html[data-theme] body::after { animation: none; } }
+/* snow stays behind dialogs and the full-screen options */
+html[data-theme] .sheet-backdrop, html[data-theme] .modal-backdrop { z-index: 60; }
+
+/* ---------- candy-cane stripes for anything completed ---------- */
+html[data-theme] .board-tile.played, html[data-theme] .board-tile.skipped {
+  background: var(--candy-soft); border-color: color-mix(in srgb, var(--stripe-a) 30%, #fff);
+}
+html[data-theme] .board-tile.reviewable .tile-review {
+  background: rgba(255, 255, 255, .92); padding: 2px 10px; border-radius: 99px; color: var(--stripe-a); box-shadow: var(--shadow-1);
+}
+html[data-theme] .q-pill.done { background: var(--candy); color: var(--ink); text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 2px #fff; }
+html[data-theme] .q-pill.current { background: var(--hi500); }
+/* progress bars stay solid (stripes there are too busy) */
+html[data-theme] .answer-status.done { border: 2px solid transparent; background: linear-gradient(var(--success-light), var(--success-light)) padding-box, var(--candy) border-box; }
+html[data-theme] .lb-scorebar { background: var(--candy-soft); }
+html[data-theme] .rainbow-text { filter: none; }
+/* timer ring: a candy-striped stroke would be noisy, so it takes the theme color instead */
+html[data-theme] .timer-ring .bar { stroke: var(--hi500); }
+html[data-theme] .timer-ring.urgent .bar { stroke: var(--stripe-a); }
+
+/* ---------- ribbon under the top bars ---------- */
+html[data-theme] .topbar, html[data-theme] .phone-header { border-bottom: none; box-shadow: none; position: sticky; }
+html[data-theme] .topbar::after, html[data-theme] .phone-header::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -7px; height: 7px; background: var(--candy); box-shadow: 0 2px 4px rgba(0, 0, 0, .08);
+}
+html[data-theme] .phone-header { position: relative; z-index: 2; }
+
+/* ---------- display: garland instead of the silver bar, frosty backgrounds ---------- */
+html[data-theme] .display-stage .silver-bar { background: var(--surface); border-top: none; }
+html[data-theme] .display-stage .silver-bar::after { opacity: 1; inset: 0 0 auto 0; height: 12px; background: var(--candy); background-size: 34px 34px; }
+html[data-theme] .display-stage .silver-bar > * { margin-top: 10px; }
+
+/* ================= per theme ================= */
+
+/* Candy Cane: red headers with white lettering, green actions */
+html[data-theme="candy"] .board-head { background: #C8102E; border-bottom: 4px solid #fff; box-shadow: inset 0 -4px 0 #1B8653; }
+html[data-theme="candy"] .code-chip, html[data-theme="candy"] .code-inline { background: #C8102E; }
+html[data-theme="candy"] .score-pill { background: #1B8653; }
+html[data-theme="candy"] .home, html[data-theme="candy"] .display-stage {
+  background: radial-gradient(1200px 600px at 50% -10%, #fff 0%, var(--bg) 55%), var(--bg);
+}
+
+/* Frost: deep winter-blue headers with a frosted edge, icy gradient backdrops */
+html[data-theme="frost"] body { background: linear-gradient(180deg, #F6FAFE 0%, #E6F0F9 100%) fixed; }
+html[data-theme="frost"] .phone, html[data-theme="frost"] .page { background: transparent; }
+html[data-theme="frost"] .board-head { background: linear-gradient(180deg, #1C4E7E, #10304F); border-bottom: 3px solid #BFE3FF; }
+html[data-theme="frost"] .board-tile.open { background: linear-gradient(180deg, #FFFFFF, #F1F7FD); border-color: #D2E3F3; }
+html[data-theme="frost"] .card, html[data-theme="frost"] .lb-row, html[data-theme="frost"] .set-card { border-color: #DCE9F5; }
+html[data-theme="frost"] .display-stage {
+  background: radial-gradient(1400px 700px at 50% -20%, #FFFFFF 0%, #EAF3FB 55%, #D9E8F5 100%);
+}
+html[data-theme="frost"] .home { background: radial-gradient(1200px 600px at 50% -10%, #fff 0%, #E6F0F9 65%); }
+html[data-theme="frost"] .topbar, html[data-theme="frost"] .phone-header, html[data-theme="frost"] .host-foot {
+  background: rgba(255, 255, 255, .86); backdrop-filter: blur(8px);
+}
+
+/* Evergreen Lodge: cranberry headers with gold trim, pine actions, warm paper backgrounds */
+html[data-theme="lodge"] .board-head { background: #8E1F33; border-bottom: 3px solid #C9A227; }
+html[data-theme="lodge"] .board-tile.open { color: #1F5C45; }
+html[data-theme="lodge"] .code-chip, html[data-theme="lodge"] .code-inline { background: #1F5C45; }
+html[data-theme="lodge"] .score-pill { background: #1F5C45; }
+html[data-theme="lodge"] .stage-title, html[data-theme="lodge"] .d-title, html[data-theme="lodge"] .phone-center h1 { color: #123B2C; }
+html[data-theme="lodge"] .home, html[data-theme="lodge"] .display-stage {
+  background: radial-gradient(1200px 600px at 50% -10%, #FFFDF8 0%, var(--bg) 60%);
+}
+html[data-theme="lodge"] .lb-rank { background: #F1E7D3; }
+html[data-theme="lodge"] .place-1 .podium-block { background: linear-gradient(180deg, #F3D77A, #C9A227); }
+html[data-theme="lodge"] .display-stage .silver-bar::after { height: 10px; }
+html[data-theme="lodge"] .display-stage .silver-bar { box-shadow: inset 0 10px 0 0 transparent, inset 0 12px 0 0 #C9A227; }
+
+/* every striped surface repeats the same seamless tile */
+html[data-theme] .board-tile.played, html[data-theme] .board-tile.skipped, html[data-theme] .q-pill.done, html[data-theme] .lb-scorebar,
+html[data-theme] .topbar::after, html[data-theme] .phone-header::after { background-size: var(--candy-size); }
+html[data-theme] .answer-status.done { background-size: auto, var(--candy-size); }
+
+/* ---------- celebration scene: snowy ground and Christmas trees (WinterScene.tsx) ---------- */
+html[data-theme] { --tree: #1F7A4A; --tree-2: #1A6A40; --tree-3: #155A36; --trunk: #6B4A2B; --light-a: #D62839; --light-b: #F3C44A; --light-c: #FFFFFF; --star: #F3C44A; --ground: #FFFFFF; }
+html[data-theme="frost"] { --tree: #2F6E8F; --tree-2: #275E7C; --tree-3: #1F4E69; --light-a: #BFE3FF; --light-b: #FFFFFF; --light-c: #7FB7E8; --star: #DCEFFF; }
+html[data-theme="lodge"] { --tree: #24614A; --tree-2: #1F5640; --tree-3: #194735; --trunk: #5A3B22; --light-a: #C9A227; --light-b: #A4243B; --light-c: #FFF3D6; --star: #E0B83A; --ground: #FFFCF6; }
+.winter-scene { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; pointer-events: none; z-index: 0; }
+.ws-display { height: 300px; }
+.ws-phone { position: relative; height: 150px; margin-top: auto; flex-shrink: 0; }
+.d-final { position: static; }
+.d-final > :not(.winter-scene) { position: relative; z-index: 1; }
+.ws-tree-0 { fill: var(--tree); } .ws-tree-1 { fill: var(--tree-2); } .ws-tree-2 { fill: var(--tree-3); }
+.ws-trunk { fill: var(--trunk); }
+.ws-snowline { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; opacity: .9; }
+.ws-phone .ws-snowline { stroke-width: 2.5; }
+.ws-star { fill: var(--star); filter: drop-shadow(0 0 6px color-mix(in srgb, var(--star) 70%, transparent)); }
+.ws-light { animation: ws-twinkle 1.6s ease-in-out infinite; }
+.ws-light-0 { fill: var(--light-a); } .ws-light-1 { fill: var(--light-b); } .ws-light-2 { fill: var(--light-c); }
+@keyframes ws-twinkle { 50% { opacity: .35; } }
+.ws-ground { fill: var(--ground); filter: drop-shadow(0 -2px 6px rgba(60, 90, 120, .18)); }
+@media (prefers-reduced-motion: reduce) { .ws-light { animation: none; } }
+/* the phone's final screen gets a little room for the scene */
+html[data-theme] .phone-center.final { padding-bottom: 0; }
+
+/* the host switched the falling snow off (the rest of the theme stays) */
+html[data-snow="off"] body::before, html[data-snow="off"] body::after { display: none; }
