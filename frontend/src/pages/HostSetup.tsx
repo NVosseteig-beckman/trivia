@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { AddRegular, ArrowLeftRegular, BoardRegular, EditRegular, ListRegular, PlayFilled, HistoryRegular, TrophyRegular } from "@fluentui/react-icons";
+import { AddRegular, ArrowLeftRegular, BoardRegular, EditRegular, ListRegular, PlayFilled, HistoryRegular, TrophyRegular, SettingsRegular } from "@fluentui/react-icons";
 import { Wordmark } from "../components/Brand";
 import { SettingsForm, Toggle } from "../components/Controls";
 import { cleanSetForPlay, DEFAULT_SETTINGS, setProblems, TYPE_INFO } from "../lib/meta";
 import { store } from "../lib/storage";
+import { isHandheld } from "../lib/device";
 import type { QuestionSet, Settings } from "../lib/types";
 
 export function useBuiltinSets() {
@@ -60,7 +61,9 @@ export function HostSetup() {
   const [selectedId, setSelectedId] = useState<string | null>(params.get("set"));
   const selected = all.find((s) => s.id === selectedId) ?? (builtin ? builtin[0] : undefined);
   const [settings, setSettings] = useState<Settings>({ ...DEFAULT_SETTINGS, ...rememberedPrefs() });
-  const [openDisplay, setOpenDisplay] = useState(true);
+  // A phone can't drive the projector in a second window: it gets instructions in the game instead.
+  const handheld = useMemo(isHandheld, []);
+  const [openDisplay, setOpenDisplay] = useState(!handheld);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   const last = store.lastGame();
@@ -82,7 +85,7 @@ export function HostSetup() {
     setBusy(true);
     setErr("");
     // Open the window inside the click so popup blockers allow it; point it at the game once it exists.
-    const win = openDisplay ? window.open("about:blank", "trivia-display") : null;
+    const win = openDisplay && !handheld ? window.open("about:blank", "trivia-display") : null;
     try {
       const res = await fetch("/api/rooms", {
         method: "POST",
@@ -96,7 +99,7 @@ export function HostSetup() {
       store.setHostToken(body.code, body.hostToken);
       store.setLastGame(body.code);
       if (win) win.location.href = `/display/${body.code}`;
-      nav(`/host/${body.code}`);
+      nav(`/host/${body.code}`, { state: { bigScreenHelp: handheld } });
     } catch (e) {
       win?.close();
       setErr((e as Error).message);
@@ -112,8 +115,8 @@ export function HostSetup() {
         <span className="topbar-title">Host a game</span>
         <span className="spacer" />
         {lastAlive && last && <Link className="btn btn-ghost" to={`/host/${last.code}`}><HistoryRegular /> Back to game {last.code}</Link>}
-        <Link className="btn btn-ghost" to="/history"><TrophyRegular /> Game history</Link>
-        <Link className="btn btn-ghost" to="/designer"><EditRegular /> Question designer</Link>
+        <Link className="btn btn-ghost" to="/history" aria-label="Game history"><TrophyRegular /> <span className="tb-label">Game history</span></Link>
+        <Link className="btn btn-ghost" to="/designer" aria-label="Question designer"><EditRegular /> <span className="tb-label">Question designer</span></Link>
       </header>
       <main className="setup-main">
         <section className="setup-sets">
@@ -127,7 +130,7 @@ export function HostSetup() {
             <Link to="/designer" className="set-card new-set"><AddRegular /> Design your own set</Link>
           </div>
         </section>
-        <aside className="setup-side card">
+        <aside className="setup-side card" id="game-options">
           <h2>2. Game options</h2>
           {selected && (
             <p className="muted small">
@@ -136,8 +139,13 @@ export function HostSetup() {
             </p>
           )}
           <SettingsForm value={settings} onChange={setSettings} format={selected?.format ?? "sequence"} />
-          <Toggle checked={openDisplay} onChange={setOpenDisplay} label="Open the big-screen display in a new window"
-            help="Drag it to the projector and press F for full screen" />
+          {handheld ? (
+            <p className="muted small">You're on a phone, so it'll be your remote control. Once the lobby is open we'll show
+              you how to put the game on the projector.</p>
+          ) : (
+            <Toggle checked={openDisplay} onChange={setOpenDisplay} label="Open the big-screen display in a new window"
+              help="Drag it to the projector and press F for full screen" />
+          )}
           {problems.length > 0 && <p className="form-error">This set needs fixing first: {problems[0]}</p>}
           {err && <p className="form-error">{err}</p>}
           <button className="btn btn-primary btn-xl" disabled={!selected || busy || problems.length > 0} onClick={create}>
@@ -145,6 +153,19 @@ export function HostSetup() {
           </button>
         </aside>
       </main>
+      <div className="setup-go narrow-only">
+        <div className="setup-go-text">
+          <span className="muted small">Ready to play</span>
+          <b>{selected?.title ?? "Pick a set"}</b>
+        </div>
+        <a className="btn btn-ghost btn-icon" href="#game-options" aria-label="Game options"
+          onClick={(e) => { e.preventDefault(); document.getElementById("game-options")?.scrollIntoView({ behavior: "smooth" }); }}>
+          <SettingsRegular />
+        </a>
+        <button className="btn btn-primary btn-lg" disabled={!selected || busy || problems.length > 0} onClick={create}>
+          <PlayFilled /> Open lobby
+        </button>
+      </div>
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import { Fragment, useCallback, useEffect, useMemo, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { QRCodeSVG } from "qrcode.react";
 import {
@@ -7,6 +7,7 @@ import {
   DismissCircleFilled, DismissRegular, EyeOffRegular, EyeRegular, LinkRegular, NextRegular, PauseRegular, PeopleRegular,
   PlayRegular, SettingsRegular, StopRegular, SubtractRegular, TimerRegular, TrophyRegular, WifiOffRegular, WindowNewRegular,
   ArrowRightFilled, CheckmarkRegular, ChevronRightRegular, ChevronLeftRegular, SlideTextRegular, QrCodeRegular, HistoryRegular,
+  MoreHorizontalRegular, ShareRegular,
 } from "@fluentui/react-icons";
 import { useAdvanceRemaining, useGameSocket, useRemaining } from "../lib/socket";
 import { ReviewModal } from "../components/ReviewModal";
@@ -21,6 +22,8 @@ import { Leaderboard, Podium } from "../components/Leaderboard";
 import { BoardGrid } from "../components/Board";
 import { ConnectionBanner, SettingsForm, Toggle, useToast } from "../components/Controls";
 import { Num } from "../components/AnimatedNumber";
+import { BigScreenHelp } from "../components/BigScreenHelp";
+import { isHandheld } from "../lib/device";
 
 function useHostToken(code: string) {
   return useMemo(() => {
@@ -60,6 +63,12 @@ export function HostControl() {
   // Looking back at a question that's already been played (doesn't affect the game).
   const [reviewing, setReviewing] = useState<number | null>(null);
   const nav = useNavigate();
+  // Phones can't usefully pop the big screen open in another window, so they get instructions instead (straight away
+  // when the game was just created here).
+  const routed = useLocation().state as { bigScreenHelp?: boolean } | null;
+  const [bigHelp, setBigHelp] = useState(!!routed?.bigScreenHelp);
+  const [menu, setMenu] = useState(false);
+  const bigScreen = () => (isHandheld() ? setBigHelp(true) : openDisplay(code));
 
   useEffect(() => {
     if (game.error) {
@@ -134,6 +143,9 @@ export function HostControl() {
       toast.show(text);
     }
   };
+  const remoteUrl = `${location.origin}/host/${code}#t=${token}`;
+  const toggleJoin = () => send({ type: "settings", settings: { ...state.settings, showJoinOnDisplay: !state.showJoin } });
+  const toggleSettings = () => { setShowSettings(!showSettings); if (!showSettings) setCollapsed(false); };
   const endGame = () => {
     if (confirm("End the game now and show the final results?")) send({ type: "finish" });
   };
@@ -146,28 +158,29 @@ export function HostControl() {
         <span className="code-chip" title="Game code">{state.code}</span>
         <span className="muted small hide-narrow">{prettyHost()}/{state.code}</span>
         <span className="spacer" />
-        <button className="btn btn-ghost" aria-label="Big screen" title="Open the big-screen display" onClick={() => openDisplay(code)}><WindowNewRegular /> <span className="tb-label">Big screen</span></button>
-        <button className="btn btn-ghost" aria-label="Join link" title="Copy the join link" onClick={() => copy(joinUrl(code), "Join link")}><CopyRegular /> <span className="tb-label">Join link</span></button>
-        <button className="btn btn-ghost" aria-label="Remote" title="Run the game from another device (e.g. your phone)"
-          onClick={() => copy(`${location.origin}/host/${code}#t=${token}`, "Remote-control link")}>
+        <button className="btn btn-ghost" aria-label="Big screen" title="Open the big-screen display" onClick={bigScreen}><WindowNewRegular /> <span className="tb-label">Big screen</span></button>
+        <button className="btn btn-ghost wide-only" aria-label="Join link" title="Copy the join link" onClick={() => copy(joinUrl(code), "Join link")}><CopyRegular /> <span className="tb-label">Join link</span></button>
+        <button className="btn btn-ghost wide-only" aria-label="Remote" title="Run the game from another device (e.g. your phone)"
+          onClick={() => copy(remoteUrl, "Remote-control link")}>
           <LinkRegular /> <span className="tb-label">Remote</span>
         </button>
-        <button className={`btn btn-ghost ${state.showJoin ? "active" : ""}`} aria-pressed={!!state.showJoin}
+        <button className={`btn btn-ghost wide-only ${state.showJoin ? "active" : ""}`} aria-pressed={!!state.showJoin}
           aria-label="QR on screen" title="Show the join QR code and game code on the big screen during the game (for late joiners)"
-          onClick={() => send({ type: "settings", settings: { ...state.settings, showJoinOnDisplay: !state.showJoin } })}>
+          onClick={toggleJoin}>
           <QrCodeRegular /> <span className="tb-label">QR on screen</span>
         </button>
-        <button className={`btn btn-ghost ${presenter ? "active" : ""}`} onClick={() => setPresenter(!presenter)}
+        <button className={`btn btn-ghost wide-only ${presenter ? "active" : ""}`} onClick={() => setPresenter(!presenter)}
           title="Presenter mode: safe to show to the room. Hides the answer until the reveal and hides what each player picked."
           aria-pressed={presenter}>
           <SlideTextRegular /> {presenter ? "Presenting" : "Presenter mode"}
         </button>
-        <button className={`btn btn-ghost ${showSettings ? "active" : ""}`} onClick={() => { setShowSettings(!showSettings); if (!showSettings) setCollapsed(false); }}>
-          <SettingsRegular /> Options
+        <button className={`btn btn-ghost ${showSettings ? "active" : ""}`} aria-label="Options" onClick={toggleSettings}>
+          <SettingsRegular /> <span className="opt-label">Options</span>
         </button>
         {state.phase !== "final" && state.phase !== "lobby" && (
-          <button className="btn btn-ghost danger" onClick={endGame}><StopRegular /> End</button>
+          <button className="btn btn-ghost danger wide-only" onClick={endGame}><StopRegular /> End</button>
         )}
+        <button className="btn btn-ghost btn-icon narrow-only" aria-label="More" aria-expanded={menu} onClick={() => setMenu(true)}><MoreHorizontalRegular /></button>
       </header>
 
       {presenter && <div className="presenter-banner">Presenter mode: answers stay hidden until you reveal them.
@@ -183,7 +196,7 @@ export function HostControl() {
         </main>
         <aside className="host-side">
           {showSettings ? (
-            <div className="card side-card">
+            <div className="card side-card options-card">
               <div className="side-head">
                 <h3>Options</h3>
                 <button className="btn btn-ghost btn-icon" onClick={() => setShowSettings(false)} aria-label="Close"><DismissRegular /></button>
@@ -223,7 +236,7 @@ export function HostControl() {
           <>
             {(state.phase === "question" || state.phase === "locked") && (
               <button className="btn btn-ghost" onClick={() => send({ type: "skip" })} title="Throw this question out (no points)">
-                <NextRegular /> Skip question
+                <NextRegular /> Skip<span className="wide-only">&nbsp;question</span>
               </button>
             )}
             {state.phase === "reveal" && !state.leaderboardDue && (
@@ -242,9 +255,54 @@ export function HostControl() {
         <ReviewModal code={code} token={token} index={reviewing} played={playedIndexes(state)} state={state} send={send}
           onClose={() => setReviewing(null)} onGo={setReviewing} />
       )}
+      <AnimatePresence>
+        {bigHelp && <BigScreenHelp code={code} onClose={() => setBigHelp(false)} onCopy={copy} />}
+        {menu && (
+          <HostMenu onClose={() => setMenu(false)} items={[
+            { icon: <WindowNewRegular />, label: "Big screen", hint: "Put the game on the projector", run: bigScreen },
+            { icon: <CopyRegular />, label: "Copy join link", hint: `${prettyHost()}/${code}`, run: () => copy(joinUrl(code), "Join link") },
+            ...(navigator.share ? [{ icon: <ShareRegular />, label: "Share join link", hint: "Send it in a chat or email",
+              run: () => { navigator.share({ title: `Join trivia game ${code}`, url: joinUrl(code) }).catch(() => {}); } }] : []),
+            { icon: <LinkRegular />, label: "Copy remote-control link", hint: "Run the game from another device too", run: () => copy(remoteUrl, "Remote-control link") },
+            { icon: <QrCodeRegular />, label: "Join QR on the big screen", hint: "For late joiners", on: !!state.showJoin, run: toggleJoin, stay: true },
+            { icon: <SlideTextRegular />, label: "Presenter mode", hint: "Hide answers and picks until the reveal", on: presenter, run: () => setPresenter(!presenter), stay: true },
+            { icon: <SettingsRegular />, label: "Options", hint: "Timing, scoring, big screen", run: () => { setShowSettings(true); setCollapsed(false); } },
+            { icon: <HistoryRegular />, label: "Game history", hint: "Results of past games", run: () => nav("/history") },
+            ...(state.phase !== "final" && state.phase !== "lobby"
+              ? [{ icon: <StopRegular />, label: "End game", hint: "Show the final results now", danger: true, run: endGame }] : []),
+          ]} />
+        )}
+      </AnimatePresence>
       <ConnectionBanner status={status} />
       {toast.node}
     </div>
+  );
+}
+
+interface MenuItem { icon: React.ReactNode; label: string; hint?: string; run: () => void; on?: boolean; stay?: boolean; danger?: boolean }
+
+/** Phone menu: everything that lives in the top bar on a big screen. */
+function HostMenu({ items, onClose }: { items: MenuItem[]; onClose: () => void }) {
+  return (
+    <motion.div className="sheet-backdrop" onClick={onClose} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+      <motion.div className="sheet host-menu" onClick={(e) => e.stopPropagation()} role="menu" aria-label="Host menu"
+        initial={{ y: 60, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 60, opacity: 0 }} transition={{ type: "spring", stiffness: 420, damping: 36 }}>
+        <div className="sheet-head">
+          <h2>Host menu</h2>
+          <button className="btn btn-ghost btn-icon" onClick={onClose} aria-label="Close"><DismissRegular /></button>
+        </div>
+        <div className="host-menu-list">
+          {items.map((it) => (
+            <button key={it.label} role={it.on === undefined ? "menuitem" : "menuitemcheckbox"} aria-checked={it.on}
+              className={`host-menu-item ${it.danger ? "danger" : ""}`} onClick={() => { if (!it.stay) onClose(); it.run(); }}>
+              <span className="hmi-icon">{it.icon}</span>
+              <span className="hmi-text"><b>{it.label}</b>{it.hint && <span className="muted small">{it.hint}</span>}</span>
+              {it.on !== undefined && <span className={`hmi-switch ${it.on ? "on" : ""}`} aria-hidden><span /></span>}
+            </button>
+          ))}
+        </div>
+      </motion.div>
+    </motion.div>
   );
 }
 
@@ -323,8 +381,10 @@ function Stage({ state, game, presenter, onReview }: {
             <p className="lead">Players join at <b>{prettyHost()}</b> with code <b className="code-inline">{state.code}</b>,
               or by scanning the QR code on the big screen.</p>
             <p className="big-count"><PeopleRegular /> {state.playerCount} joined</p>
-            <p className="muted small">Tip: open <b>Big screen</b>, drag it to the projector and press <kbd>F</kbd> for full
+            <p className="muted small wide-only">Tip: open <b>Big screen</b>, drag it to the projector and press <kbd>F</kbd> for full
               screen. Press <kbd>Space</kbd> here to move the game along.</p>
+            <p className="muted small narrow-only">Tip: tap <b>Big screen</b> at the top to see how to show the game on the
+              projector. Start when everyone's in.</p>
           </div>
         </div>
       );
@@ -337,7 +397,8 @@ function Stage({ state, game, presenter, onReview }: {
           {state.picker && <p className="muted">They answered fastest. You can also pick for them.</p>}
           <BoardGrid board={state.board ?? []} size="md" onPick={(index) => send({ type: "pick", index })}
             onHover={(index) => send({ type: "hover", index })} onReview={onReview} />
-          <p className="muted small">Pointing at a tile highlights it on the big screen. Click a played tile to look back at it.</p>
+          <p className="muted small wide-only">Pointing at a tile highlights it on the big screen. Click a played tile to look back at it.</p>
+          <p className="muted small narrow-only">Tap a tile to play it. Tap a played tile to look back at it.</p>
         </div>
       );
     case "question":
