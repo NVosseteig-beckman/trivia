@@ -452,7 +452,7 @@
         2
       ],
       "explanation": "Benchtop ultracentrifuges can exceed 1,000,000 × g, enough to sediment viruses and large macromolecules.",
-      "category": "Lab Life",
+      "category": "Beckman Bonanza",
       "difficulty": "easy",
       "points": 100
     },
@@ -470,7 +470,7 @@
         2
       ],
       "explanation": "And a microlitre is exactly one cubic millimetre.",
-      "category": "Lab Life",
+      "category": "Beckman Bonanza",
       "difficulty": "easy",
       "points": 200
     },
@@ -485,7 +485,7 @@
         "Erlenmeyer flask"
       ],
       "explanation": "Emil Erlenmeyer introduced it in 1860. The narrow neck reduces splashing when you swirl.",
-      "category": "Lab Life",
+      "category": "Beckman Bonanza",
       "difficulty": "medium",
       "points": 300
     },
@@ -503,7 +503,7 @@
         1
       ],
       "explanation": "It is a thick glass slide with a precisely ruled grid and a chamber of known depth, so a count under the microscope gives a concentration.",
-      "category": "Lab Life",
+      "category": "Beckman Bonanza",
       "difficulty": "medium",
       "points": 400
     },
@@ -515,7 +515,7 @@
         1
       ],
       "explanation": "It's the opposite: intact membranes keep the dye out, so dead cells turn blue. That's the basis of dye-exclusion viability counts.",
-      "category": "Lab Life",
+      "category": "Beckman Bonanza",
       "difficulty": "hard",
       "points": 500
     }

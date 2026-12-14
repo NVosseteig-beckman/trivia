@@ -1955,7 +1955,7 @@
         2
       ],
       "explanation": "Named after Julius Petri, who worked in Robert Koch's lab in the 1880s. Agar itself comes from seaweed.",
-      "category": "Lab Life",
+      "category": "Beckman Bonanza",
       "difficulty": "easy",
       "points": 100
     },
@@ -1973,7 +1973,7 @@
         0
       ],
       "explanation": "Stretched out end to end, the DNA in a single human cell would be about two metres long.",
-      "category": "Lab Life",
+      "category": "Beckman Bonanza",
       "difficulty": "easy",
       "points": 100
     },
@@ -1991,7 +1991,7 @@
         0
       ],
       "explanation": "Pure water at 25 °C is pH 7. Each step on the scale is a tenfold change in hydrogen ion concentration.",
-      "category": "Lab Life",
+      "category": "Beckman Bonanza",
       "difficulty": "easy",
       "points": 100
     },
@@ -2009,7 +2009,7 @@
         1
       ],
       "explanation": "Named after Georg Ohm. Its symbol is the Greek letter omega, Ω.",
-      "category": "Lab Life",
+      "category": "Beckman Bonanza",
       "difficulty": "easy",
       "points": 200
     },
@@ -2027,7 +2027,7 @@
         2
       ],
       "explanation": "Physics in 1903 and Chemistry in 1911. She was the first person ever to win two Nobel Prizes.",
-      "category": "Lab Life",
+      "category": "Beckman Bonanza",
       "difficulty": "easy",
       "points": 200
     },
@@ -2039,7 +2039,7 @@
         0
       ],
       "explanation": "Swiss engineer George de Mestral studied the burrs under a microscope in the 1940s. The name blends 'velours' and 'crochet'.",
-      "category": "Lab Life",
+      "category": "Beckman Bonanza",
       "difficulty": "easy",
       "points": 200
     },
@@ -2057,7 +2057,7 @@
         3
       ],
       "explanation": "His predicted 'eka-aluminium' turned up in 1875 as gallium, a metal that melts in your hand.",
-      "category": "Lab Life",
+      "category": "Beckman Bonanza",
       "difficulty": "medium",
       "points": 300
     },
@@ -2075,7 +2075,7 @@
         2
       ],
       "explanation": "A standard cycle holds 121 °C at about one atmosphere above normal pressure. Charles Chamberland, a colleague of Louis Pasteur, invented it in 1879.",
-      "category": "Lab Life",
+      "category": "Beckman Bonanza",
       "difficulty": "medium",
       "points": 300
     },
@@ -2088,7 +2088,7 @@
         "Buret"
       ],
       "explanation": "You read it from the bottom of the meniscus, at eye level, to avoid parallax error.",
-      "category": "Lab Life",
+      "category": "Beckman Bonanza",
       "difficulty": "medium",
       "points": 300
     },
@@ -2106,7 +2106,7 @@
         3
       ],
       "explanation": "He used material from cowpox. The word 'vaccine' comes from 'vacca', Latin for cow.",
-      "category": "Lab Life",
+      "category": "Beckman Bonanza",
       "difficulty": "medium",
       "points": 400
     },
@@ -2124,7 +2124,7 @@
         0
       ],
       "explanation": "From the Latin 'hydrargyrum', 'liquid silver'. Bromine is the only other element that is liquid at room temperature.",
-      "category": "Lab Life",
+      "category": "Beckman Bonanza",
       "difficulty": "medium",
       "points": 400
     },
@@ -2136,7 +2136,7 @@
         0
       ],
       "explanation": "That's about 77 K. Spilled on a warm bench, it skitters around on a cushion of its own vapor: the Leidenfrost effect.",
-      "category": "Lab Life",
+      "category": "Beckman Bonanza",
       "difficulty": "medium",
       "points": 400
     },
@@ -2154,7 +2154,7 @@
         2
       ],
       "explanation": "He noticed that uranium salts fogged a photographic plate wrapped in black paper. He shared the 1903 Nobel Prize with Marie and Pierre Curie.",
-      "category": "Lab Life",
+      "category": "Beckman Bonanza",
       "difficulty": "hard",
       "points": 500
     },
@@ -2172,7 +2172,7 @@
         3
       ],
       "explanation": "Light Amplification by Stimulated Emission of Radiation. Theodore Maiman built the first working laser in 1960 using a ruby crystal.",
-      "category": "Lab Life",
+      "category": "Beckman Bonanza",
       "difficulty": "hard",
       "points": 500
     },
@@ -2190,7 +2190,7 @@
         1
       ],
       "explanation": "A Dutch cloth merchant by trade, he called the tiny creatures 'animalcules' and reported them in letters to the Royal Society.",
-      "category": "Lab Life",
+      "category": "Beckman Bonanza",
       "difficulty": "hard",
       "points": 500
     }

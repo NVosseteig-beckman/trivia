@@ -22,7 +22,7 @@ export function BoardGrid({ board, onPick, size = "lg", active, onHover, spotlig
     <div className={`board board-${size}`} style={{ gridTemplateColumns: `repeat(${board.length}, minmax(0, 1fr))` }}
       onMouseLeave={() => onHover?.(null)}>
       {board.map((col) => (
-        <div key={col.name} className="board-head">{col.name}</div>
+        <div key={col.name} className="board-head" title={col.name}>{softHyphens(col.name)}</div>
       ))}
       {Array.from({ length: rows }).map((_, r) =>
         board.map((col) => {
@@ -48,4 +48,27 @@ export function BoardGrid({ board, onPick, size = "lg", active, onHover, spotlig
       )}
     </div>
   );
+}
+
+const VOWEL = /[aeiouy]/i;
+
+/**
+ * Puts a soft hyphen in each long word, so a narrow phone column breaks "Knowledge" as "Know-ledge"
+ * rather than mid-syllable (Chrome on Windows has no hyphenation dictionary for `hyphens: auto`).
+ * The break goes nearest the middle, preferring a split inside a consonant pair before a vowel or before a "tr"-style cluster (Know-ledge, Christ-mas, Snow-flakes), then after a vowel.
+ */
+function softHyphens(name: string) {
+  return name.replace(/[A-Za-z]{8,}/g, (w) => {
+    const mid = w.length / 2;
+    let best = -1, score = Infinity;
+    for (let i = 3; i <= w.length - 3; i++) {
+      const a = VOWEL.test(w[i - 1]), b = VOWEL.test(w[i]), c = VOWEL.test(w[i + 1]);
+      if (b || (/[lr]/i.test(w[i]) && /[bcdfgkpt]/i.test(w[i - 1]))) continue; // keep "fl", "tr" together
+      const cluster = /[bcdfgkpt]/i.test(w[i]) && /[lr]/i.test(w[i + 1]);
+      const kind = (!a && c) || cluster ? 0 : a && c ? 1 : 2;
+      const s = Math.abs(i - mid) + kind * 1.5;
+      if (s < score) { score = s; best = i; }
+    }
+    return best < 0 ? w : w.slice(0, best) + "\u00AD" + w.slice(best);
+  });
 }
