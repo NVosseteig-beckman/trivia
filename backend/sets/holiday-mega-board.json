@@ -1943,255 +1943,254 @@
     },
     {
       "id": "hmb-b061",
-      "type": "multiple_choice",
-      "prompt": "Which shallow, lidded dish is used to grow bacteria on agar?",
-      "choices": [
-        "Beaker",
-        "Watch glass",
-        "Petri dish",
-        "Crucible"
-      ],
+      "type": "true_false",
+      "prompt": "Your washing machine's spin cycle works on the same idea as a centrifuge.",
       "correct": [
-        2
+        0
       ],
-      "explanation": "Named after Julius Petri, who worked in Robert Koch's lab in the 1880s. Agar itself comes from seaweed.",
-      "category": "Beckman Bonanza",
+      "explanation": "Both spin to fling heavier things outward: water out of your clothes, or cells to the bottom of a tube.",
       "difficulty": "easy",
+      "category": "Beckman Bonanza",
       "points": 100
     },
     {
       "id": "hmb-b062",
       "type": "multiple_choice",
-      "prompt": "What does DNA stand for?",
+      "prompt": "The PASS method for using a fire extinguisher stands for Pull, Aim, Squeeze and what?",
       "choices": [
-        "Deoxyribonucleic acid",
-        "Dinitrogen acid",
-        "Deoxyribose nitrate",
-        "Dual nucleotide array"
+        "Spray",
+        "Stop",
+        "Sweep",
+        "Shout"
       ],
       "correct": [
-        0
+        2
       ],
-      "explanation": "Stretched out end to end, the DNA in a single human cell would be about two metres long.",
-      "category": "Beckman Bonanza",
+      "explanation": "Sweep the nozzle side to side at the base of the fire, not at the flames.",
       "difficulty": "easy",
+      "category": "Beckman Bonanza",
       "points": 100
     },
     {
       "id": "hmb-b063",
       "type": "multiple_choice",
-      "prompt": "On the pH scale, what does a value of 7 indicate?",
+      "prompt": "Vi-CELL analyzers, made in Loveland, count cells and tell you whether they are what?",
       "choices": [
-        "Neutral",
-        "Strongly acidic",
-        "Strongly basic",
-        "Saturated"
+        "Alive or dead",
+        "Male or female",
+        "Old or young",
+        "Hungry or full"
       ],
       "correct": [
         0
       ],
-      "explanation": "Pure water at 25 °C is pH 7. Each step on the scale is a tenfold change in hydrogen ion concentration.",
-      "category": "Beckman Bonanza",
+      "explanation": "That's cell viability. Dead cells soak up trypan blue dye while live ones keep it out, and Vi-CELL images and counts both.",
       "difficulty": "easy",
+      "category": "Beckman Bonanza",
       "points": 100
     },
     {
       "id": "hmb-b064",
       "type": "multiple_choice",
-      "prompt": "What is the SI unit of electrical resistance?",
+      "prompt": "Which mountain range rises just west of Loveland, Colorado?",
       "choices": [
-        "Volt",
-        "Ohm",
-        "Ampere",
-        "Watt"
+        "The Rocky Mountains",
+        "The Appalachians",
+        "The Sierra Nevada",
+        "The Cascades"
       ],
       "correct": [
-        1
+        0
       ],
-      "explanation": "Named after Georg Ohm. Its symbol is the Greek letter omega, Ω.",
-      "category": "Beckman Bonanza",
+      "explanation": "Loveland sits on the Front Range. Rocky Mountain National Park is under an hour's drive up the Big Thompson Canyon.",
       "difficulty": "easy",
+      "category": "Beckman Bonanza",
       "points": 200
     },
     {
       "id": "hmb-b065",
       "type": "multiple_choice",
-      "prompt": "Marie Curie won Nobel Prizes in Physics and in which other field?",
+      "prompt": "Before starting a centrifuge, tubes of matching weight go directly opposite each other. What is this called?",
       "choices": [
-        "Medicine",
-        "Peace",
-        "Chemistry",
-        "Literature"
+        "Calibrating",
+        "Leveling",
+        "Balancing",
+        "Aligning"
       ],
       "correct": [
         2
       ],
-      "explanation": "Physics in 1903 and Chemistry in 1911. She was the first person ever to win two Nobel Prizes.",
-      "category": "Beckman Bonanza",
+      "explanation": "An unbalanced rotor wobbles at speed, which is hard on the centrifuge. Modern ones shut down when they sense it.",
       "difficulty": "easy",
+      "category": "Beckman Bonanza",
       "points": 200
     },
     {
       "id": "hmb-b066",
       "type": "true_false",
-      "prompt": "Velcro was inspired by burrs that stuck to a dog's fur after a walk.",
+      "prompt": "Most snowflakes start growing around a tiny particle, such as a speck of dust or pollen.",
       "correct": [
         0
       ],
-      "explanation": "Swiss engineer George de Mestral studied the burrs under a microscope in the 1940s. The name blends 'velours' and 'crochet'.",
-      "category": "Beckman Bonanza",
+      "explanation": "Water vapour needs something to freeze onto. In clouds that nucleus is usually dust, pollen, sea salt or even bacteria.",
       "difficulty": "easy",
+      "category": "Beckman Bonanza",
       "points": 200
     },
     {
       "id": "hmb-b067",
       "type": "multiple_choice",
-      "prompt": "Which chemist published a periodic table in 1869 that left gaps for elements not yet discovered?",
+      "prompt": "Every chemical at work comes with an SDS. What does SDS stand for?",
       "choices": [
-        "John Dalton",
-        "Antoine Lavoisier",
-        "Niels Bohr",
-        "Dmitri Mendeleev"
+        "Safety Data Sheet",
+        "Standard Disposal Statement",
+        "Substance Detail Summary",
+        "Storage and Disposal Sheet"
       ],
       "correct": [
-        3
+        0
       ],
-      "explanation": "His predicted 'eka-aluminium' turned up in 1875 as gallium, a metal that melts in your hand.",
-      "category": "Beckman Bonanza",
+      "explanation": "It replaced the older MSDS and always has the same 16 sections, so first-aid and spill advice are easy to find.",
       "difficulty": "medium",
+      "category": "Beckman Bonanza",
       "points": 300
     },
     {
       "id": "hmb-b068",
       "type": "multiple_choice",
-      "prompt": "What does an autoclave use to sterilize lab equipment?",
+      "prompt": "Beckman Coulter's headquarters is in Brea, in which US state?",
       "choices": [
-        "Ultraviolet light",
-        "Ethanol vapor",
-        "Pressurized steam",
-        "Dry ice"
+        "Colorado",
+        "California",
+        "Indiana",
+        "Florida"
       ],
       "correct": [
-        2
+        1
       ],
-      "explanation": "A standard cycle holds 121 °C at about one atmosphere above normal pressure. Charles Chamberland, a colleague of Louis Pasteur, invented it in 1879.",
-      "category": "Beckman Bonanza",
+      "explanation": "Brea is in Orange County. Beckman Coulter Life Sciences has major sites in Indianapolis and Loveland too.",
       "difficulty": "medium",
+      "category": "Beckman Bonanza",
       "points": 300
     },
     {
       "id": "hmb-b069",
-      "type": "free_text",
-      "prompt": "Which long, graduated glass tube with a stopcock at the bottom is used to deliver precise volumes during a titration?",
-      "accepted": [
-        "Burette",
-        "Buret"
+      "type": "multiple_choice",
+      "prompt": "What do MET ONE particle counters keep an eye on?",
+      "choices": [
+        "Ocean water",
+        "Cleanroom air",
+        "Blood samples",
+        "Garden soil"
       ],
-      "explanation": "You read it from the bottom of the meniscus, at eye level, to avoid parallax error.",
-      "category": "Beckman Bonanza",
+      "correct": [
+        1
+      ],
+      "explanation": "They count airborne particles by size so pharmaceutical and semiconductor cleanrooms can show they meet their ISO class.",
       "difficulty": "medium",
+      "category": "Beckman Bonanza",
       "points": 300
     },
     {
       "id": "hmb-b070",
       "type": "multiple_choice",
-      "prompt": "Who developed the first vaccine, against smallpox, in 1796?",
+      "prompt": "Arnold Beckman, founder of Beckman Instruments, was born in 1900. How old was he when he died in 2004?",
       "choices": [
-        "Louis Pasteur",
-        "Robert Koch",
-        "Jonas Salk",
-        "Edward Jenner"
+        "94",
+        "99",
+        "104",
+        "110"
       ],
       "correct": [
-        3
+        2
       ],
-      "explanation": "He used material from cowpox. The word 'vaccine' comes from 'vacca', Latin for cow.",
-      "category": "Beckman Bonanza",
+      "explanation": "He lived from April 1900 to May 2004, and gave much of his fortune to science through the Arnold and Mabel Beckman Foundation.",
       "difficulty": "medium",
+      "category": "Beckman Bonanza",
       "points": 400
     },
     {
       "id": "hmb-b071",
-      "type": "multiple_choice",
-      "prompt": "Which element has the chemical symbol Hg?",
-      "choices": [
-        "Mercury",
-        "Magnesium",
-        "Hydrogen",
-        "Silver"
-      ],
+      "type": "true_false",
+      "prompt": "In ISO cleanroom classes, a higher class number means a cleaner room.",
       "correct": [
-        0
+        1
       ],
-      "explanation": "From the Latin 'hydrargyrum', 'liquid silver'. Bromine is the only other element that is liquid at room temperature.",
-      "category": "Beckman Bonanza",
+      "explanation": "It's the other way round: ISO Class 1 is the cleanest and Class 9 is about ordinary room air. Each step allows about ten times more particles.",
       "difficulty": "medium",
+      "category": "Beckman Bonanza",
       "points": 400
     },
     {
       "id": "hmb-b072",
-      "type": "true_false",
-      "prompt": "Liquid nitrogen boils at about −196 °C.",
+      "type": "multiple_choice",
+      "prompt": "HIAC liquid particle counters check which of these for tiny specks floating in it?",
+      "choices": [
+        "Injectable medicines",
+        "Breakfast cereal",
+        "Snow globes",
+        "Concrete"
+      ],
       "correct": [
         0
       ],
-      "explanation": "That's about 77 K. Spilled on a warm bench, it skitters around on a cushion of its own vapor: the Leidenfrost effect.",
-      "category": "Beckman Bonanza",
+      "explanation": "Pharmacopeia rules limit the particles allowed in injectables, and HIAC counters are a standard way to check them.",
       "difficulty": "medium",
+      "category": "Beckman Bonanza",
       "points": 400
     },
     {
       "id": "hmb-b073",
       "type": "multiple_choice",
-      "prompt": "The SI unit of radioactivity is named after which scientist, who discovered radioactivity in 1896?",
+      "prompt": "In the Coulter principle, the size of each electrical pulse is proportional to the particle's what?",
       "choices": [
-        "Ernest Rutherford",
-        "Hans Geiger",
-        "Henri Becquerel",
-        "Wilhelm Röntgen"
+        "Colour",
+        "Surface charge",
+        "Volume",
+        "Temperature"
       ],
       "correct": [
         2
       ],
-      "explanation": "He noticed that uranium salts fogged a photographic plate wrapped in black paper. He shared the 1903 Nobel Prize with Marie and Pierre Curie.",
-      "category": "Beckman Bonanza",
+      "explanation": "So a Coulter counter sizes particles by the space they take up, whatever their colour or shape.",
       "difficulty": "hard",
+      "category": "Beckman Bonanza",
       "points": 500
     },
     {
       "id": "hmb-b074",
       "type": "multiple_choice",
-      "prompt": "In the word 'laser', what does the S stand for?",
+      "prompt": "Wallace Coulter co-founded Coulter Electronics in 1958 with whom?",
       "choices": [
-        "Spectral",
-        "Solid",
-        "Synchronized",
-        "Stimulated"
+        "Arnold Beckman",
+        "His brother Joseph",
+        "His college roommate",
+        "His father"
       ],
       "correct": [
-        3
+        1
       ],
-      "explanation": "Light Amplification by Stimulated Emission of Radiation. Theodore Maiman built the first working laser in 1960 using a ruby crystal.",
-      "category": "Beckman Bonanza",
+      "explanation": "Wallace was the inventor and Joseph the engineer. They started out in Chicago before moving the company to Florida.",
       "difficulty": "hard",
+      "category": "Beckman Bonanza",
       "points": 500
     },
     {
       "id": "hmb-b075",
       "type": "multiple_choice",
-      "prompt": "Who first observed bacteria, in the 1670s, using single-lens microscopes he made himself?",
+      "prompt": "Beckman Instruments bought Coulter Corporation in which year, creating Beckman Coulter?",
       "choices": [
-        "Robert Koch",
-        "Antonie van Leeuwenhoek",
-        "Louis Pasteur",
-        "Robert Hooke"
+        "1985",
+        "1991",
+        "1997",
+        "2005"
       ],
       "correct": [
-        1
+        2
       ],
-      "explanation": "A Dutch cloth merchant by trade, he called the tiny creatures 'animalcules' and reported them in letters to the Royal Society.",
-      "category": "Beckman Bonanza",
+      "explanation": "The combined company took the name Beckman Coulter, and joined Danaher in 2011.",
       "difficulty": "hard",
+      "category": "Beckman Bonanza",
       "points": 500
     }
   ]

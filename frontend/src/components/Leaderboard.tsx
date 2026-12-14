@@ -24,7 +24,7 @@ export function Leaderboard({ rows, limit = 10, showDelta = true, highlight }: {
               <span className="lb-rank">{r.rank}</span>
               <span className="lb-avatar">{r.avatar}</span>
               <span className="lb-name">
-                {r.name}
+                <span className="lb-name-text">{r.name}</span>
                 {r.streak >= 3 && <span className="lb-streak" title={`${r.streak} in a row`}><FireFilled />{r.streak}</span>}
               </span>
               {moved !== 0 && (

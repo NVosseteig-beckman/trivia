@@ -1,463 +1,386 @@
 {
   "id": "beckman-bonanza",
   "title": "Beckman Bonanza",
-  "description": "Cell health, centrifuges, particle counting and the science behind our instruments.",
+  "description": "Our company, our Loveland products and the world around them: cell health, particle counting, cleanrooms and centrifuges. The Coulter questions are the tough ones.",
   "order": 4,
   "questions": [
     {
-      "id": "lab-001",
-      "type": "multiple_choice",
-      "prompt": "Which organelle is famously called 'the powerhouse of the cell'?",
-      "choices": [
-        "Ribosome",
-        "Golgi apparatus",
-        "Mitochondrion",
-        "Lysosome"
-      ],
-      "correct": [
-        2
-      ],
-      "explanation": "Mitochondria even carry their own small circular genome, a clue to their bacterial ancestry.",
-      "category": "Biology",
-      "difficulty": "easy"
-    },
-    {
-      "id": "lab-002",
-      "type": "multiple_choice",
-      "prompt": "Who discovered penicillin in 1928 after noticing mould on a culture plate?",
-      "choices": [
-        "Louis Pasteur",
-        "Alexander Fleming",
-        "Robert Koch",
-        "Joseph Lister"
-      ],
-      "correct": [
-        1
-      ],
-      "explanation": "Fleming shared the 1945 Nobel Prize with Howard Florey and Ernst Chain, who turned it into a usable drug.",
-      "category": "Lab Life",
-      "difficulty": "easy"
-    },
-    {
-      "id": "lab-003",
-      "type": "multiple_choice",
-      "prompt": "What does PCR stand for?",
-      "choices": [
-        "Protein Chain Reaction",
-        "Primer Copy Replication",
-        "Polymer Cleavage Reaction",
-        "Polymerase Chain Reaction"
-      ],
-      "correct": [
-        3
-      ],
-      "explanation": "Kary Mullis won the 1993 Nobel Prize in Chemistry for inventing it.",
-      "category": "Lab Life",
-      "difficulty": "easy"
-    },
-    {
-      "id": "lab-004",
-      "type": "multiple_choice",
-      "prompt": "In a centrifuge protocol that says '10,000 × g', what does g mean?",
-      "choices": [
-        "Grams of sample",
-        "Multiples of Earth's gravity",
-        "Gallons per minute",
-        "Gauge pressure"
-      ],
-      "correct": [
-        1
-      ],
-      "explanation": "Relative centrifugal force depends on both speed and rotor radius, so × g travels between rotors better than rpm does.",
-      "category": "Lab Life",
-      "difficulty": "easy"
-    },
-    {
-      "id": "lab-005",
-      "type": "multiple_choice",
-      "prompt": "Which base is found in RNA but not in DNA?",
-      "choices": [
-        "Thymine",
-        "Cytosine",
-        "Guanine",
-        "Uracil"
-      ],
-      "correct": [
-        3
-      ],
-      "explanation": "Uracil takes the place of thymine. Thymine is just uracil with an extra methyl group.",
-      "category": "Biology",
-      "difficulty": "easy"
-    },
-    {
-      "id": "lab-006",
-      "type": "multiple_choice",
-      "prompt": "Photo 51, the famous X-ray diffraction image of DNA, came from whose work?",
-      "choices": [
-        "Rosalind Franklin",
-        "Barbara McClintock",
-        "Dorothy Hodgkin",
-        "Marie Curie"
-      ],
-      "correct": [
-        0
-      ],
-      "explanation": "It was taken in 1952 at King's College London with her PhD student Raymond Gosling.",
-      "category": "History",
-      "difficulty": "medium"
-    },
-    {
-      "id": "lab-007",
-      "type": "multiple_choice",
-      "prompt": "The 'S' in '70S ribosome' is a Svedberg unit. What does it measure?",
-      "choices": [
-        "Diameter in nm",
-        "Sedimentation rate",
-        "Mass in kDa",
-        "Surface charge"
-      ],
-      "correct": [
-        1
-      ],
-      "explanation": "S values aren't additive: a 50S and a 30S subunit make a 70S ribosome. Theodor Svedberg won the 1926 Nobel Prize for ultracentrifuge work.",
-      "category": "Lab Life",
-      "difficulty": "hard"
-    },
-    {
-      "id": "lab-008",
-      "type": "multiple_choice",
-      "prompt": "Roughly how many base pairs are in one copy of the human genome?",
-      "choices": [
-        "3 million",
-        "300 million",
-        "3 billion",
-        "30 billion"
-      ],
-      "correct": [
-        2
-      ],
-      "explanation": "About 3.1 billion, and a diploid cell holds two copies: around 2 metres of DNA packed into a nucleus a few micrometres wide.",
-      "category": "Biology",
-      "difficulty": "medium"
-    },
-    {
-      "id": "lab-009",
-      "type": "multiple_choice",
-      "prompt": "Which microscopy breakthrough won the 2014 Nobel Prize in Chemistry?",
-      "choices": [
-        "Cryo-electron microscopy",
-        "Phase contrast",
-        "Super-resolution fluorescence",
-        "Confocal scanning"
-      ],
-      "correct": [
-        2
-      ],
-      "explanation": "Betzig, Hell and Moerner beat the diffraction limit. Cryo-EM followed in 2017; phase contrast won the 1953 Physics prize.",
-      "category": "Lab Life",
-      "difficulty": "hard"
-    },
-    {
-      "id": "lab-010",
-      "type": "multiple_choice",
-      "prompt": "Arnold Beckman's 1934 pH meter was first built to measure the acidity of what?",
-      "choices": [
-        "Seawater",
-        "Lemon juice",
-        "Blood",
-        "Coffee"
-      ],
-      "correct": [
-        1
-      ],
-      "explanation": "A citrus growers' chemist needed a rugged meter. Beckman used a vacuum-tube amplifier on a glass electrode, and the 'acidimeter' sold for $195.",
-      "category": "Lab Life",
-      "difficulty": "medium"
-    },
-    {
-      "id": "lab-011",
-      "type": "multiple_choice",
-      "prompt": "The Coulter principle counts and sizes cells by detecting changes in what as they pass through a tiny aperture?",
-      "choices": [
-        "Light scatter",
-        "Fluorescence",
-        "Magnetic field",
-        "Electrical impedance"
-      ],
-      "correct": [
-        3
-      ],
-      "explanation": "Wallace Coulter was told 'you cannot patent a hole', but his patent was granted in 1953.",
-      "category": "Lab Life",
-      "difficulty": "medium"
-    },
-    {
-      "id": "lab-012",
-      "type": "multiple_choice",
-      "prompt": "What organism did Gregor Mendel use in his classic inheritance experiments?",
-      "choices": [
-        "Fruit flies",
-        "Corn",
-        "Pea plants",
-        "Mice"
-      ],
-      "correct": [
-        2
-      ],
-      "explanation": "He tracked traits like seed shape and flower color across thousands of pea plants.",
-      "category": "Biology",
-      "difficulty": "easy"
-    },
-    {
-      "id": "lab-013",
-      "type": "multiple_choice",
-      "prompt": "Which 1958 experiment showed DNA replication is semiconservative, using density-gradient centrifugation?",
-      "choices": [
-        "Meselson–Stahl",
-        "Hershey–Chase",
-        "Avery–MacLeod–McCarty",
-        "Miller–Urey"
-      ],
-      "correct": [
-        0
-      ],
-      "explanation": "They grew E. coli on heavy ¹⁵N, then switched to ¹⁴N and separated the DNA in a caesium chloride gradient.",
-      "category": "History",
-      "difficulty": "hard",
-      "timeLimit": 25
-    },
-    {
-      "id": "lab-014",
-      "type": "true_false",
-      "prompt": "Robert Hooke coined the word 'cell' after looking at cork under a microscope.",
-      "correct": [
-        0
-      ],
-      "explanation": "In his 1665 book Micrographia. The empty compartments reminded him of small rooms.",
-      "category": "History",
-      "difficulty": "medium"
-    },
-    {
-      "id": "lab-015",
-      "type": "true_false",
-      "prompt": "Mature human red blood cells contain a nucleus.",
-      "correct": [
-        1
-      ],
-      "explanation": "They eject it as they mature, leaving more room for hemoglobin.",
-      "category": "Biology",
-      "difficulty": "medium"
-    },
-    {
-      "id": "lab-016",
-      "type": "true_false",
-      "prompt": "Taq polymerase, used in PCR, comes from a bacterium first found in Yellowstone hot springs.",
-      "correct": [
-        0
-      ],
-      "explanation": "Thomas Brock and Hudson Freeze isolated Thermus aquaticus there in the 1960s. Its enzyme survives the heat of PCR cycling.",
-      "category": "Lab Life",
-      "difficulty": "medium"
-    },
-    {
-      "id": "lab-017",
-      "type": "free_text",
-      "prompt": "Which type of RNA carries amino acids to the ribosome?",
-      "accepted": [
-        "tRNA",
-        "transfer RNA",
-        "transfer-RNA",
-        "t-RNA"
-      ],
-      "explanation": "Each tRNA reads a codon with its anticodon and delivers the matching amino acid.",
-      "category": "Biology",
-      "difficulty": "medium"
-    },
-    {
-      "id": "lab-018",
-      "type": "free_text",
-      "prompt": "In a Gram stain, what color do Gram-positive bacteria appear?",
-      "accepted": [
-        "Purple",
-        "Violet",
-        "Dark purple",
-        "Blue-purple",
-        "Purple-blue",
-        "Blue",
-        "Crystal violet"
-      ],
-      "explanation": "Their thick peptidoglycan wall holds on to the crystal violet dye. Gram-negatives lose it and pick up the pink counterstain.",
-      "category": "Lab Life",
-      "difficulty": "medium"
-    },
-    {
-      "id": "lab-019",
-      "type": "numeric",
-      "prompt": "How many chromosomes are in a typical human somatic cell?",
-      "answer": 46,
-      "tolerance": 0,
-      "unit": "chromosomes",
-      "explanation": "23 pairs. Until 1956 the textbook number was 48.",
-      "category": "Biology",
-      "difficulty": "easy"
-    },
-    {
       "id": "bb-001",
       "type": "multiple_choice",
-      "prompt": "Vi-CELL cell viability analyzers check whether cells are alive using which classic dye?",
+      "prompt": "Vi-CELL analyzers, made in Loveland, count cells and tell you whether they are what?",
       "choices": [
-        "Methylene blue",
-        "Crystal violet",
-        "Coomassie blue",
-        "Trypan blue"
+        "Alive or dead",
+        "Male or female",
+        "Old or young",
+        "Hungry or full"
       ],
       "correct": [
-        3
+        0
       ],
-      "explanation": "Live cells with intact membranes keep trypan blue out; dead cells soak it up. Vi-CELL automates the classic trypan blue exclusion count.",
-      "category": "Cell Health",
-      "difficulty": "easy"
+      "explanation": "That's cell viability. Dead cells soak up trypan blue dye while live ones keep it out, and Vi-CELL images and counts both.",
+      "difficulty": "easy",
+      "category": "Cell Health"
     },
     {
       "id": "bb-002",
       "type": "true_false",
-      "prompt": "In a trypan blue count, the cells that turn blue are the healthy ones.",
+      "prompt": "Most snowflakes start growing around a tiny particle, such as a speck of dust or pollen.",
       "correct": [
-        1
+        0
       ],
-      "explanation": "It's the other way round: blue means a leaky membrane, which means a dead cell.",
-      "category": "Cell Health",
-      "difficulty": "medium"
+      "explanation": "Water vapour needs something to freeze onto. In clouds that nucleus is usually dust, pollen, sea salt or even bacteria.",
+      "difficulty": "easy",
+      "category": "Particle Counting"
     },
     {
       "id": "bb-003",
       "type": "multiple_choice",
-      "prompt": "Before automated counters like Vi-CELL, labs counted cells by hand using which special slide?",
+      "prompt": "Lab coat, safety glasses and gloves are the classic examples of PPE. What does PPE stand for?",
       "choices": [
-        "Gel tray",
-        "Cuvette",
-        "Hemocytometer",
-        "Petri dish"
+        "Primary protective equipment",
+        "Personal safety essentials",
+        "Personal protective equipment",
+        "Protective personnel equipment"
       ],
       "correct": [
         2
       ],
-      "explanation": "Squinting at a grid of squares under a microscope: slow, tiring, and two people rarely get the same number.",
-      "category": "Cell Health",
-      "difficulty": "easy"
+      "explanation": "Like a good winter coat, it only works if you actually put it on before heading out.",
+      "difficulty": "easy",
+      "category": "Cleanrooms & Safety"
     },
     {
       "id": "bb-004",
-      "type": "numeric",
-      "prompt": "Each large square of a standard hemocytometer holds 0.1 µL. Multiply the average count per square by what number to get cells per mL?",
-      "answer": 10000,
-      "tolerance": 0,
-      "unit": "",
-      "explanation": "1 mL ÷ 0.1 µL = 10,000. So 50 cells per square means 500,000 cells/mL, before any dilution factor.",
-      "category": "Cell Health",
-      "difficulty": "hard",
-      "timeLimit": 30
+      "type": "multiple_choice",
+      "prompt": "Cleanroom workers wear head-to-toe suits so they don't shed particles onto the product. What are those suits nicknamed?",
+      "choices": [
+        "Snowsuits",
+        "Bunny suits",
+        "Moon suits",
+        "Penguin suits"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "People shed skin flakes, hair and fibres all day long, so in a cleanroom everything but the eyes gets covered.",
+      "difficulty": "easy",
+      "category": "Cleanrooms & Safety"
     },
     {
       "id": "bb-005",
       "type": "multiple_choice",
-      "prompt": "How is percent viability calculated?",
+      "prompt": "The PASS method for using a fire extinguisher stands for Pull, Aim, Squeeze and what?",
       "choices": [
-        "Dead cells ÷ live cells × 100",
-        "Total cells ÷ live cells × 100",
-        "Live cells ÷ dead cells × 100",
-        "Live cells ÷ total cells × 100"
-      ],
-      "correct": [
-        3
-      ],
-      "explanation": "Vi-CELL reports it for every sample alongside total and viable cell concentration.",
-      "category": "Cell Health",
-      "difficulty": "easy"
-    },
-    {
-      "id": "bb-006",
-      "type": "multiple_choice",
-      "prompt": "Annexin V staining is a classic early marker of what?",
-      "choices": [
-        "Cell division",
-        "Bacterial contamination",
-        "Apoptosis",
-        "Protein synthesis"
+        "Spray",
+        "Stop",
+        "Sweep",
+        "Shout"
       ],
       "correct": [
         2
       ],
-      "explanation": "Cells in early apoptosis flip phosphatidylserine to the outside of their membrane, where Annexin V binds to it.",
-      "category": "Cell Health",
-      "difficulty": "medium"
+      "explanation": "Sweep the nozzle side to side at the base of the fire, not at the flames.",
+      "difficulty": "easy",
+      "category": "Cleanrooms & Safety"
+    },
+    {
+      "id": "bb-006",
+      "type": "true_false",
+      "prompt": "Your washing machine's spin cycle works on the same idea as a centrifuge.",
+      "correct": [
+        0
+      ],
+      "explanation": "Both spin to fling heavier things outward: water out of your clothes, or cells to the bottom of a tube.",
+      "difficulty": "easy",
+      "category": "Centrifuges"
     },
     {
       "id": "bb-007",
-      "type": "true_false",
-      "prompt": "Mycoplasma contamination usually turns cell culture media visibly cloudy.",
-      "correct": [
-        1
+      "type": "multiple_choice",
+      "prompt": "Before starting a centrifuge, tubes of matching weight go directly opposite each other. What is this called?",
+      "choices": [
+        "Calibrating",
+        "Leveling",
+        "Balancing",
+        "Aligning"
       ],
-      "explanation": "Mycoplasma are tiny and have no cell wall. They rarely cloud the media, which is why labs test for them with PCR or DNA stains.",
-      "category": "Cell Health",
-      "difficulty": "medium"
+      "correct": [
+        2
+      ],
+      "explanation": "An unbalanced rotor wobbles at speed, which is hard on the centrifuge. Modern ones shut down when they sense it.",
+      "difficulty": "easy",
+      "category": "Centrifuges"
     },
     {
       "id": "bb-008",
       "type": "multiple_choice",
-      "prompt": "HeLa, the first immortal human cell line, came from cells taken from whom in 1951?",
+      "prompt": "Beckman Coulter is one of the operating companies of which global science and technology group?",
       "choices": [
-        "Helen Lane",
-        "Hannah Lee",
-        "Helga Larsen",
-        "Henrietta Lacks"
-      ],
-      "correct": [
-        3
-      ],
-      "explanation": "Her cells were taken without her knowledge or consent and are still used in labs worldwide. 'Helen Lane' was a cover name once used to hide her identity.",
-      "category": "Cell Health",
-      "difficulty": "medium"
-    },
-    {
-      "id": "bb-009",
-      "type": "multiple_choice",
-      "prompt": "In the Coulter Principle, the size of each electrical pulse is proportional to the particle's what?",
-      "choices": [
-        "Surface charge",
-        "Refractive index",
-        "Color",
-        "Volume"
-      ],
-      "correct": [
-        3
-      ],
-      "explanation": "That's why Coulter counters like the Multisizer report a volume-based size that doesn't depend on a particle's color or optical properties.",
-      "category": "Particle Counting",
-      "difficulty": "medium"
-    },
-    {
-      "id": "bb-010",
-      "type": "multiple_choice",
-      "prompt": "Coulter counters need the particles suspended in what?",
-      "choices": [
-        "Mineral oil",
-        "Deionized water",
-        "An electrolyte solution",
-        "Air"
+        "Thermo Fisher",
+        "Siemens",
+        "Danaher",
+        "3M"
       ],
       "correct": [
         2
       ],
-      "explanation": "Current has to flow through the aperture for the method to work. Beckman's ISOTON II diluent is a buffered saline solution.",
-      "category": "Particle Counting",
-      "difficulty": "medium"
+      "explanation": "Danaher acquired Beckman Coulter in 2011. Its other companies include Cepheid, Leica Microsystems and SCIEX.",
+      "difficulty": "easy",
+      "category": "Beckman & Loveland"
+    },
+    {
+      "id": "bb-009",
+      "type": "multiple_choice",
+      "prompt": "Loveland, Colorado is nicknamed the Sweetheart City. Every February its post office re-mails thousands of what?",
+      "choices": [
+        "Christmas cards",
+        "Valentines",
+        "Love letters to Santa",
+        "Wedding invitations"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Volunteers have hand-stamped valentines with a special Loveland cachet and verse for more than 75 years, for senders all over the world.",
+      "difficulty": "easy",
+      "category": "Beckman & Loveland"
+    },
+    {
+      "id": "bb-010",
+      "type": "multiple_choice",
+      "prompt": "Which mountain range rises just west of Loveland, Colorado?",
+      "choices": [
+        "The Rocky Mountains",
+        "The Appalachians",
+        "The Sierra Nevada",
+        "The Cascades"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Loveland sits on the Front Range. Rocky Mountain National Park is under an hour's drive up the Big Thompson Canyon.",
+      "difficulty": "easy",
+      "category": "Beckman & Loveland"
     },
     {
       "id": "bb-011",
       "type": "multiple_choice",
-      "prompt": "The Coulter Principle's first big job was counting what?",
+      "prompt": "Before automated counters like Vi-CELL, how did labs count cells?",
+      "choices": [
+        "By weighing them",
+        "By hand, on a gridded glass slide under a microscope",
+        "By listening to them",
+        "They didn't count them"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The slide is a hemocytometer. Counting squares by eye with a clicker was slow and varied from person to person.",
+      "difficulty": "medium",
+      "category": "Cell Health"
+    },
+    {
+      "id": "bb-012",
+      "type": "multiple_choice",
+      "prompt": "A human hair is roughly how wide?",
+      "choices": [
+        "About 0.7 micrometres",
+        "About 7 micrometres",
+        "About 70 micrometres",
+        "About 700 micrometres"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Usually somewhere between 50 and 100 µm. Particle counters routinely measure things a hundred times smaller.",
+      "difficulty": "medium",
+      "category": "Particle Counting"
+    },
+    {
+      "id": "bb-013",
+      "type": "multiple_choice",
+      "prompt": "What do MET ONE particle counters keep an eye on?",
+      "choices": [
+        "Ocean water",
+        "Cleanroom air",
+        "Blood samples",
+        "Garden soil"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "They count airborne particles by size so pharmaceutical and semiconductor cleanrooms can show they meet their ISO class.",
+      "difficulty": "medium",
+      "category": "Particle Counting"
+    },
+    {
+      "id": "bb-014",
+      "type": "multiple_choice",
+      "prompt": "HIAC liquid particle counters check which of these for tiny specks floating in it?",
+      "choices": [
+        "Injectable medicines",
+        "Breakfast cereal",
+        "Snow globes",
+        "Concrete"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Pharmacopeia rules limit the particles allowed in injectables, and HIAC counters are a standard way to check them.",
+      "difficulty": "medium",
+      "category": "Particle Counting"
+    },
+    {
+      "id": "bb-015",
+      "type": "multiple_choice",
+      "prompt": "In a cleanroom, what is usually the biggest source of particles?",
+      "choices": [
+        "The air vents",
+        "The machines",
+        "The people working in it",
+        "The walls and floor"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Even a person sitting still sheds a huge number of particles every minute, which is why gowning is so strict and MET ONE counters keep watch on the air.",
+      "difficulty": "medium",
+      "category": "Cleanrooms & Safety"
+    },
+    {
+      "id": "bb-016",
+      "type": "multiple_choice",
+      "prompt": "Why do many cleanrooms have an air shower at the entrance?",
+      "choices": [
+        "To warm people up",
+        "To blow particles off people before they go in",
+        "To dry wet gowns",
+        "To check for metal objects"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Jets of filtered air knock loose dust and fibres from gowns before they can get into the room.",
+      "difficulty": "medium",
+      "category": "Cleanrooms & Safety"
+    },
+    {
+      "id": "bb-017",
+      "type": "true_false",
+      "prompt": "In ISO cleanroom classes, a higher class number means a cleaner room.",
+      "correct": [
+        1
+      ],
+      "explanation": "It's the other way round: ISO Class 1 is the cleanest and Class 9 is about ordinary room air. Each step allows about ten times more particles.",
+      "difficulty": "medium",
+      "category": "Cleanrooms & Safety"
+    },
+    {
+      "id": "bb-018",
+      "type": "multiple_choice",
+      "prompt": "Every chemical at work comes with an SDS. What does SDS stand for?",
+      "choices": [
+        "Safety Data Sheet",
+        "Standard Disposal Statement",
+        "Substance Detail Summary",
+        "Storage and Disposal Sheet"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "It replaced the older MSDS and always has the same 16 sections, so first-aid and spill advice are easy to find.",
+      "difficulty": "medium",
+      "category": "Cleanrooms & Safety"
+    },
+    {
+      "id": "bb-019",
+      "type": "multiple_choice",
+      "prompt": "Which amusement-park ride works like a centrifuge, pinning riders to the wall as it spins?",
+      "choices": [
+        "The Ferris wheel",
+        "The carousel",
+        "The Rotor (or Gravitron)",
+        "The log flume"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "It spins fast enough that riders stay stuck to the wall even when the floor drops away.",
+      "difficulty": "medium",
+      "category": "Centrifuges"
+    },
+    {
+      "id": "bb-020",
+      "type": "multiple_choice",
+      "prompt": "Beckman Coulter's centrifuges include the Optima, the Allegra and which floor-standing line?",
+      "choices": [
+        "Avanti",
+        "Biomek",
+        "CytoFLEX",
+        "Echo"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Biomek handles liquids, CytoFLEX is a flow cytometer and Echo moves droplets with sound.",
+      "difficulty": "medium",
+      "category": "Centrifuges"
+    },
+    {
+      "id": "bb-021",
+      "type": "multiple_choice",
+      "prompt": "Beckman Coulter's headquarters is in Brea, in which US state?",
+      "choices": [
+        "Colorado",
+        "California",
+        "Indiana",
+        "Florida"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Brea is in Orange County. Beckman Coulter Life Sciences has major sites in Indianapolis and Loveland too.",
+      "difficulty": "medium",
+      "category": "Beckman & Loveland"
+    },
+    {
+      "id": "bb-022",
+      "type": "multiple_choice",
+      "prompt": "Arnold Beckman's first big invention, the 1934 pH meter, was built to help a citrus growers' lab test the acidity of what?",
+      "choices": [
+        "Orange juice",
+        "Grapefruit peel",
+        "Lemon juice",
+        "Lime soda"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The lab now known as Sunkist needed a quick way to measure lemon juice acidity. The result became the first commercially successful pH meter.",
+      "difficulty": "medium",
+      "category": "Beckman & Loveland"
+    },
+    {
+      "id": "bb-023",
+      "type": "multiple_choice",
+      "prompt": "Arnold Beckman, founder of Beckman Instruments, was born in 1900. How old was he when he died in 2004?",
+      "choices": [
+        "94",
+        "99",
+        "104",
+        "110"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "He lived from April 1900 to May 2004, and gave much of his fortune to science through the Arnold and Mabel Beckman Foundation.",
+      "difficulty": "medium",
+      "category": "Beckman & Loveland"
+    },
+    {
+      "id": "bb-024",
+      "type": "multiple_choice",
+      "prompt": "Wallace Coulter's invention was first put to work counting what?",
       "choices": [
         "Bacteria in milk",
         "Pollen grains",
@@ -467,326 +390,94 @@
       "correct": [
         2
       ],
-      "explanation": "Counting blood cells by hand was slow and error-prone. Coulter counters made fast blood counts routine and launched automated hematology.",
-      "category": "Particle Counting",
-      "difficulty": "easy"
-    },
-    {
-      "id": "bb-012",
-      "type": "multiple_choice",
-      "prompt": "Wallace Coulter co-founded Coulter Electronics in 1958 with whom?",
-      "choices": [
-        "His brother Joseph",
-        "His college roommate",
-        "Arnold Beckman",
-        "His father"
-      ],
-      "correct": [
-        0
-      ],
-      "explanation": "Wallace and Joseph Coulter built the company around the Coulter Principle. It merged with Beckman Instruments in 1997.",
-      "category": "Beckman History",
-      "difficulty": "medium"
-    },
-    {
-      "id": "bb-013",
-      "type": "multiple_choice",
-      "prompt": "HIAC liquid particle counters help check injectable drugs for subvisible particles under which pharmacopeia chapter?",
-      "choices": [
-        "ISO 9001",
-        "USP <1>",
-        "USP <788>",
-        "USP <71>"
-      ],
-      "correct": [
-        2
-      ],
-      "explanation": "Particles in an injection can block tiny blood vessels, so USP <788> sets limits for particles 10 µm and 25 µm and larger. USP <71> covers sterility testing.",
-      "category": "Particle Counting",
-      "difficulty": "hard"
-    },
-    {
-      "id": "bb-014",
-      "type": "multiple_choice",
-      "prompt": "How do HIAC liquid particle counters detect particles?",
-      "choices": [
-        "Magnetic resonance",
-        "Electrical impedance through an aperture",
-        "Weighing the filtered sample",
-        "Light obscuration: each particle briefly blocks a light beam"
-      ],
-      "correct": [
-        3
-      ],
-      "explanation": "The dip in light reaching the detector reveals each particle and its size.",
-      "category": "Particle Counting",
-      "difficulty": "medium"
-    },
-    {
-      "id": "bb-015",
-      "type": "multiple_choice",
-      "prompt": "Where would you typically find a MET ONE particle counter at work?",
-      "choices": [
-        "Testing soil",
-        "Counting blood cells",
-        "Sampling ocean water",
-        "Monitoring cleanroom air"
-      ],
-      "correct": [
-        3
-      ],
-      "explanation": "MET ONE counters count airborne particles to certify and monitor cleanrooms, for example in pharmaceutical filling and semiconductor fabs.",
-      "category": "Particle Counting",
-      "difficulty": "easy"
-    },
-    {
-      "id": "bb-016",
-      "type": "multiple_choice",
-      "prompt": "An ISO Class 5 cleanroom roughly matches which class from the old US Federal Standard 209E?",
-      "choices": [
-        "Class 1",
-        "Class 100",
-        "Class 10,000",
-        "Class 100,000"
-      ],
-      "correct": [
-        1
-      ],
-      "explanation": "ISO 5 allows 3,520 particles of 0.5 µm or larger per cubic metre: about 100 per cubic foot, hence the old name.",
-      "category": "Particle Counting",
-      "difficulty": "hard"
-    },
-    {
-      "id": "bb-017",
-      "type": "multiple_choice",
-      "prompt": "Laser diffraction analyzers like the LS 13 320 work out particle size from what?",
-      "choices": [
-        "The sound particles make",
-        "How fast particles sink",
-        "The pattern of light scattered at different angles",
-        "Electrical pulses through an aperture"
-      ],
-      "correct": [
-        2
-      ],
-      "explanation": "Small particles scatter light at wide angles and large ones at narrow angles, so the pattern reveals the size distribution.",
-      "category": "Particle Counting",
-      "difficulty": "medium"
-    },
-    {
-      "id": "bb-018",
-      "type": "multiple_choice",
-      "prompt": "Why does an ultracentrifuge spin its rotor inside a vacuum chamber?",
-      "choices": [
-        "To make the run quieter",
-        "To make the rotor lighter",
-        "To keep samples sterile",
-        "To stop air friction from heating the rotor and sample"
-      ],
-      "correct": [
-        3
-      ],
-      "explanation": "At tens of thousands of rpm, air drag would generate a lot of heat. Optima ultracentrifuges pump the chamber down as they reach speed.",
-      "category": "Centrifugation",
-      "difficulty": "medium"
-    },
-    {
-      "id": "bb-019",
-      "type": "multiple_choice",
-      "prompt": "The Optima MAX-XP tabletop ultracentrifuge tops out at about how many rpm?",
-      "choices": [
-        "15,000",
-        "50,000",
-        "150,000",
-        "1,500,000"
-      ],
-      "correct": [
-        2
-      ],
-      "explanation": "That works out to more than 1,000,000 × g, from a machine that fits on a bench.",
-      "category": "Centrifugation",
-      "difficulty": "hard"
-    },
-    {
-      "id": "bb-020",
-      "type": "multiple_choice",
-      "prompt": "In a swinging-bucket rotor, where does the pellet form?",
-      "choices": [
-        "At the bottom of the tube",
-        "Along the side wall",
-        "In the middle of the liquid",
-        "At the top of the tube"
-      ],
-      "correct": [
-        0
-      ],
-      "explanation": "The buckets swing out horizontally during the run, so the force points straight down the tube. Fixed-angle rotors pellet against the outer side wall instead.",
-      "category": "Centrifugation",
-      "difficulty": "medium"
-    },
-    {
-      "id": "bb-021",
-      "type": "multiple_choice",
-      "prompt": "Which is Beckman's line of floor-standing high-performance (not ultra) centrifuges?",
-      "choices": [
-        "Biomek",
-        "Avanti",
-        "Microfuge",
-        "Optima"
-      ],
-      "correct": [
-        1
-      ],
-      "explanation": "Optima is the ultracentrifuge line, Allegra the benchtop line, Microfuge the microcentrifuges, and Biomek isn't a centrifuge at all.",
-      "category": "Centrifugation",
-      "difficulty": "medium"
-    },
-    {
-      "id": "bb-022",
-      "type": "true_false",
-      "prompt": "Two tubes holding equal volumes of different liquids are always balanced in a centrifuge.",
-      "correct": [
-        1
-      ],
-      "explanation": "Balance by mass, not volume. Liquids of different densities weigh different amounts, and at high speed that imbalance matters.",
-      "category": "Centrifugation",
-      "difficulty": "medium"
-    },
-    {
-      "id": "bb-023",
-      "type": "multiple_choice",
-      "prompt": "Beckman's ultracentrifuge business grew from which company it acquired in the 1950s?",
-      "choices": [
-        "Coulter",
-        "Labcyte",
-        "Sorvall",
-        "Spinco"
-      ],
-      "correct": [
-        3
-      ],
-      "explanation": "Spinco (Specialized Instruments Corporation) made the Model L preparative and Model E analytical ultracentrifuges.",
-      "category": "Beckman History",
-      "difficulty": "hard"
-    },
-    {
-      "id": "bb-024",
-      "type": "multiple_choice",
-      "prompt": "In flow cytometry, side scatter mostly tells you about a cell's what?",
-      "choices": [
-        "Size",
-        "Surface charge",
-        "Internal complexity or granularity",
-        "DNA content"
-      ],
-      "correct": [
-        2
-      ],
-      "explanation": "Forward scatter roughly tracks size; side scatter rises with granules and internal structure. That's how granulocytes stand apart from lymphocytes.",
-      "category": "Flow Cytometry",
-      "difficulty": "medium"
+      "explanation": "It turned a tedious count under the microscope into seconds of work, and the principle still runs inside hematology analyzers.",
+      "difficulty": "hard",
+      "category": "Coulter"
     },
     {
       "id": "bb-025",
       "type": "multiple_choice",
-      "prompt": "Beckman's CytoFLEX flow cytometers detect fluorescence with what instead of traditional photomultiplier tubes?",
+      "prompt": "The Coulter principle counts and sizes particles as they pass through a tiny hole. What does it measure?",
       "choices": [
-        "Thermocouples",
-        "Photographic film",
-        "CCD cameras",
-        "Avalanche photodiodes"
-      ],
-      "correct": [
-        3
-      ],
-      "explanation": "Avalanche photodiodes are especially sensitive at longer wavelengths and help keep the instrument compact.",
-      "category": "Flow Cytometry",
-      "difficulty": "hard"
-    },
-    {
-      "id": "bb-026",
-      "type": "multiple_choice",
-      "prompt": "Fluorophores like FITC and GFP are usually excited by which laser?",
-      "choices": [
-        "Blue, 488 nm",
-        "Red, 640 nm",
-        "Violet, 405 nm",
-        "UV, 355 nm"
-      ],
-      "correct": [
-        0
-      ],
-      "explanation": "The 488 nm blue laser is the workhorse of flow cytometry; FITC and GFP both glow green when it hits them.",
-      "category": "Flow Cytometry",
-      "difficulty": "medium"
-    },
-    {
-      "id": "bb-027",
-      "type": "multiple_choice",
-      "prompt": "Echo liquid handlers, part of Beckman Coulter Life Sciences since the 2019 Labcyte acquisition, move tiny droplets using what?",
-      "choices": [
-        "Sound",
-        "Tiny pipette tips",
-        "Static electricity",
-        "Magnets"
-      ],
-      "correct": [
-        0
-      ],
-      "explanation": "Acoustic droplet ejection: a pulse of sound launches nanoliter droplets up into an inverted plate, without anything touching the liquid.",
-      "category": "Automation",
-      "difficulty": "medium"
-    },
-    {
-      "id": "bb-028",
-      "type": "multiple_choice",
-      "prompt": "What do Biomek workstations do?",
-      "choices": [
-        "Automated liquid handling",
-        "DNA sequencing",
-        "Centrifugation",
-        "Cell imaging"
-      ],
-      "correct": [
-        0
-      ],
-      "explanation": "They pipette, mix and move plates around so a lab can run assays hands-free.",
-      "category": "Automation",
-      "difficulty": "easy"
-    },
-    {
-      "id": "bb-029",
-      "type": "multiple_choice",
-      "prompt": "Beckman's 1941 DU instrument was a landmark what?",
-      "choices": [
-        "Centrifuge",
-        "Mass spectrometer",
-        "pH meter",
-        "UV-visible spectrophotometer"
-      ],
-      "correct": [
-        3
-      ],
-      "explanation": "It made accurate absorbance measurements quick and routine, and became one of the most successful lab instruments of its era.",
-      "category": "Beckman History",
-      "difficulty": "medium"
-    },
-    {
-      "id": "bb-030",
-      "type": "multiple_choice",
-      "prompt": "Beckman Instruments and Coulter Corporation combined to form Beckman Coulter in which year?",
-      "choices": [
-        "1985",
-        "1997",
-        "2005",
-        "2011"
+        "Light scattered by each particle",
+        "A change in electrical resistance",
+        "The weight of each particle",
+        "The sound each particle makes"
       ],
       "correct": [
         1
       ],
-      "explanation": "Danaher then acquired Beckman Coulter in 2011.",
-      "category": "Beckman History",
-      "difficulty": "medium"
+      "explanation": "Particles in a salt solution are drawn through an aperture between two electrodes. Each one briefly raises the resistance, giving a pulse to count and size.",
+      "difficulty": "hard",
+      "category": "Coulter"
+    },
+    {
+      "id": "bb-026",
+      "type": "multiple_choice",
+      "prompt": "In the Coulter principle, the size of each electrical pulse is proportional to the particle's what?",
+      "choices": [
+        "Colour",
+        "Surface charge",
+        "Volume",
+        "Temperature"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "So a Coulter counter sizes particles by the space they take up, whatever their colour or shape.",
+      "difficulty": "hard",
+      "category": "Coulter"
+    },
+    {
+      "id": "bb-027",
+      "type": "multiple_choice",
+      "prompt": "For a Coulter counter to work, the particles must be suspended in what?",
+      "choices": [
+        "Pure deionized water",
+        "A salt (electrolyte) solution",
+        "Mineral oil",
+        "Air"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The current has to flow through the liquid, so pure water won't do.",
+      "difficulty": "hard",
+      "category": "Coulter"
+    },
+    {
+      "id": "bb-028",
+      "type": "multiple_choice",
+      "prompt": "Wallace Coulter co-founded Coulter Electronics in 1958 with whom?",
+      "choices": [
+        "Arnold Beckman",
+        "His brother Joseph",
+        "His college roommate",
+        "His father"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Wallace was the inventor and Joseph the engineer. They started out in Chicago before moving the company to Florida.",
+      "difficulty": "hard",
+      "category": "Coulter"
+    },
+    {
+      "id": "bb-029",
+      "type": "multiple_choice",
+      "prompt": "Beckman Instruments bought Coulter Corporation in which year, creating Beckman Coulter?",
+      "choices": [
+        "1985",
+        "1991",
+        "1997",
+        "2005"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The combined company took the name Beckman Coulter, and joined Danaher in 2011.",
+      "difficulty": "hard",
+      "category": "Coulter"
     }
   ]
 }

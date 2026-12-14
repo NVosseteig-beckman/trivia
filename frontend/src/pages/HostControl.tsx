@@ -1,4 +1,4 @@
-import { Fragment, useCallback, useEffect, useMemo, useState } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { QRCodeSVG } from "qrcode.react";
@@ -44,6 +44,7 @@ export function openDisplay(code: string) {
 }
 
 export function HostControl() {
+  const footRef = useFootHeight();
   const { code: raw = "" } = useParams();
   const code = raw.toUpperCase();
   const token = useHostToken(code);
@@ -219,7 +220,7 @@ export function HostControl() {
         </aside>
       </div>
 
-      <footer className="host-foot">
+      <footer className="host-foot" ref={footRef}>
         <Progress state={state} onReview={setReviewing} />
         <span className="spacer" />
         <AutoAdvance state={state} offset={game.offset} send={send} />
@@ -697,7 +698,35 @@ function PlayerList({ state, onKick, send, hideAnswers, onCollapse }: {
   );
 }
 
+/**
+ * On phones the host footer is fixed to the bottom of the window (a sticky one can sit under the browser's toolbar until
+ * you scroll). This publishes its height as --foot-h so the page leaves room for it.
+ */
+function useFootHeight() {
+  const ro = useRef<ResizeObserver | null>(null);
+  useEffect(() => () => { ro.current?.disconnect(); document.documentElement.style.removeProperty("--foot-h"); }, []);
+  // a callback ref: the footer only exists once the game state has arrived
+  return useCallback((el: HTMLElement | null) => {
+    ro.current?.disconnect();
+    if (!el) return;
+    const set = () => document.documentElement.style.setProperty("--foot-h", `${Math.ceil(el.getBoundingClientRect().height)}px`);
+    set();
+    ro.current = new ResizeObserver(set);
+    ro.current.observe(el);
+  }, []);
+}
+
 function Progress({ state, onReview }: { state: GameState; onReview: (index: number) => void }) {
+  // On a phone the pills scroll sideways: each new question brings its pill into view (the host can still scroll
+  // away to look at others; the next question brings it back).
+  const strip = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = strip.current;
+    const pill = el?.querySelector<HTMLElement>(".q-pill.current");
+    if (!el || !pill || el.scrollWidth <= el.clientWidth) return;
+    const left = pill.offsetLeft - el.offsetLeft - (el.clientWidth - pill.offsetWidth) / 2;
+    el.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+  }, [state.qIndex, state.format]);
   if (state.format === "board") {
     const tiles = (state.board ?? []).flatMap((c) => c.tiles);
     const done = tiles.filter((t) => t.state !== "open").length;
@@ -705,7 +734,7 @@ function Progress({ state, onReview }: { state: GameState; onReview: (index: num
   }
   const qs = state.questions ?? [];
   return (
-    <div className="q-pills" aria-label="Question progress">
+    <div className="q-pills" aria-label="Question progress" ref={strip}>
       {qs.map((q) => {
         const canReview = q.status !== "todo" && !(state.phase === "question" && q.index === state.qIndex);
         return canReview ? (

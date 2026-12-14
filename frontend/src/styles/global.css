@@ -309,12 +309,13 @@ button.score-pill:active { transform: scale(.95); }
 .join-title { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
 .join-title h1 { font-size: 1.4rem; }
 .join-avatar { font-size: 4rem; text-align: center; line-height: 1; animation: pop .3s; }
-.avatar-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; }
+.avatar-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
 .avatar-grid.small { max-width: 360px; }
 .avatar-btn {
   aspect-ratio: 1; border: 2px solid transparent; background: var(--surface); border-radius: 10px; font-size: 1.45rem;
-  cursor: pointer; display: grid; place-items: center; box-shadow: var(--shadow-1); padding: 0;
+  cursor: pointer; display: grid; place-items: center; box-shadow: var(--shadow-1); padding: 0; min-width: 0;
 }
+@media (max-width: 380px) { .avatar-grid { gap: 4px; } .avatar-btn { font-size: 1.2rem; border-radius: 8px; } }
 .avatar-btn.on { border-color: var(--hi500); background: var(--hi050); transform: scale(1.06); }
 .lobby-avatar {
   font-size: 5rem; line-height: 1; background: var(--surface); border: none; border-radius: 50%; width: 132px; height: 132px;
@@ -492,6 +493,8 @@ button.score-pill:active { transform: scale(.95); }
 .rank-3 .lb-rank { background: #E2A46E; }
 .lb-avatar { font-size: 1.6rem; }
 .lb-name { flex: 1; font-weight: 700; display: flex; align-items: center; gap: 8px; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.lb-name-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.lb-streak { flex-shrink: 0; }
 .lb-streak { font-size: .8em; font-weight: 800; color: #C25A00; }
 .lb-move { display: inline-flex; align-items: center; font-weight: 800; font-size: .85rem; }
 .lb-move.up { color: var(--success-dark); }
@@ -694,8 +697,8 @@ button.score-pill:active { transform: scale(.95); }
 .sq-responses { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
 .sq-timer { padding: 18px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .timer-clock { font-size: 1.6rem; font-weight: 800; font-variant-numeric: tabular-nums; }
-.timer-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; }
-.timer-btns .btn { padding: 0 8px; }
+.timer-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%; }
+.timer-btns .btn { padding: 0 8px; min-width: 0; }
 .sq-timer > .btn-red { width: 100%; }
 .sq-closed { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 10px 0; }
 .sq-closed-icon { font-size: 40px; color: var(--n300); }
@@ -1139,15 +1142,21 @@ button.q-pill { border: none; font: inherit; cursor: pointer; }
   /* host body and pinned footer */
   .host-body { padding: 12px 12px 0; gap: 12px; }
   .host-stage { padding-bottom: 4px; }
+  /* fixed (not sticky) so it never hides under the browser's toolbar; --foot-h (HostControl) keeps room for it */
   .host-foot {
-    position: sticky; bottom: 0; z-index: 9; flex-wrap: wrap; gap: 8px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; flex-wrap: wrap; gap: 8px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
     box-shadow: 0 -8px 24px rgba(0, 23, 38, .08);
   }
+  .page.host { padding-bottom: var(--foot-h, 120px); }
   .host-foot > .spacer { display: none; }
-  .host-foot .q-pills { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; width: 100%; padding: 2px; scrollbar-width: none; }
-  .host-foot .q-pill { flex-shrink: 0; }
+  .host-foot .q-pills {
+    flex-wrap: nowrap; overflow-x: auto; max-width: 100%; width: 100%; padding: 3px 2px; gap: 6px; scrollbar-width: none;
+    scroll-snap-type: x proximity; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12px, #000 calc(100% - 12px), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 12px, #000 calc(100% - 12px), transparent);
+  }
+  .host-foot .q-pill { flex-shrink: 0; width: 32px; height: 32px; border-radius: 9px; font-size: .8rem; scroll-snap-align: center; }
   .host-foot > .btn { flex: 0 1 auto; padding: 0 14px; }
-  .host-foot > .host-next { flex: 2 1 60%; }
+  .host-foot > .host-next { flex: 1 1 150px; min-width: 0; }
   .host-next kbd { display: none; }
   .host-foot .auto-adv { width: 100%; }
   .presenter-banner { font-size: .8rem; padding: 4px 10px; }
@@ -1253,4 +1262,35 @@ button.q-pill { border: none; font: inherit; cursor: pointer; }
 .board-turn .board-sm .board-head {
   text-transform: none; letter-spacing: 0; font-size: clamp(.5rem, 2.4vw, .72rem); line-height: 1.1; padding: 6px 2px;
   hyphens: manual; overflow-wrap: anywhere;
+}
+
+/* phones: the podium fits the screen (three columns sharing the width, names shortened with an ellipsis) */
+@media (max-width: 760px) {
+  .podium:not(.d-final .podium) { gap: 8px; margin: 6px 0 14px; }
+  .podium-slot { width: auto; flex: 1 1 0; min-width: 0; max-width: 160px; }
+  .podium-avatar { font-size: 2.4rem; }
+  .place-1 .podium-avatar { font-size: 3rem; }
+  .podium-name { font-size: .95rem; }
+  .podium-score { font-size: .85rem; }
+  .podium-block { font-size: 1.3rem; }
+  .place-1 .podium-block { height: 120px; }
+  .place-2 .podium-block { height: 88px; }
+  .place-3 .podium-block { height: 64px; }
+  /* played tiles: the look-back pill shrinks to the number so it fits a narrow tile */
+  .board-tile.reviewable .tile-review svg { display: none; }
+  .board-tile.reviewable { font-size: clamp(.7rem, 3vw, .95rem); }
+}
+@media (max-width: 380px) {
+  .timer-btns .btn { padding: 0 4px; gap: 3px; font-size: .82rem; }
+  .sq-timer { gap: 8px; padding: 10px; }
+  .sq-timer .timer-ring { width: 68px !important; height: 68px !important; }
+  .sq-timer .timer-num { font-size: 1.5rem !important; }
+  .host-foot > .btn { padding: 0 10px; }
+}
+/* phones: a narrower score bar leaves room for names; the final buttons fill their rows */
+@media (max-width: 760px) {
+  .lb-score:not(.d-leader .lb-score) { width: 96px; padding-right: 8px; }
+}
+@media (max-width: 1100px) {
+  .host-foot > .btn { flex: 1 1 auto; }
 }

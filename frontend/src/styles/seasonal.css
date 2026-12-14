@@ -94,8 +94,12 @@ html[data-theme] .board-tile.played, html[data-theme] .board-tile.skipped {
 }
 html[data-theme] .board-tile.reviewable .tile-review {
   background: rgba(255, 255, 255, .92); padding: 2px 10px; border-radius: 99px; color: var(--stripe-a); box-shadow: var(--shadow-1);
+  max-width: calc(100% - 6px);
 }
-html[data-theme] .q-pill.done { background: var(--candy); color: var(--ink); text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 2px #fff; }
+@media (max-width: 760px) { html[data-theme] .board-tile.reviewable .tile-review { padding: 1px 6px; } }
+/* finished questions: soft candy stripes with an outline, like played board tiles; the number stays easy to read */
+html[data-theme] .q-pill.done { background: var(--candy-soft); color: var(--ink); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--stripe-a) 35%, #fff); }
+html[data-theme] .q-pill.skipped { box-shadow: inset 0 0 0 1px var(--line); }
 html[data-theme] .q-pill.current { background: var(--hi500); }
 /* progress bars stay solid (stripes there are too busy) */
 html[data-theme] .answer-status.done { border: 2px solid transparent; background: linear-gradient(var(--success-light), var(--success-light)) padding-box, var(--candy) border-box; }
@@ -174,6 +178,8 @@ html[data-theme="alpine"] .home { background: radial-gradient(1200px 600px at 50
 html[data-theme] .board-tile.played, html[data-theme] .board-tile.skipped, html[data-theme] .q-pill.done, html[data-theme] .lb-scorebar,
 html[data-theme] .topbar::after, html[data-theme] .phone-header::after { background-size: var(--candy-size); }
 html[data-theme] .answer-status.done { background-size: auto, var(--candy-size); }
+/* question pills are small, so their stripes are finer */
+html[data-theme] .q-pill.done { background-size: 12px 12px; }
 
 /* ---------- celebration scene: snowy ground and Christmas trees (WinterScene.tsx) ---------- */
 html[data-theme] { --tree: #1F7A4A; --tree-2: #1A6A40; --tree-3: #155A36; --trunk: #6B4A2B; --light-a: #D62839; --light-b: #F3C44A; --light-c: #FFFFFF; --star: #F3C44A; --ground: #FFFFFF; }
@@ -183,6 +189,9 @@ html[data-theme="alpine"] { --light-a: #D62839; --light-c: #FFFFFF; --ground: #F
 .winter-scene { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; pointer-events: none; z-index: 0; }
 .ws-display { height: 300px; }
 .ws-phone { position: relative; height: 150px; margin-top: auto; flex-shrink: 0; }
+/* the snowy ground runs edge to edge under the phone padding */
+.phone-center .ws-phone { width: calc(100% + 2 * var(--ws-bleed, 22px)); margin-left: calc(-1 * var(--ws-bleed, 22px)); margin-right: calc(-1 * var(--ws-bleed, 22px)); margin-bottom: -16px; }
+@media (max-height: 700px) { .phone-center .ws-phone { --ws-bleed: 16px; margin-bottom: -10px; } }
 .d-final { position: static; }
 .d-final > :not(.winter-scene) { position: relative; z-index: 1; }
 .ws-tree-0 { fill: var(--tree); } .ws-tree-1 { fill: var(--tree-2); } .ws-tree-2 { fill: var(--tree-3); }

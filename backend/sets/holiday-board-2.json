@@ -437,91 +437,91 @@
     {
       "id": "hb2-026",
       "type": "multiple_choice",
-      "prompt": "The dry ice that keeps samples cold in shipping boxes is the solid form of what?",
+      "prompt": "Cleanroom workers wear head-to-toe suits so they don't shed particles onto the product. What are those suits nicknamed?",
       "choices": [
-        "Nitrogen",
-        "Carbon dioxide",
-        "Water",
-        "Methane"
+        "Snowsuits",
+        "Bunny suits",
+        "Moon suits",
+        "Penguin suits"
       ],
       "correct": [
         1
       ],
-      "explanation": "It sublimes straight to gas at about −78.5 °C, so it never leaves a puddle in the box.",
-      "category": "Beckman Bonanza",
+      "explanation": "People shed skin flakes, hair and fibres all day long, so in a cleanroom everything but the eyes gets covered.",
       "difficulty": "easy",
+      "category": "Beckman Bonanza",
       "points": 100
     },
     {
       "id": "hb2-027",
       "type": "multiple_choice",
-      "prompt": "Which scientist came back from a 1928 summer holiday to find mould killing the bacteria on a forgotten culture plate?",
+      "prompt": "Beckman Coulter is one of the operating companies of which global science and technology group?",
       "choices": [
-        "Louis Pasteur",
-        "Robert Koch",
-        "Joseph Lister",
-        "Alexander Fleming"
+        "Thermo Fisher",
+        "Siemens",
+        "Danaher",
+        "3M"
       ],
       "correct": [
-        3
+        2
       ],
-      "explanation": "The mould was Penicillium, and penicillin earned Fleming, Florey and Chain the 1945 Nobel Prize. A good argument for not cleaning up before vacation.",
-      "category": "Beckman Bonanza",
+      "explanation": "Danaher acquired Beckman Coulter in 2011. Its other companies include Cepheid, Leica Microsystems and SCIEX.",
       "difficulty": "easy",
+      "category": "Beckman Bonanza",
       "points": 200
     },
     {
       "id": "hb2-028",
       "type": "multiple_choice",
-      "prompt": "Ultra-low lab freezers used for long-term sample storage typically run at about what temperature?",
+      "prompt": "Arnold Beckman's first big invention, the 1934 pH meter, was built to help a citrus growers' lab test the acidity of what?",
       "choices": [
-        "−20 °C",
-        "−40 °C",
-        "−196 °C",
-        "−80 °C"
+        "Orange juice",
+        "Grapefruit peel",
+        "Lemon juice",
+        "Lime soda"
       ],
       "correct": [
-        3
+        2
       ],
-      "explanation": "Colder than almost any winter day on Earth; only the high Antarctic plateau has been measured colder.",
-      "category": "Beckman Bonanza",
+      "explanation": "The lab now known as Sunkist needed a quick way to measure lemon juice acidity. The result became the first commercially successful pH meter.",
       "difficulty": "medium",
+      "category": "Beckman Bonanza",
       "points": 300
     },
     {
       "id": "hb2-029",
       "type": "multiple_choice",
-      "prompt": "Before cells are frozen for storage, a cryoprotectant such as DMSO or glycerol is added. What is it mainly there to prevent?",
+      "prompt": "In a cleanroom, what is usually the biggest source of particles?",
       "choices": [
-        "Bacterial contamination",
-        "Ice crystals damaging the cells",
-        "The medium changing colour",
-        "Cells sticking to the vial"
+        "The air vents",
+        "The machines",
+        "The people working in it",
+        "The walls and floor"
       ],
       "correct": [
-        1
+        2
       ],
-      "explanation": "Ice crystals can puncture membranes. Cells are usually cooled slowly, about 1 °C per minute, then moved to liquid nitrogen.",
-      "category": "Beckman Bonanza",
+      "explanation": "Even a person sitting still sheds a huge number of particles every minute, which is why gowning is so strict and MET ONE counters keep watch on the air.",
       "difficulty": "medium",
+      "category": "Beckman Bonanza",
       "points": 400
     },
     {
       "id": "hb2-030",
       "type": "multiple_choice",
-      "prompt": "'Christmas disease', named after the young patient Stephen Christmas, is another name for which condition?",
+      "prompt": "Wallace Coulter's invention was first put to work counting what?",
       "choices": [
-        "Hemophilia A",
-        "Von Willebrand disease",
-        "Hemophilia B",
-        "Sickle cell disease"
+        "Bacteria in milk",
+        "Pollen grains",
+        "Red blood cells",
+        "Dust in factories"
       ],
       "correct": [
         2
       ],
-      "explanation": "It was described in the British Medical Journal's Christmas issue of 1952. The missing clotting factor IX is still nicknamed Christmas factor.",
-      "category": "Beckman Bonanza",
+      "explanation": "It turned a tedious count under the microscope into seconds of work, and the principle still runs inside hematology analyzers.",
       "difficulty": "hard",
+      "category": "Beckman Bonanza",
       "points": 500
     }
   ]

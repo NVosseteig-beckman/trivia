@@ -465,73 +465,73 @@
     {
       "id": "hb3-027",
       "type": "multiple_choice",
-      "prompt": "A standard 96-well microplate has 8 rows of wells. How many columns does it have?",
+      "prompt": "Loveland, Colorado is nicknamed the Sweetheart City. Every February its post office re-mails thousands of what?",
       "choices": [
-        "12",
-        "10",
-        "16",
-        "24"
+        "Christmas cards",
+        "Valentines",
+        "Love letters to Santa",
+        "Wedding invitations"
       ],
       "correct": [
-        0
+        1
       ],
-      "explanation": "Rows are lettered A to H and columns numbered 1 to 12, so the corner wells are A1 and H12.",
-      "category": "Beckman Bonanza",
+      "explanation": "Volunteers have hand-stamped valentines with a special Loveland cachet and verse for more than 75 years, for senders all over the world.",
       "difficulty": "easy",
+      "category": "Beckman Bonanza",
       "points": 200
     },
     {
       "id": "hb3-028",
       "type": "multiple_choice",
-      "prompt": "Days before Christmas 1895, Wilhelm Röntgen made the first famous X-ray image of a human body part. Whose hand was it?",
+      "prompt": "Which amusement-park ride works like a centrifuge, pinning riders to the wall as it spins?",
       "choices": [
-        "His wife's",
-        "His own",
-        "His lab assistant's",
-        "His doctor's"
+        "The Ferris wheel",
+        "The carousel",
+        "The Rotor (or Gravitron)",
+        "The log flume"
       ],
       "correct": [
-        0
+        2
       ],
-      "explanation": "Anna Bertha Röntgen's hand, wedding ring and all, was imaged on 22 December 1895. Röntgen later won the very first Nobel Prize in Physics.",
-      "category": "Beckman Bonanza",
+      "explanation": "It spins fast enough that riders stay stuck to the wall even when the floor drops away.",
       "difficulty": "medium",
+      "category": "Beckman Bonanza",
       "points": 300
     },
     {
       "id": "hb3-029",
       "type": "multiple_choice",
-      "prompt": "When liquid nitrogen boils off at room temperature, its volume expands by roughly how much?",
+      "prompt": "A human hair is roughly how wide?",
       "choices": [
-        "About 7 times",
-        "About 70 times",
-        "About 700 times",
-        "About 7,000 times"
+        "About 0.7 micrometres",
+        "About 7 micrometres",
+        "About 70 micrometres",
+        "About 700 micrometres"
       ],
       "correct": [
         2
       ],
-      "explanation": "About 694 times. That's why liquid nitrogen must never be sealed in a closed container, and why cryo rooms have oxygen monitors.",
-      "category": "Beckman Bonanza",
+      "explanation": "Usually somewhere between 50 and 100 µm. Particle counters routinely measure things a hundred times smaller.",
       "difficulty": "medium",
+      "category": "Beckman Bonanza",
       "points": 400
     },
     {
       "id": "hb3-030",
       "type": "multiple_choice",
-      "prompt": "Pipetting something thick and syrupy, like eggnog? Which technique aspirates with the plunger pushed to the second stop but dispenses only to the first stop?",
+      "prompt": "The Coulter principle counts and sizes particles as they pass through a tiny hole. What does it measure?",
       "choices": [
-        "Forward pipetting",
-        "Serial dilution",
-        "Reverse pipetting",
-        "Blowout pipetting"
+        "Light scattered by each particle",
+        "A change in electrical resistance",
+        "The weight of each particle",
+        "The sound each particle makes"
       ],
       "correct": [
-        2
+        1
       ],
-      "explanation": "The extra liquid left in the tip makes up for film clinging to the walls, so reverse pipetting is more accurate for viscous or foamy samples.",
-      "category": "Beckman Bonanza",
+      "explanation": "Particles in a salt solution are drawn through an aperture between two electrodes. Each one briefly raises the resistance, giving a pulse to count and size.",
       "difficulty": "hard",
+      "category": "Beckman Bonanza",
       "points": 500
     }
   ]
