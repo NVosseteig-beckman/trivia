@@ -3,6 +3,7 @@
  *   candy  - Candy Cane: crisp white, cherry red and holly green
  *   frost  - Frost: icy blues and silver with soft snowfall
  *   lodge  - Evergreen Lodge: warm cream, pine green, cranberry and gold
+ *   alpine - Alpine: Frost's icy blue backdrops with Lodge's cranberry and pine on the board and actions
  * Shared winter pieces: candy-cane stripes on anything completed (played tiles, finished questions),
  * gentle snowfall, a striped ribbon under the top bar, and a garland in place of the display's silver bar.
  * Answer colors are untouched: players rely on them (with letters) to match the big screen.
@@ -56,6 +57,19 @@ html[data-theme="lodge"] {
   --snow-color: #B49A6A;
 }
 
+html[data-theme="alpine"] {
+  --bg: #F2F6FA;
+  --line: #E1E8EF;
+  --surface: #FFFFFF;
+  --hi900: #123B2C; --hi700: #1A4D3A; --hi600: #1F5C45; --hi500: #256B51; --hi400: #2F8264; --hi100: #A8D3C0; --hi050: #E7F2EC;
+  --n900: #8E1F33;
+  --navy: #1F5C45;
+  --stripe-a: #A4243B;
+  --rainbow: linear-gradient(90deg, #A4243B, #2F8264, #7FB7E8, #256B51, #A4243B);
+  --snow-opacity: .4;
+  --snow-color: #93B0CB;
+}
+
 /* ---------- snowfall: two drifting layers of tinted flakes (still when reduced motion is preferred) ---------- */
 html[data-theme] body::before, html[data-theme] body::after {
   content: ""; position: fixed; inset: -360px 0 0 0; pointer-events: none; z-index: 1; opacity: var(--snow-opacity);
@@ -85,7 +99,8 @@ html[data-theme] .q-pill.done { background: var(--candy); color: var(--ink); tex
 html[data-theme] .q-pill.current { background: var(--hi500); }
 /* progress bars stay solid (stripes there are too busy) */
 html[data-theme] .answer-status.done { border: 2px solid transparent; background: linear-gradient(var(--success-light), var(--success-light)) padding-box, var(--candy) border-box; }
-html[data-theme] .lb-scorebar { background: var(--candy-soft); }
+html[data-theme] .lb-scorebar { background: var(--candy-soft); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--stripe-a) 35%, #fff); }
+html[data-theme] .lb-scorebar[style^="width: 0%"] { box-shadow: none; }
 html[data-theme] .rainbow-text { filter: none; }
 /* timer ring: a candy-striped stroke would be noisy, so it takes the theme color instead */
 html[data-theme] .timer-ring .bar { stroke: var(--hi500); }
@@ -113,17 +128,17 @@ html[data-theme="candy"] .home, html[data-theme="candy"] .display-stage {
   background: radial-gradient(1200px 600px at 50% -10%, #fff 0%, var(--bg) 55%), var(--bg);
 }
 
-/* Frost: deep winter-blue headers with a frosted edge, icy gradient backdrops */
-html[data-theme="frost"] body { background: linear-gradient(180deg, #F6FAFE 0%, #E6F0F9 100%) fixed; }
-html[data-theme="frost"] .phone, html[data-theme="frost"] .page { background: transparent; }
+/* Frost: deep winter-blue headers with a frosted edge, icy gradient backdrops (Alpine shares the backdrops) */
+html:is([data-theme="frost"], [data-theme="alpine"]) body { background: linear-gradient(180deg, #F6FAFE 0%, #E6F0F9 100%) fixed; }
+html:is([data-theme="frost"], [data-theme="alpine"]) .phone, html:is([data-theme="frost"], [data-theme="alpine"]) .page { background: transparent; }
 html[data-theme="frost"] .board-head { background: linear-gradient(180deg, #1C4E7E, #10304F); border-bottom: 3px solid #BFE3FF; }
-html[data-theme="frost"] .board-tile.open { background: linear-gradient(180deg, #FFFFFF, #F1F7FD); border-color: #D2E3F3; }
-html[data-theme="frost"] .card, html[data-theme="frost"] .lb-row, html[data-theme="frost"] .set-card { border-color: #DCE9F5; }
-html[data-theme="frost"] .display-stage {
+html:is([data-theme="frost"], [data-theme="alpine"]) .board-tile.open { background: linear-gradient(180deg, #FFFFFF, #F1F7FD); border-color: #D2E3F3; }
+html:is([data-theme="frost"], [data-theme="alpine"]) .card, html:is([data-theme="frost"], [data-theme="alpine"]) .lb-row, html:is([data-theme="frost"], [data-theme="alpine"]) .set-card { border-color: #DCE9F5; }
+html:is([data-theme="frost"], [data-theme="alpine"]) .display-stage {
   background: radial-gradient(1400px 700px at 50% -20%, #FFFFFF 0%, #EAF3FB 55%, #D9E8F5 100%);
 }
-html[data-theme="frost"] .home { background: radial-gradient(1200px 600px at 50% -10%, #fff 0%, #E6F0F9 65%); }
-html[data-theme="frost"] .topbar, html[data-theme="frost"] .phone-header, html[data-theme="frost"] .host-foot {
+html:is([data-theme="frost"], [data-theme="alpine"]) .home { background: radial-gradient(1200px 600px at 50% -10%, #fff 0%, #E6F0F9 65%); }
+html:is([data-theme="frost"], [data-theme="alpine"]) .topbar, html:is([data-theme="frost"], [data-theme="alpine"]) .phone-header, html:is([data-theme="frost"], [data-theme="alpine"]) .host-foot {
   background: rgba(255, 255, 255, .86); backdrop-filter: blur(8px);
 }
 
@@ -141,6 +156,20 @@ html[data-theme="lodge"] .place-1 .podium-block { background: linear-gradient(18
 html[data-theme="lodge"] .display-stage .silver-bar::after { height: 10px; }
 html[data-theme="lodge"] .display-stage .silver-bar { box-shadow: inset 0 10px 0 0 transparent, inset 0 12px 0 0 #C9A227; }
 
+/* Alpine: Lodge's cranberry headers on a white and pine edge (Candy's card style), pine numbers and actions */
+html[data-theme="alpine"] .board-head { background: #8E1F33; border-bottom: 4px solid #fff; box-shadow: inset 0 -4px 0 #256B51; }
+html[data-theme="alpine"] .board-tile.open { color: #1F5C45; }
+html[data-theme="alpine"] .code-chip, html[data-theme="alpine"] .code-inline { background: #8E1F33; }
+html[data-theme="alpine"] .score-pill { background: #1F5C45; }
+html[data-theme="alpine"] .stage-title, html[data-theme="alpine"] .d-title, html[data-theme="alpine"] .phone-center h1 { color: #123B2C; }
+
+/* the blues are a step softer than Frost's */
+html[data-theme="alpine"] body { background: linear-gradient(180deg, #F8FAFC 0%, #EDF2F7 100%) fixed; }
+html[data-theme="alpine"] .board-tile.open { background: linear-gradient(180deg, #FFFFFF, #F5F8FB); border-color: #DDE6EE; }
+html[data-theme="alpine"] .card, html[data-theme="alpine"] .lb-row, html[data-theme="alpine"] .set-card { border-color: #E3EAF1; }
+html[data-theme="alpine"] .display-stage { background: radial-gradient(1400px 700px at 50% -20%, #FFFFFF 0%, #F0F4F8 55%, #E3EBF2 100%); }
+html[data-theme="alpine"] .home { background: radial-gradient(1200px 600px at 50% -10%, #fff 0%, #EDF2F7 65%); }
+
 /* every striped surface repeats the same seamless tile */
 html[data-theme] .board-tile.played, html[data-theme] .board-tile.skipped, html[data-theme] .q-pill.done, html[data-theme] .lb-scorebar,
 html[data-theme] .topbar::after, html[data-theme] .phone-header::after { background-size: var(--candy-size); }
@@ -149,7 +178,8 @@ html[data-theme] .answer-status.done { background-size: auto, var(--candy-size);
 /* ---------- celebration scene: snowy ground and Christmas trees (WinterScene.tsx) ---------- */
 html[data-theme] { --tree: #1F7A4A; --tree-2: #1A6A40; --tree-3: #155A36; --trunk: #6B4A2B; --light-a: #D62839; --light-b: #F3C44A; --light-c: #FFFFFF; --star: #F3C44A; --ground: #FFFFFF; }
 html[data-theme="frost"] { --tree: #2F6E8F; --tree-2: #275E7C; --tree-3: #1F4E69; --light-a: #BFE3FF; --light-b: #FFFFFF; --light-c: #7FB7E8; --star: #DCEFFF; }
-html[data-theme="lodge"] { --tree: #24614A; --tree-2: #1F5640; --tree-3: #194735; --trunk: #5A3B22; --light-a: #C9A227; --light-b: #A4243B; --light-c: #FFF3D6; --star: #E0B83A; --ground: #FFFCF6; }
+html:is([data-theme="lodge"], [data-theme="alpine"]) { --tree: #24614A; --tree-2: #1F5640; --tree-3: #194735; --trunk: #5A3B22; --light-a: #C9A227; --light-b: #A4243B; --light-c: #FFF3D6; --star: #E0B83A; --ground: #FFFCF6; }
+html[data-theme="alpine"] { --light-a: #D62839; --light-c: #FFFFFF; --ground: #FFFFFF; }
 .winter-scene { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; pointer-events: none; z-index: 0; }
 .ws-display { height: 300px; }
 .ws-phone { position: relative; height: 150px; margin-top: auto; flex-shrink: 0; }

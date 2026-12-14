@@ -499,7 +499,8 @@ button.score-pill:active { transform: scale(.95); }
 .lb-delta { font-weight: 800; color: var(--success-dark); font-size: .9rem; }
 .lb-delta.neg { color: var(--error); }
 .lb-score { position: relative; width: 150px; height: 30px; display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; }
-.lb-scorebar { position: absolute; inset: 0; border-radius: 8px; background: var(--hi050); transform-origin: right; transition: transform .8s cubic-bezier(.2, .8, .2, 1); }
+/* sized by width (not scaleX) so a striped fill keeps the same stripe density at every length */
+.lb-scorebar { position: absolute; top: 0; bottom: 0; right: 0; border-radius: 8px; background: var(--hi050); transition: width .8s cubic-bezier(.2, .8, .2, 1); }
 .lb-score b { position: relative; font-variant-numeric: tabular-nums; font-size: 1.05rem; }
 
 .podium { display: flex; align-items: flex-end; justify-content: center; gap: 18px; margin: 10px 0 20px; }

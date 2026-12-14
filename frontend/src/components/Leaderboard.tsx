@@ -34,7 +34,7 @@ export function Leaderboard({ rows, limit = 10, showDelta = true, highlight }: {
               )}
               {showDelta && r.delta !== 0 && <span className={`lb-delta ${r.delta < 0 ? "neg" : ""}`}>{r.delta > 0 ? "+" : ""}{r.delta}</span>}
               <span className="lb-score">
-                <span className="lb-scorebar" style={{ transform: `scaleX(${Math.max(0, r.score) / best})` }} />
+                <span className="lb-scorebar" style={{ width: `${(Math.max(0, r.score) / best) * 100}%` }} />
                 <b><Num value={r.score} duration={900} /></b>
               </span>
             </motion.li>

@@ -8,6 +8,7 @@ const PALETTES: Record<string, string[]> = {
   candy: ["#D62839", "#FFFFFF", "#1B8653", "#F2545B", "#23A064"],
   frost: ["#FFFFFF", "#BFE3FF", "#7FB7E8", "#2777BF", "#D9E8F5"],
   lodge: ["#A4243B", "#C9A227", "#256B51", "#F3D77A", "#FFF9F0"],
+  alpine: ["#A4243B", "#FFFFFF", "#256B51", "#BFE3FF", "#7FB7E8"],
 };
 const RAINBOW = ["#BC7CF1", "#4E86F1", "#0ED9F1", "#12F170", "#EBF15C", "#F76D4C"]; // the BCLS "rainbow"
 

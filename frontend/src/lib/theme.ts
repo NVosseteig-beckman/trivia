@@ -6,9 +6,9 @@
  *  - The look: within that season, each game's host can switch the holiday theme or just the falling snow off
  *    (game settings holidayTheme / snowfall). Pages outside a game follow this browser's last host choice.
  */
-export const THEMES = ["candy", "frost", "lodge"] as const;
+export const THEMES = ["candy", "frost", "lodge", "alpine"] as const;
 export type Theme = (typeof THEMES)[number];
-export const WINTER_THEME: Theme = "candy";
+export const WINTER_THEME: Theme = "alpine";
 const KEY = "trivia:themePreview";
 
 export interface Look { holiday: boolean; snow: boolean }

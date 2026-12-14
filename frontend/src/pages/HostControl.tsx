@@ -221,8 +221,8 @@ export function HostControl() {
 
       <footer className="host-foot">
         <Progress state={state} onReview={setReviewing} />
-        <AutoAdvance state={state} offset={game.offset} send={send} />
         <span className="spacer" />
+        <AutoAdvance state={state} offset={game.offset} send={send} />
         {state.phase === "final" ? (
           <>
             <Link className="btn btn-ghost" to={savedGame ? `/history/${encodeURIComponent(savedGame)}` : "/history"} title={savedGame ? "These results are saved in this browser's game history" : undefined}>
