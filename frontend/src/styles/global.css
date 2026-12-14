@@ -522,6 +522,7 @@ button.score-pill:active { transform: scale(.95); }
 .board-head {
   background: var(--n900); color: #fff; font-weight: 800; text-align: center; padding: 10px 6px; border-radius: 10px;
   display: grid; place-items: center; line-height: 1.15; text-transform: uppercase; letter-spacing: .02em; font-size: .8rem;
+  hyphens: none; /* the soft hyphens in long names (Board.tsx) only come into play on phones, below */
   border-bottom: 3px solid var(--bc-red);
 }
 .board-tile {
@@ -1158,7 +1159,7 @@ button.q-pill { border: none; font: inherit; cursor: pointer; }
   .big-count { font-size: 1.5rem; margin-bottom: 8px; }
   /* board */
   .stage-board .board { gap: 4px; }
-  .stage-board .board-head { font-size: clamp(.5rem, 2.3vw, .72rem); padding: 6px 1px; letter-spacing: 0; border-radius: 7px; text-transform: none; line-height: 1.1; hyphens: auto; overflow-wrap: anywhere; }
+  .stage-board .board-head { font-size: clamp(.5rem, 2.3vw, .72rem); padding: 6px 1px; letter-spacing: 0; border-radius: 7px; text-transform: none; line-height: 1.1; hyphens: manual; overflow-wrap: anywhere; }
   .stage-board .board-tile { min-height: 46px; font-size: .95rem; border-radius: 8px; }
   .stage-board .board-tile.reviewable { font-size: .75rem; }
   /* question */
@@ -1250,5 +1251,5 @@ button.q-pill { border: none; font: inherit; cursor: pointer; }
 /* the player's own pick board on a phone: mixed case and screen-scaled text so long category names fit */
 .board-turn .board-sm .board-head {
   text-transform: none; letter-spacing: 0; font-size: clamp(.5rem, 2.4vw, .72rem); line-height: 1.1; padding: 6px 2px;
-  hyphens: auto; overflow-wrap: anywhere;
+  hyphens: manual; overflow-wrap: anywhere;
 }

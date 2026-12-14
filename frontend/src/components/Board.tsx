@@ -54,7 +54,7 @@ const VOWEL = /[aeiouy]/i;
 
 /**
  * Puts a soft hyphen in each long word, so a narrow phone column breaks "Knowledge" as "Know-ledge"
- * rather than mid-syllable (Chrome on Windows has no hyphenation dictionary for `hyphens: auto`).
+ * rather than mid-syllable (Chrome on Windows has no hyphenation dictionary for `hyphens: auto`). Only the phone layouts turn them on (`hyphens: manual`); wide boards use `hyphens: none`, which ignores them.
  * The break goes nearest the middle, preferring a split inside a consonant pair before a vowel or before a "tr"-style cluster (Know-ledge, Christ-mas, Snow-flakes), then after a vowel.
  */
 function softHyphens(name: string) {
